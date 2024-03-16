@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Organising from Elsewhere – Listening, moving and deciding together in radically new ways."
+title: "Listening, moving and deciding together in radically new ways."
 ---
 
 <div class="p-24 mx-auto grid grid-cols-6 gap-8">
@@ -8,12 +8,12 @@ title: "Organising from Elsewhere – Listening, moving and deciding together in
     <img src="assets/images/logo.png">
   </div>
   <div class="col-start-4 col-span-3 mb-24">
-    <h1 class="text-6xl mb-8 font-light">Listening, moving and deciding together in radically new ways.</h1>
+    <h1 class="text-6xl -mt-4 mb-4 font-light leading-tight">Listening, moving and deciding together in radically new ways.</h1>
     <p>Organising from Elsewhere is for anyone who has tried to <strong class="text-amber-500">change our toxic system</strong>, only to become burnt out by infighting, politics, and the failure to bring about real change. It’s for those who are curious about why our ways of organising fail – and what we can do to <strong class="text-emerald-400">create new ways of moving and deciding together</strong> that empower us to bring about urgently needed change.</p>
   </div>
   <div class="col-span-2">
     <p>We want to <strong class="text-purple-700">open a debate</strong> about how our ways of organising shape and limit what our social movements can achieve.</p>
-    <p>We have written a <a href="https://docs.google.com/document/d/1zRWCFTzFucBJbtrR0hAjw2ATkRPDb6OIidGlso0FChc/edit?usp=sharing" class="underline decoration-1 underline-offset-2">white paper</a>, produce a podcast and are developing a conference on organising.</p>
+    <p>We have written a <a href="https://docs.google.com/document/d/1zRWCFTzFucBJbtrR0hAjw2ATkRPDb6OIidGlso0FChc/edit?usp=sharing" class="underline decoration-1 underline-offset-2">white paper</a>, produce a podcast and are developing a conference on ways of organising.</p>
   </div>
   <div class="col-span-2">
     <p>We want to <strong class="text-purple-700">listen to and learn from</strong> non-western, indigenuous and marginalised traditions of organising.</p>

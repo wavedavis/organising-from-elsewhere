@@ -26,5 +26,5 @@ body {
 }
 
 p {
-  @apply text-xl mb-8 leading-relaxed;
+  @apply text-xl mb-8 leading-normal;
 }
