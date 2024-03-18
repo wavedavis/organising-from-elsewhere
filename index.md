@@ -3,7 +3,7 @@ layout: default
 title: "Listening, moving and deciding together in radically new ways."
 ---
 
-<div class="p-24 mx-auto grid grid-cols-12 gap-8">
+<div class="p-8 md:p-24 mx-auto grid grid-cols-12 gap-8">
   <div class="col-span-12 md:col-span-6 xl:col-span-5 mb-16 pr-4 xl:mr-0">
     <img src="assets/images/logo.png">
   </div>
