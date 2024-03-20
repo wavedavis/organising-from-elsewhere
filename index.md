@@ -13,7 +13,7 @@ title: "Listening, moving and deciding together in radically new ways."
   </div>
   <div class="col-span-12 md:col-span-6 lg:col-span-4">
     <p>We want to <strong class="text-purple-700">open a debate</strong> about how our ways of organising shape and limit what our social movements can achieve.</p>
-    <p>We have written a <a href="https://docs.google.com/document/d/1zRWCFTzFucBJbtrR0hAjw2ATkRPDb6OIidGlso0FChc/edit?usp=sharing" class="underline decoration-1 underline-offset-2">white paper</a>, produce a podcast and are developing a conference on ways of organising.</p>
+    <p>We have written a <a href="https://docs.google.com/document/d/18-5whaKXlnR5IJhVzGnKtdkuHnymvfjU_a8PvalYA6A/edit?usp=sharing" class="underline decoration-1 underline-offset-2">white paper</a>, produce a podcast and are planning a conference on organising in social movements.</p>
   </div>
   <div class="col-span-12 md:col-span-6 lg:col-span-4">
     <p>We want to <strong class="text-purple-700">listen to and learn from</strong> non-western, indigenuous and marginalised traditions of organising.</p>
