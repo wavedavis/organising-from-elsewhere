@@ -3,7 +3,7 @@ layout: default
 title: "Listening, moving and deciding together in radically new ways."
 ---
 
-<div class="p-8 md:p-24 mx-auto grid grid-cols-12 gap-8">
+<div class="p-6 md:p-24 mx-auto grid grid-cols-12 gap-8">
   <div class="col-span-12 md:col-span-6 xl:col-span-5 mb-16 pr-4 xl:mr-0">
     <img src="assets/images/logo.png">
   </div>
@@ -22,5 +22,8 @@ title: "Listening, moving and deciding together in radically new ways."
   <div class="col-span-12 md:col-span-6 lg:col-span-4">
     <p>We want to build a <strong class="text-purple-700">space for new ways of organising to emerge</strong> that empower us to bring about fundamental change.</p>
     <p>We are developing a programme for social movement organisations to discover, explore and apply new ways of organising.</p>
+  </div>
+  <div class="col-span-12 md:col-span-6 lg:col-span-4 lg:col-start-5 lg:mt-12">
+    <a href="https://form.jotform.com/240807121714044" class="block w-full text-center bg-purple-700 text-white text-2xl p-4">Get in touch with us!</a>
   </div>
 </div>
