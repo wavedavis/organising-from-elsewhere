@@ -4,10 +4,10 @@ title: "Listening, moving and deciding together in radically new ways."
 ---
 
 <div class="p-6 md:p-24 mx-auto grid grid-cols-12 gap-8">
-  <div class="col-span-12 md:col-span-6 xl:col-span-5 mb-16 pr-4 xl:mr-0">
+  <div class="col-span-12 md:col-span-6 xl:col-span-5 mb-8 md:mb-16 pr-4 xl:mr-0">
     <img src="assets/images/logo.png">
   </div>
-  <div class="col-span-12 md:col-span-6 xl:col-start-7 mb-16 grid items-end relative -top-2">
+  <div class="col-span-12 md:col-span-6 xl:col-start-7 md:mb-16 grid items-end relative -top-2">
     <h1 class="text-4xl md:text-5xl lg:text-6xl mb-4 2xl:mb-0 font-light leading-tight">Listening, moving and deciding together in radically new ways.</h1>
     <p>Organising from Elsewhere is for anyone who has tried to <strong class="text-amber-500">change our toxic system</strong>, only to become burnt out by infighting, politics, and the failure to bring about real change. It’s for those who are curious about why our ways of organising fail – and what we can do to <strong class="text-emerald-400">create new ways of moving and deciding together</strong> that empower us to bring about urgently needed change.</p>
   </div>
