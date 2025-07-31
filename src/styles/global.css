@@ -1,5 +1,9 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Wittgenstein:ital,wght@0,400;0,500;0,600;1,400&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+
+@theme {
+  --font-wittgenstein: var(--font-wittgenstein), serif;
+  --font-satoshi: var(--font-satoshi), sans-serif;
+}
 
 /* CSS Reset */
 * {
@@ -33,7 +37,7 @@
 
 /* Gradient Text Animation */
 .gradient-text {
-  font-family: "Figtree", sans-serif;
+  font-family: var(--font-satoshi);
   background: linear-gradient(45deg, #9c27b0, #2196f3, #4caf50, #ffeb3b);
   background-size: 300% 300%;
   -webkit-background-clip: text;
@@ -68,11 +72,11 @@ nav a:active,
 
 /* Font Family Classes */
 .font-wittgenstein {
-  font-family: "Wittgenstein", serif;
+  font-family: var(--font-wittgenstein);
 }
 
-.font-figtree {
-  font-family: "Figtree", sans-serif;
+.font-satoshi {
+  font-family: var(--font-satoshi);
 }
 
 /* Container Classes */
@@ -106,7 +110,7 @@ nav a:active,
 
 /* Typography System */
 .text-headline {
-  font-family: "Figtree", sans-serif;
+  font-family: var(--font-satoshi);
   font-size: clamp(3rem, 8vw, 6rem);
   font-weight: 700;
   line-height: 1.1;
@@ -114,7 +118,7 @@ nav a:active,
 }
 
 .text-section-title {
-  font-family: "Figtree", sans-serif;
+  font-family: var(--font-satoshi);
   font-size: 2.5rem;
   font-weight: 700;
   text-align: center;
@@ -137,7 +141,7 @@ nav a:active,
 }
 
 .text-card-title {
-  font-family: "Figtree", sans-serif;
+  font-family: var(--font-satoshi);
   font-size: 1.3rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -145,7 +149,7 @@ nav a:active,
 }
 
 .text-card-subtitle {
-  font-family: "Figtree", sans-serif;
+  font-family: var(--font-satoshi);
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 0.5rem;

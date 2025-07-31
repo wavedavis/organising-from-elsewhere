@@ -10,9 +10,9 @@ This is a website for "Organising from Elsewhere" built using Astro and Tailwind
 
 - **Static Site Generator**: Astro v5.12.5
 - **CSS Framework**: Tailwind CSS v4.1.11
+- **Fonts**: Local variable fonts (Wittgenstein, Satoshi) via Astro's experimental Fonts API
 - **Deployment**: GitHub Pages (to be configured)
 - **Domain**: organisingfromelsewhere.org (existing)
-- **Fonts**: Google Fonts (Wittgenstein, Figtree)
 
 ## Development Commands
 
@@ -35,6 +35,11 @@ npm run preview
 ```
 src/
 ├── assets/
+│   ├── fonts/
+│   │   ├── Wittgenstein-VariableFont_wght.ttf         # Variable weight serif
+│   │   ├── Wittgenstein-Italic-VariableFont_wght.ttf  # Variable weight serif italic
+│   │   ├── Satoshi-Variable.ttf                       # Variable weight sans-serif
+│   │   └── Satoshi-VariableItalic.ttf                 # Variable weight sans-serif italic
 │   └── images/
 │       └── OfE_Transparent_Logo_25.png  # Optimized organization logo
 ├── components/
@@ -89,7 +94,7 @@ Each Astro component follows these patterns:
 ## Coding Guidelines
 
 - **Indentation**: Use 2 spaces per level
-- **Line length**: Keep lines under 80 characters  
+- **Line length**: Keep lines under 80 characters
 - **CSS**: Use Tailwind utility classes, minimize custom CSS
 - **Components**: Break UI into reusable Astro components
 - **Naming**: Use camelCase for variables, PascalCase for components
@@ -107,6 +112,14 @@ Each Astro component follows these patterns:
 - **Component Imports**: Services and QuickLinks data imported from shared source
 - **DRY Principle**: Eliminates data duplication across components
 
+### Font Management (Experimental Fonts API)
+- **Local Variable Fonts**: Wittgenstein (serif) and Satoshi (sans-serif) with full weight ranges
+- **Astro Fonts API**: Experimental feature for optimal font loading and caching
+- **Font Preloading**: Critical fonts preloaded via `<Font />` component for performance
+- **CSS Variables**: Font families defined as `--font-wittgenstein` and `--font-satoshi`
+- **Tailwind Integration**: Custom font families configured via `@theme` directive
+- **Build Optimization**: Fonts automatically copied to `/_astro/fonts/` with cache-friendly hashing
+
 ## CSS Architecture Improvements
 
 - **Semantic Classes**: Replaced inline styles with meaningful CSS classes
@@ -118,8 +131,10 @@ Each Astro component follows these patterns:
 - The site auto-regenerates during `npm run dev` when files change
 - Complex gradients use CSS variables for maintainability
 - **Images optimized automatically** from `src/assets/images/` directory
-- Google Fonts are loaded via CDN for performance
+- **Local fonts optimized automatically** from `src/assets/fonts/` directory
+- **Fonts preloaded** for critical above-the-fold content
 - Tailwind purges unused classes automatically in production
+- Always use the **Context7 MCP server** to consult documentation of frameworks, libraries and APIs – do this instead of guessing or searching the web
 
 ## Testing Strategy
 

@@ -1,4 +1,6 @@
 ---
+import { Font } from 'astro:assets';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -16,6 +18,11 @@ const { title = "Organising from Elsewhere", description = "We help activists an
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
+		
+		<!-- Font Components with preload -->
+		<Font cssVariable="--font-wittgenstein" preload />
+		<Font cssVariable="--font-satoshi" preload />
+		
 		<style is:global>
 			@import "../styles/global.css";
 		</style>
