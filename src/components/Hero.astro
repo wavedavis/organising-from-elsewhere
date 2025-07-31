@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/images/OfE_Transparent_Logo_25.png';
+import logoCyan from '../assets/images/logo-cyan.png';
+import logoMagenta from '../assets/images/logo-magenta.png';
+import logoYellow from '../assets/images/logo-yellow.png';
 ---
 
 <style>
@@ -26,6 +28,106 @@ import logo from '../assets/images/OfE_Transparent_Logo_25.png';
 }
 
 
+/* Logo animation styles */
+.logo-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.logo-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Individual layer animations with base offsets */
+.logo-yellow {
+  animation: float-yellow 8s ease-in-out infinite;
+  transform: translate(-16px, 24px);
+}
+
+.logo-magenta {
+  animation: float-magenta 10s ease-in-out infinite;
+  transform: translate(-12px, -18px);
+}
+
+.logo-cyan {
+  animation: float-cyan 12s ease-in-out infinite;
+  transform: translate(24px, 0);
+}
+
+/* Subtle floating animations for each layer, including base offsets */
+@keyframes float-yellow {
+  0%, 100% {
+    transform: translate(-16px, 24px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-19px, 22px) rotate(0.5deg);
+  }
+  50% {
+    transform: translate(-14px, 21px) rotate(-0.3deg);
+  }
+  75% {
+    transform: translate(-18px, 26px) rotate(0.2deg);
+  }
+}
+
+@keyframes float-magenta {
+  0%, 100% {
+    transform: translate(-12px, -18px) rotate(0deg);
+  }
+  33% {
+    transform: translate(-9px, -20px) rotate(-0.4deg);
+  }
+  66% {
+    transform: translate(-14px, -15px) rotate(0.3deg);
+  }
+}
+
+@keyframes float-cyan {
+  0%, 100% {
+    transform: translate(24px, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(22px, 2px) rotate(0.2deg);
+  }
+  40% {
+    transform: translate(27px, -1px) rotate(-0.3deg);
+  }
+  60% {
+    transform: translate(23px, -2px) rotate(0.4deg);
+  }
+  80% {
+    transform: translate(26px, 1px) rotate(-0.2deg);
+  }
+}
+
+/* Add white background for multiply blend mode to work properly */
+.logo-container::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
+  background: white;
+  border-radius: 50%;
+  z-index: -1;
+}
+
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
@@ -41,30 +143,52 @@ import logo from '../assets/images/OfE_Transparent_Logo_25.png';
   .hero-content {
     text-align: center;
   }
+
+  .logo-container {
+    max-width: 300px;
+    height: 300px;
+  }
 }
 </style>
 
 <section class="hero container-lg">
   <div class="hero-visual">
-    <Image 
-      src={logo} 
-      alt="Organising from Elsewhere Logo"
-      class="w-full h-auto"
-      style="max-height: 400px; object-fit: contain;"
-    />
+    <div class="logo-container">
+      <div class="logo-layer">
+        <Image 
+          src={logoYellow} 
+          alt=""
+          class="logo-element logo-yellow"
+        />
+      </div>
+      <div class="logo-layer">
+        <Image 
+          src={logoMagenta} 
+          alt=""
+          class="logo-element logo-magenta"
+        />
+      </div>
+      <div class="logo-layer">
+        <Image 
+          src={logoCyan} 
+          alt="Organising from Elsewhere Logo"
+          class="logo-element logo-cyan"
+        />
+      </div>
+    </div>
   </div>
-  
+
   <div class="hero-content">
     <h1 class="gradient-text text-headline">
-      Organizing for Interconnectedness in Times of Crisis
+      Organising for Interconnectedness in Times of Crisis
     </h1>
-    
+
     <p class="text-subheading">
-      We help activists and organizations develop new ways of working together that reflect the interconnected nature of reality—moving beyond separation toward collective intelligence and transformative change.
+      We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality – moving beyond separation toward collective intelligence and transformative change.
     </p>
-    
+
     <p class="text-value-prop">
-      In the face of our escalating global polycrisis, traditional organizing methods—even well-intentioned ones—often reproduce the very patterns of separation they seek to change. We offer a framework and practices rooted in interconnectedness, enabling groups to harness collective intelligence and create more effective, life-affirming approaches to social change.
+      In the face of our escalating global polycrisis, traditional organizing methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a framework and practices rooted in interconnectedness, enabling groups to harness collective intelligence and create more effective, life-affirming approaches to social change.
     </p>
   </div>
 </section>
