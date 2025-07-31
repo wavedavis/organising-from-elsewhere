@@ -10,6 +10,7 @@ This is a website for "Organising from Elsewhere" built using Astro and Tailwind
 
 - **Static Site Generator**: Astro v5.12.5
 - **CSS Framework**: Tailwind CSS v4.1.11
+- **Content Format**: Markdown/MDX (via @astrojs/mdx integration)
 - **Fonts**: Local variable fonts (Wittgenstein, Satoshi) via Astro's experimental Fonts API
 - **Deployment**: GitHub Pages (to be configured)
 - **Domain**: organisingfromelsewhere.org (existing)
@@ -94,10 +95,25 @@ Each Astro component follows these patterns:
 ## Coding Guidelines
 
 - **Indentation**: Use 2 spaces per level
-- **Line length**: Keep lines under 80 characters
+- **Line length**: Keep lines under 140 characters
 - **CSS**: Use Tailwind utility classes, minimize custom CSS
 - **Components**: Break UI into reusable Astro components
 - **Naming**: Use camelCase for variables, PascalCase for components
+
+## Content Development
+
+### MDX Integration
+The project uses the `@astrojs/mdx` integration to enable enhanced Markdown features:
+- **Component Usage**: Import and use Astro/framework components directly in content
+- **JSX Expressions**: Use JavaScript expressions within content files
+- **Frontmatter Support**: Full YAML frontmatter with type-safe access
+- **Export Statements**: Export variables and reuse them with JSX syntax
+
+### Content Pages
+- **Format**: Develop new content pages as Markdown (`.md`) or MDX (`.mdx`) files
+- **Location**: Store content files in `src/pages/` for automatic routing or `src/content/` for collections
+- **Features**: Leverage MDX for interactive components, dynamic data, and enhanced layouts
+- **Styling**: Apply component-based styling and Tailwind classes within MDX
 
 ## Asset Management
 
