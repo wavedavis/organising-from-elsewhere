@@ -1,0 +1,163 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project Overview
+
+This is a website for "Organising from Elsewhere" built using Astro and Tailwind CSS v4. The project has been migrated from a Jekyll-based site to a modern Astro setup with component-based architecture.
+
+## Technology Stack
+
+- **Static Site Generator**: Astro v5.12.5
+- **CSS Framework**: Tailwind CSS v4.1.11
+- **Deployment**: GitHub Pages (to be configured)
+- **Domain**: organisingfromelsewhere.org (existing)
+- **Fonts**: Google Fonts (Wittgenstein, Figtree)
+
+## Development Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Run development server (default: http://localhost:4321)
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+## Project Structure
+
+```
+src/
+├── assets/
+│   └── images/
+│       └── OfE_Transparent_Logo_25.png  # Optimized organization logo
+├── components/
+│   ├── Navigation.astro    # Fixed navigation with logo
+│   ├── Hero.astro         # Main hero section with optimized Image
+│   ├── Services.astro     # Services grid
+│   ├── QuickLinks.astro   # Quick link cards
+│   └── Footer.astro       # Site footer
+├── data/
+│   └── content.ts         # Shared data constants
+├── layouts/
+│   └── Layout.astro       # Base HTML layout
+├── pages/
+│   └── index.astro        # Main landing page
+└── styles/
+    └── global.css         # Global styles and CSS variables
+
+tests/
+└── visual-regression.spec.ts  # Playwright visual testing
+
+public/
+└── favicon.svg           # Static assets served as-is
+```
+
+## Design System
+
+The site uses a cohesive design system featuring:
+- **Radial gradient backgrounds** using CSS variables
+- **Rainbow gradient effects** on headings and borders
+- **Component-based architecture** for maintainability
+- **Tailwind utility classes** for consistent spacing and typography
+- **Custom animations** for gradient text effects
+- **Mobile-responsive grid layouts**
+
+## CSS Architecture
+
+- **Tailwind CSS v4**: Uses `@import "tailwindcss"` syntax
+- **Custom CSS Variables**: Complex gradients defined in `:root`
+- **Font Classes**: `.font-wittgenstein` and `.font-figtree`
+- **Custom Animations**: `.animate-gradient` for text effects
+- **Color Palette**: Purple, blue, green, yellow gradient theme
+
+## Component Guidelines
+
+Each Astro component follows these patterns:
+- Props defined in frontmatter with TypeScript interfaces
+- Semantic HTML structure with accessibility in mind
+- Tailwind classes for styling with minimal custom CSS
+- Hover effects using `transition-all duration-300`
+- Responsive design with mobile-first approach
+
+## Coding Guidelines
+
+- **Indentation**: Use 2 spaces per level
+- **Line length**: Keep lines under 80 characters  
+- **CSS**: Use Tailwind utility classes, minimize custom CSS
+- **Components**: Break UI into reusable Astro components
+- **Naming**: Use camelCase for variables, PascalCase for components
+
+## Asset Management
+
+### Images and Optimization
+- **Optimized Images**: Store in `src/assets/images/` for automatic optimization
+- **Static Assets**: Store in `public/` for files served as-is (favicons, etc.)
+- **Astro Image Component**: Used for hero logo with automatic WebP conversion, responsive sizing, and layout shift prevention
+- **Benefits**: Lazy loading, proper alt tags, width/height inference
+
+### Data Architecture
+- **Shared Constants**: Centralized in `src/data/content.ts`
+- **Component Imports**: Services and QuickLinks data imported from shared source
+- **DRY Principle**: Eliminates data duplication across components
+
+## CSS Architecture Improvements
+
+- **Semantic Classes**: Replaced inline styles with meaningful CSS classes
+- **Specificity Management**: Used compound selectors for proper cascade control
+- **Maintainable Styles**: Background gradients and spacing in reusable classes
+
+## Development Tips
+
+- The site auto-regenerates during `npm run dev` when files change
+- Complex gradients use CSS variables for maintainability
+- **Images optimized automatically** from `src/assets/images/` directory
+- Google Fonts are loaded via CDN for performance
+- Tailwind purges unused classes automatically in production
+
+## Testing Strategy
+
+### Visual Regression Testing
+- **Framework**: Playwright for automated visual testing
+- **Coverage**: Full page, component-level, responsive viewports
+- **Browsers**: Cross-browser testing (Chromium, Firefox, WebKit)
+- **Methodology**: Baseline screenshots with incremental validation
+
+### Testing Commands
+```bash
+# Run visual regression tests
+npx playwright test
+
+# Update visual baselines (after confirmed changes)
+npx playwright test --update-snapshots
+```
+
+## Refactoring Methodology
+
+### Key Lessons Learned
+1. **Always validate each incremental change** - Never skip testing steps
+2. **Use visual regression tests** to catch styling issues code analysis misses
+3. **Maintain working state** - Roll back if breaking changes occur
+4. **CSS specificity matters** - Use compound selectors when needed
+5. **Follow Astro best practices** - `src/assets/` for optimized images
+
+### Critical Process
+1. Create baseline visual tests before refactoring
+2. Make small, incremental changes
+3. Validate build success after each change
+4. Take visual regression screenshots
+5. Compare against baseline
+6. Fix any deviations immediately
+7. Only proceed when validation passes
+
+### Common Pitfalls Avoided
+- Removing imported files while components still reference them
+- Claiming visual consistency without actual testing
+- Making multiple changes without validation checkpoints
+- Ignoring CSS specificity in refactored styles

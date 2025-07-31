@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/OfE_Transparent_Logo_25.png';
+---
+
+<style>
+.hero {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  padding: 12rem 2rem 2rem;
+  gap: 4rem;
+}
+
+.hero-visual {
+  flex: 0 0 33.333%;
+  display: flex;
+  position: relative;
+}
+
+.hero-content {
+  flex: 0 0 66.666%;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 8rem 1rem 2rem;
+    gap: 2rem;
+  }
+
+  .hero-visual,
+  .hero-content {
+    flex: none;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+}
+</style>
+
+<section class="hero container-lg">
+  <div class="hero-visual">
+    <Image 
+      src={logo} 
+      alt="Organising from Elsewhere Logo"
+      class="w-full h-auto"
+      style="max-height: 400px; object-fit: contain;"
+    />
+  </div>
+  
+  <div class="hero-content">
+    <h1 class="gradient-text text-headline">
+      Organizing for Interconnectedness in Times of Crisis
+    </h1>
+    
+    <p class="text-subheading">
+      We help activists and organizations develop new ways of working together that reflect the interconnected nature of reality—moving beyond separation toward collective intelligence and transformative change.
+    </p>
+    
+    <p class="text-value-prop">
+      In the face of our escalating global polycrisis, traditional organizing methods—even well-intentioned ones—often reproduce the very patterns of separation they seek to change. We offer a framework and practices rooted in interconnectedness, enabling groups to harness collective intelligence and create more effective, life-affirming approaches to social change.
+    </p>
+  </div>
+</section>

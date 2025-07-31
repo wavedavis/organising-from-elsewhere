@@ -1,0 +1,86 @@
+---
+const footerSections = [
+  {
+    title: "Our Approach",
+    links: [
+      { text: "Framework Overview", href: "#framework" },
+      { text: "Theoretical Foundations", href: "#theory" },
+      { text: "Why Interconnectedness Matters", href: "#interconnectedness" },
+      { text: "Complex Systems Theory", href: "#systems" }
+    ]
+  },
+  {
+    title: "Services & Support", 
+    links: [
+      { text: "Getting Started", href: "#getting-started" },
+      { text: "Implementation Support", href: "#implementation" },
+      { text: "Custom Development", href: "#custom" },
+      { text: "Resources & Tools", href: "#tools" }
+    ]
+  },
+  {
+    title: "Practice & Learning",
+    links: [
+      { text: "What Is RL&L?", href: "#radical-listening" },
+      { text: "Practice Library", href: "#practice-library" },
+      { text: "Audio Resources", href: "#audio" },
+      { text: "Community", href: "#community" }
+    ]
+  },
+  {
+    title: "Partnerships & Resources",
+    links: [
+      { text: "Indigenous Collaborations", href: "#indigenous" },
+      { text: "Blog & Articles", href: "#blog" },
+      { text: "Podcast", href: "#podcast" },
+      { text: "Research Papers", href: "#research" }
+    ]
+  }
+];
+
+const socialLinks = [
+  { text: "Instagram", href: "#instagram" },
+  { text: "Podcast", href: "#podcast" },
+  { text: "Newsletter", href: "#newsletter" },
+  { text: "Contact", href: "#contact" }
+];
+---
+
+<footer class="text-white section-padding font-figtree" style="background: var(--footer-bg);">
+  <div class="container-md">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12" style="margin-bottom: 2rem;">
+      {footerSections.map((section) => (
+        <div>
+          <h4 class="font-figtree font-bold footer-heading">
+            {section.title}
+          </h4>
+          <ul class="footer-list">
+            {section.links.map((link) => (
+              <li class="footer-list-item">
+                <a href={link.href} class="footer-link">
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    
+    <div class="text-center footer-bottom">
+      <p style="margin-bottom: 1rem;">
+        &copy; 2025 Organising from Elsewhere. All rights reserved.
+      </p>
+      <p style="margin-bottom: 1rem;">
+        Creating frameworks for interconnected organizing and collective intelligence.
+      </p>
+      <div class="flex justify-center gap-8 mt-4">
+        {socialLinks.map((link) => (
+          <a href={link.href} class="font-figtree font-medium footer-link">
+            {link.text}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>
