@@ -205,3 +205,30 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 - Claiming visual consistency without actual testing
 - Making multiple changes without validation checkpoints
 - Ignoring CSS specificity in refactored styles
+
+## Development Roadmap
+
+### Phase 1: Foundation & Content
+- [ ] Review and refactor code if needed
+- [ ] Scaffold content pages based on navigation and footer links
+- [ ] Set up infrastructure for blog and resource collections using Astro Content Collections
+- [ ] Content migration from Jekyll (if applicable)
+
+### Phase 2: User Experience
+- [ ] Add dark mode and OS-based trigger
+- [ ] Mobile menu implementation (expand hamburger menu functionality)
+- [ ] SEO optimization (meta tags, Open Graph, structured data)
+- [ ] Accessibility improvements (ARIA labels, focus management, keyboard navigation)
+
+### Phase 3: Infrastructure & Features
+- [ ] Set up deployment pipeline (GitHub Pages configuration)
+- [ ] Add social links with proper URLs
+- [ ] Contact form implementation
+- [ ] Newsletter signup functionality
+- [ ] Search functionality for content
+
+### Phase 4: Analytics & Performance
+- [ ] Analytics integration
+- [ ] Performance monitoring and optimization
+- [ ] Unit and integration testing setup
+- [ ] Error tracking and monitoring

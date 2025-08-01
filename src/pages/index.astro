@@ -6,7 +6,7 @@ import { Image } from 'astro:assets';
 import logoCyan from '../assets/images/logo-cyan.png';
 import logoMagenta from '../assets/images/logo-magenta.png';
 import logoYellow from '../assets/images/logo-yellow.png';
-import { services, blogPosts, resources } from '../data/content';
+import { support, blogPosts, resources } from '../data/content';
 ---
 
 
@@ -47,16 +47,16 @@ import { services, blogPosts, resources } from '../data/content';
       </h1>
 
       <p class="text-2xl text-gray-600 mb-8 max-w-2xl">
-        We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality – moving beyond separation toward collective intelligence and transformative change.
+        We help activists and organisations develop new ways of working together that reflect <a href="theory">the interconnected nature of reality</a> – moving beyond separation toward collective intelligence and transformative change.
       </p>
 
       <p class="text-xl text-gray-600 mb-12 max-w-2xl">
-        In the face of our escalating global polycrisis, traditional organising methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a framework and practices rooted in interconnectedness, enabling groups to harness full system intelligence and create more effective, life-affirming approaches to social change.
+        In the face of our escalating global polycrisis, traditional organising methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a <a href="framework">framework</a> and <a href="resources#practice-library">practices</a> rooted in interconnectedness, enabling groups to harness full system intelligence and create more effective, life-affirming approaches to social change.
       </p>
     </div>
   </section>
 
-  <!-- Services Section -->
+  <!-- Support Section -->
   <section class="pt-24 pb-32 px-8 services-background">
     <div class="container-md">
       <h2 class="text-section-title text-center">
@@ -64,14 +64,17 @@ import { services, blogPosts, resources } from '../data/content';
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
-        {services.map((service) => (
-          <div class="card-service card-gradient-border">
-            <h3 class="text-card-title">
-              {service.title}
-            </h3>
-            <p class="text-description">
-              {service.description}
-            </p>
+        {support.map((service) => (
+          <div class="card card-white card-border-support">
+            <a href={service.href} class="block group">
+              <h3 class="text-card-title group-hover:text-support transition-colors duration-300 flex items-center gap-3">
+                <span class="text-2xl">{service.icon}</span>
+                {service.title}
+              </h3>
+              <p class="text-description">
+                {service.description}
+              </p>
+            </a>
           </div>
         ))}
       </div>
@@ -85,14 +88,14 @@ import { services, blogPosts, resources } from '../data/content';
         <!-- Blog Posts Column -->
         <div>
           <h2 class="text-section-title">Recent Writing</h2>
-          <div class="space-y-6">
+          <div class="space-y-12">
             {blogPosts.map((post) => (
-              <article class="border-b border-gray-200 pb-6 last:border-b-0">
+              <article class="card card-services-bg card-border-blog">
                 <a href={post.href} class="block group">
                   <h3 class="text-card-title group-hover:text-primary transition-colors duration-300">
                     {post.title}
                   </h3>
-                  <p class="text-description mb-3">
+                  <p class="text-description mb-4">
                     {post.excerpt}
                   </p>
                   <time class="text-xs text-gray-500 font-satoshi">
@@ -106,8 +109,8 @@ import { services, blogPosts, resources } from '../data/content';
               </article>
             ))}
           </div>
-          <div class="mt-4">
-            <a href="/blog" class="inline-flex items-center text-primary font-satoshi font-medium hover:text-primary-hover transition-colors duration-300">
+          <div class="mt-6">
+            <a href="/blog" class="inline-flex items-center text-white font-satoshi font-medium px-6 py-3 rounded-full transition-all duration-300 hover:scale-105" style="background: var(--rainbow-gradient);">
               View all posts
               <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
@@ -119,15 +122,15 @@ import { services, blogPosts, resources } from '../data/content';
         <!-- Resources Column -->
         <div>
           <h2 class="text-section-title">Fresh Resources</h2>
-          <div class="space-y-6">
+          <div class="space-y-12">
             {resources.map((resource) => (
-              <article class="border-b border-gray-200 pb-6 last:border-b-0">
+              <article class="card card-services-bg card-border-resources">
                 <a href={resource.href} class="block group">
-                  <div class="flex items-start justify-between mb-2">
+                  <div class="flex items-start justify-between mb-3">
                     <h3 class="text-card-title group-hover:text-primary transition-colors duration-300 flex-1">
                       {resource.title}
                     </h3>
-                    <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap">
+                    <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap flex-shrink-0">
                       {resource.type}
                     </span>
                   </div>
@@ -138,8 +141,8 @@ import { services, blogPosts, resources } from '../data/content';
               </article>
             ))}
           </div>
-          <div class="mt-4">
-            <a href="/resources" class="inline-flex items-center text-primary font-satoshi font-medium hover:text-primary-hover transition-colors duration-300">
+          <div class="mt-6">
+            <a href="/resources" class="inline-flex items-center text-white font-satoshi font-medium px-6 py-3 rounded-full transition-all duration-300 hover:scale-105" style="background: var(--color-resources);">
               Browse all resources
               <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>

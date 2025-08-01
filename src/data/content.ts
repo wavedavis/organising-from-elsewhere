@@ -1,19 +1,27 @@
-export const services = [
+export const support = [
   {
     title: "Getting Started",
-    description: "Map your context, co-sense the meaning of interconnectedness, and learn a basic repertoire of practices"
+    icon: "🌱",
+    description: "Map your context, co-sense the interconnectedness, and learn a basic repertoire of practices",
+    href: "support#getting-started"
   },
   {
-    title: "Setting up Infrastructure",
-    description: "Develop context-specific review cycles and integrate them into your organisation, supported by smart software"
+    title: "Infrastructure",
+    icon: "🏠",
+    description: "Develop context-specific review cycles and integrate them into your organisation, supported by smart software",
+    href: "support#consultation"
   },
   {
-    title: "Learning Radical Listening",
-    description: "Discover and explore practices for accessing collective intelligence beyond rational thought"
+    title: "Radical Listening",
+    icon: "👂",
+    description: "Discover and explore practices for accessing collective intelligence beyond rational thought",
+    href: "support#training"
   },
   {
-    title: "Going on a Journey Together",
-    description: "Connect and learn together in a network with other practitioners and traditional knowledge holders"
+    title: "Journey Together",
+    icon: "🌈",
+    description: "Connect and learn together in a network with other practitioners and traditional knowledge holders",
+    href: "support#community"
   }
 ];
 
@@ -63,46 +71,46 @@ export const footerSections = [
   {
     title: "Theory",
     links: [
-      { text: "Motivation", href: "#motivation" },
-      { text: "Complex Systems", href: "#complex-systems" },
-      { text: "Constraints & Change", href: "#constraints-change" },
-      { text: "Practices & Learning", href: "#practices-learning" }
+      { text: "Motivation", href: "theory#motivation" },
+      { text: "Complex Systems", href: "theory#complex-systems" },
+      { text: "Constraints & Change", href: "theory#constraints-change" },
+      { text: "Practices & Learning", href: "theory#practices-learning" }
     ]
   },
   {
     title: "Framework",
     links: [
-      { text: "Three Pillars", href: "#three-pillars" },
-      { text: "Central Commitment", href: "#commitment" },
-      { text: "Review Cycles", href: "#review-cycles" },
-      { text: "Radical Listening & Learning", href: "listening" }
+      { text: "Three Pillars", href: "framework#three-pillars" },
+      { text: "Central Commitment", href: "framework#commitment" },
+      { text: "Review Cycles", href: "framework#review-cycles" },
+      { text: "Radical Listening & Learning", href: "framework#listening" }
     ]
   },
   {
     title: "Support",
     links: [
-      { text: "Getting Started", href: "#getting-started" },
-      { text: "Consultation", href: "#consultation" },
-      { text: "Training Programs", href: "#training" },
-      { text: "Community Support", href: "#community" }
+      { text: "Getting Started", href: "support#getting-started" },
+      { text: "Consultation", href: "support#consultation" },
+      { text: "Training Programs", href: "support#training" },
+      { text: "Community Support", href: "support#community" }
     ]
   },
   {
     title: "Resources",
     links: [
-      { text: "Practice Library", href: "#practice-library" },
-      { text: "Tools & Templates", href: "#tools" },
-      { text: "Case Studies", href: "#case-studies" },
-      { text: "Research Papers", href: "#research" }
+      { text: "Practice Library", href: "resources#practice-library" },
+      { text: "Tools & Templates", href: "resources#tools" },
+      { text: "Case Studies", href: "resources#case-studies" },
+      { text: "Research Papers", href: "resources#research" }
     ]
   },
   {
     title: "About",
     links: [
-      { text: "Our Story", href: "#story" },
-      { text: "Team", href: "#team" },
-      { text: "Partners", href: "#partners" },
-      { text: "Contact", href: "#contact" }
+      { text: "Our Story", href: "about#story" },
+      { text: "Team", href: "about#team" },
+      { text: "Partners", href: "about#partners" },
+      { text: "Contact", href: "about#contact" }
     ]
   }
 ];
@@ -111,5 +119,5 @@ export const socialLinks = [
   { text: "Instagram", href: "#instagram" },
   { text: "Podcast", href: "#podcast" },
   { text: "Newsletter", href: "#newsletter" },
-  { text: "Contact", href: "#contact" }
+  { text: "Blog", href: "blog" }
 ];

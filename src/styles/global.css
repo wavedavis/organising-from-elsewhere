@@ -47,6 +47,15 @@
   --color-primary-light: #f3e8ff; /* purple-100 equivalent */
   --color-primary-text: #581c87;  /* purple-800 equivalent for text on light backgrounds */
 
+  /* Section Color Assignments */
+  --color-theory: var(--color-brand-yellow);
+  --color-theory-dark: color-mix(in srgb, var(--color-brand-yellow) 80%, black);
+  --color-framework: var(--color-brand-green);
+  --color-support: var(--color-brand-blue);
+  --color-resources: var(--color-brand-purple);
+  --color-about: var(--color-brand-pink);
+  --color-blog: var(--rainbow-gradient);
+
   /* Accent Colors */
   --color-accent-yellow: var(--color-brand-yellow);
 
@@ -163,7 +172,62 @@
 /* Card text styles */
 .text-card-title {
   font-family: var(--font-satoshi);
-  @apply text-xl font-extrabold text-gray-700 mb-4;
+  @apply text-xl font-extrabold leading-tight text-gray-700 mb-4;
+}
+
+/* Section-specific hover colors for card titles */
+.group:hover .group-hover\:text-support {
+  color: var(--color-support);
+}
+
+/* Automatic section colors for links in paragraph text based on href attribute */
+p a[href="theory"], p a[href^="theory#"] {
+  color: var(--color-theory-dark);
+}
+
+p a[href="framework"], p a[href^="framework#"] {
+  color: var(--color-framework);
+}
+
+p a[href="support"], p a[href^="support#"] {
+  color: var(--color-support);
+}
+
+p a[href="resources"], p a[href^="resources#"] {
+  color: var(--color-resources);
+}
+
+p a[href="about"], p a[href^="about#"] {
+  color: var(--color-about);
+}
+
+p a[href="blog"], p a[href^="blog"] {
+  color: var(--color-resources); /* Using purple since rainbow can't be used for text */
+}
+
+/* Hover effects for section links in paragraphs */
+p a[href="theory"]:hover, p a[href^="theory#"]:hover {
+  color: color-mix(in srgb, var(--color-theory-dark) 80%, black);
+}
+
+p a[href="framework"]:hover, p a[href^="framework#"]:hover {
+  color: color-mix(in srgb, var(--color-framework) 80%, black);
+}
+
+p a[href="support"]:hover, p a[href^="support#"]:hover {
+  color: color-mix(in srgb, var(--color-support) 80%, black);
+}
+
+p a[href="resources"]:hover, p a[href^="resources#"]:hover {
+  color: color-mix(in srgb, var(--color-resources) 80%, black);
+}
+
+p a[href="about"]:hover, p a[href^="about#"]:hover {
+  color: color-mix(in srgb, var(--color-about) 80%, black);
+}
+
+p a[href="blog"]:hover, p a[href^="blog"]:hover {
+  color: color-mix(in srgb, var(--color-resources) 80%, black);
 }
 
 .text-description {
@@ -212,8 +276,29 @@
   color: #374151; /* gray-700 */
 }
 
-.nav-links a:hover {
-  color: var(--color-primary);
+/* Section-specific navigation hover colors */
+.nav-links a[href="theory"]:hover {
+  color: var(--color-theory-dark);
+}
+
+.nav-links a[href="framework"]:hover {
+  color: var(--color-framework);
+}
+
+.nav-links a[href="support"]:hover {
+  color: var(--color-support);
+}
+
+.nav-links a[href="resources"]:hover {
+  color: var(--color-resources);
+}
+
+.nav-links a[href="about"]:hover {
+  color: var(--color-about);
+}
+
+.nav-links a[href="blog"]:hover {
+  color: var(--color-resources); /* Using purple for blog as rainbow can't be used for text */
 }
 
 /* =============================================================================
@@ -241,9 +326,8 @@
    CARD COMPONENTS
    ============================================================================= */
 
-/* Service cards */
-.card-service {
-  background: white;
+/* Generic card base styles */
+.card {
   padding: 2rem;
   border-radius: 1.25rem;
   position: relative;
@@ -251,11 +335,21 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card-service:hover {
+.card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
+/* Card background variations */
+.card-white {
+  background: white;
+}
+
+.card-services-bg {
+  background: var(--services-bg);
+}
+
+/* Card gradient borders */
 .card-gradient-border::before {
   content: "";
   position: absolute;
@@ -266,13 +360,90 @@
   background: var(--rainbow-gradient);
 }
 
+/* Section-specific card borders */
+.card-border-theory::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-theory);
+}
+
+.card-border-framework::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-framework);
+}
+
+.card-border-support::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-support);
+}
+
+.card-border-resources::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-resources);
+}
+
+.card-border-about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-about);
+}
+
+.card-border-blog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-blog);
+}
+
 /* =============================================================================
    FOOTER COMPONENTS
    ============================================================================= */
 
-/* Footer link hover states using custom color variables */
-.footer-link-styled:hover {
-  color: var(--color-accent-yellow);
+/* Footer link hover states by section */
+.footer-link-theory:hover {
+  color: var(--color-theory);
+}
+
+.footer-link-framework:hover {
+  color: var(--color-framework);
+}
+
+.footer-link-support:hover {
+  color: var(--color-support);
+}
+
+.footer-link-resources:hover {
+  color: var(--color-resources);
+}
+
+.footer-link-about:hover {
+  color: var(--color-about);
 }
 
 /* =============================================================================

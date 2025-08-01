@@ -7,13 +7,13 @@ import { footerSections, socialLinks } from '../data/content';
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
       {footerSections.map((section) => (
         <div>
-          <h4 class="font-satoshi font-bold text-xl mb-6" style="color: var(--color-accent-yellow);">
+          <h4 class="font-satoshi font-bold text-xl mb-6" style={`color: var(--color-${section.title.toLowerCase()});`}>
             {section.title}
           </h4>
           <ul class="list-none p-0 m-0">
             {section.links.map((link) => (
               <li class="mb-3">
-                <a href={link.href} class="footer-link-styled text-gray-300 no-underline transition-colors duration-300">
+                <a href={link.href} class={`footer-link-${section.title.toLowerCase()} text-gray-300 no-underline transition-colors duration-300`}>
                   {link.text}
                 </a>
               </li>
