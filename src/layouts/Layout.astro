@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import '../styles/global.css';
 
 export interface Props {
   title?: string;
@@ -23,9 +24,6 @@ const { title = "Organising from Elsewhere", description = "We help activists an
 		<Font cssVariable="--font-wittgenstein" preload />
 		<Font cssVariable="--font-satoshi" preload />
 		
-		<style is:global>
-			@import "../styles/global.css";
-		</style>
 	</head>
 	<body class="font-wittgenstein overflow-x-hidden" style="background: var(--gradient-bg), #fefefe; line-height: 1.6;">
 		<slot />

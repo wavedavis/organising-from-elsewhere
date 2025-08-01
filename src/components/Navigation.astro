@@ -1,21 +1,25 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
 ---
 
-<nav class="fixed top-0 w-full bg-white/95 backdrop-blur-lg z-50" style="padding: 1rem 2rem;">
-  <div class="flex justify-between items-center" style="max-width: 1400px; margin: 0 auto;">
-    <div class="flex items-center gap-4">
-      <div class="w-12 h-12 rounded-full relative" style="background: var(--rainbow-radial);">
-        <div class="absolute inset-2 bg-white rounded-full"></div>
-      </div>
-      <span class="font-satoshi font-semibold text-xl">Organising from Elsewhere</span>
+<nav class="fixed top-0 w-full bg-white/95 backdrop-blur-lg z-50 px-8 py-4">
+  <div class="flex justify-between items-center container-lg">
+    <div class="flex items-center gap-2">
+      <Image
+        src={logo}
+        alt="Organising from Elsewhere Logo"
+        class="w-14 h-14"
+      />
+      <span class="font-satoshi font-extrabold text-md leading-[0.9]">Organising<br/>from<br/>Elsewhere</span>
     </div>
     <ul class="nav-links hidden md:flex gap-8 list-none">
-      <li><a href="#approach" class="text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300" style="text-decoration: none !important;">Our Approach</a></li>
-      <li><a href="#services" class="text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300" style="text-decoration: none !important;">Services</a></li>
-      <li><a href="#listening" class="text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300" style="text-decoration: none !important;">Radical Listening</a></li>
-      <li><a href="#partnerships" class="text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300" style="text-decoration: none !important;">Partnerships</a></li>
-      <li><a href="#resources" class="text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300" style="text-decoration: none !important;">Resources</a></li>
-      <li><a href="#about" class="text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300" style="text-decoration: none !important;">About</a></li>
+      <li><a href="theory">Theory</a></li>
+      <li><a href="framework">Framework</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#Blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
     <!-- Mobile menu toggle (can be implemented later) -->
     <div class="md:hidden">

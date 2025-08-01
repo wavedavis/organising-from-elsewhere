@@ -10,7 +10,7 @@ const footerSections = [
     ]
   },
   {
-    title: "Services & Support", 
+    title: "Services & Support",
     links: [
       { text: "Getting Started", href: "#getting-started" },
       { text: "Implementation Support", href: "#implementation" },
@@ -48,7 +48,7 @@ const socialLinks = [
 
 <footer class="text-white section-padding font-satoshi" style="background: var(--footer-bg);">
   <div class="container-md">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12" style="margin-bottom: 2rem;">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-8">
       {footerSections.map((section) => (
         <div>
           <h4 class="font-satoshi font-bold footer-heading">
@@ -66,13 +66,13 @@ const socialLinks = [
         </div>
       ))}
     </div>
-    
+
     <div class="text-center footer-bottom">
-      <p style="margin-bottom: 1rem;">
+      <p class="mb-4">
         &copy; 2025 Organising from Elsewhere. All rights reserved.
       </p>
-      <p style="margin-bottom: 1rem;">
-        Creating frameworks for interconnected organizing and collective intelligence.
+      <p class="mb-4">
+        A framework and practices for interconnected organising and collective intelligence.
       </p>
       <div class="flex justify-center gap-8 mt-4">
         {socialLinks.map((link) => (

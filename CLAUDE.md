@@ -31,6 +31,12 @@ npm run build
 npm run preview
 ```
 
+## Tool Use
+
+- Always read files first before trying to write to them.
+- Always check if the dev server is already running before starting a new one.
+- Use the Playwright MCP server (not npx) for visual testing with Chrome browser in /Applications.
+
 ## Project Structure
 
 ```
@@ -100,6 +106,12 @@ Each Astro component follows these patterns:
 - **Components**: Break UI into reusable Astro components
 - **Naming**: Use camelCase for variables, PascalCase for components
 
+## CSS and Styling Guidelines
+
+By default, use Tailwind utility classes (not custom CSS and especially not inline styles). When this approach leads to duplication of class assignments across several elements, extract these assignments into a CSS rule that applies to all relevant elements using `@apply class-1 class-2 … class-n` syntax.
+
+**CSS Specificity**: Avoid CSS resets that interfere with Tailwind utility classes. Tailwind CSS includes its own normalization, making additional resets unnecessary and potentially problematic for utility-first styling.
+
 ## Content Development
 
 ### MDX Integration
@@ -155,19 +167,10 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 ## Testing Strategy
 
 ### Visual Regression Testing
-- **Framework**: Playwright for automated visual testing
+- **Framework**: Playwright MCP server for automated visual testing
 - **Coverage**: Full page, component-level, responsive viewports
-- **Browsers**: Cross-browser testing (Chromium, Firefox, WebKit)
-- **Methodology**: Baseline screenshots with incremental validation
-
-### Testing Commands
-```bash
-# Run visual regression tests
-npx playwright test
-
-# Update visual baselines (after confirmed changes)
-npx playwright test --update-snapshots
-```
+- **Browser**: Chrome browser from /Applications (via MCP server)
+- **Methodology**: Screenshot validation using Playwright MCP server tools
 
 ## Refactoring Methodology
 
