@@ -1,3 +1,7 @@
+/* =============================================================================
+   IMPORTS & CONFIGURATION
+   ============================================================================= */
+
 @import "tailwindcss";
 
 @theme {
@@ -5,25 +9,39 @@
   --font-satoshi: var(--font-satoshi), sans-serif;
 }
 
+/* =============================================================================
+   GLOBAL RESETS & FOUNDATIONS
+   ============================================================================= */
+
 /* Box sizing for all elements */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* Custom CSS Variables for Complex Gradients */
+/* =============================================================================
+   CSS CUSTOM PROPERTIES (VARIABLES)
+   ============================================================================= */
+
 :root {
+  /* Background gradients */
   --gradient-bg: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
                  radial-gradient(circle at 80% 70%, rgba(255, 235, 59, 0.1) 0%, transparent 50%),
                  radial-gradient(circle at 20% 80%, rgba(156, 39, 176, 0.1) 0%, transparent 40%);
-
+  
+  /* Rainbow gradients for effects */
   --rainbow-gradient: linear-gradient(45deg, #ffeb3b, #4caf50, #2196f3, #9c27b0);
   --rainbow-radial: radial-gradient(circle, #ffeb3b 0%, #4caf50 25%, #2196f3 50%, #9c27b0 75%, #e91e63 100%);
-
+  
+  /* Section-specific backgrounds */
   --services-bg: linear-gradient(135deg, rgba(255, 235, 59, 0.05), rgba(156, 39, 176, 0.05));
   --footer-bg: linear-gradient(135deg, #333, #444);
 }
 
-/* Custom Animations */
+/* =============================================================================
+   ANIMATIONS & KEYFRAMES
+   ============================================================================= */
+
+/* Gradient text animation */
 @keyframes gradientShift {
   0%, 100% {
     background-position: 0% 50%;
@@ -33,47 +51,57 @@
   }
 }
 
-/* Gradient Text Animation */
-.gradient-text {
-  font-family: var(--font-satoshi);
-  background: linear-gradient(45deg, #9c27b0, #2196f3, #4caf50, #ffeb3b);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientShift 8s ease-in-out infinite;
+/* Hero logo animations - individual layer movements */
+@keyframes float-yellow {
+  0%, 100% {
+    transform: translate(-16px, 24px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-19px, 22px) rotate(0.5deg);
+  }
+  50% {
+    transform: translate(-14px, 21px) rotate(-0.3deg);
+  }
+  75% {
+    transform: translate(-18px, 26px) rotate(0.2deg);
+  }
 }
 
-/* Global Link Styles - Remove Underlines */
-a,
-a:link,
-a:visited,
-a:hover,
-a:active,
-nav a,
-nav a:link,
-nav a:visited,
-nav a:hover,
-nav a:active,
-.nav-links a,
-.nav-links a:link,
-.nav-links a:visited,
-.nav-links a:hover,
-.nav-links a:active,
-.quick-link,
-.quick-link:link,
-.quick-link:visited,
-.quick-link:hover,
-.quick-link:active {
-  text-decoration: none !important;
+@keyframes float-magenta {
+  0%, 100% {
+    transform: translate(-12px, -18px) rotate(0deg);
+  }
+  33% {
+    transform: translate(-9px, -20px) rotate(-0.4deg);
+  }
+  66% {
+    transform: translate(-14px, -15px) rotate(0.3deg);
+  }
 }
 
-/* Navigation Links */
-.nav-links a {
-  @apply text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300;
+@keyframes float-cyan {
+  0%, 100% {
+    transform: translate(24px, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(22px, 2px) rotate(0.2deg);
+  }
+  40% {
+    transform: translate(27px, -1px) rotate(-0.3deg);
+  }
+  60% {
+    transform: translate(23px, -2px) rotate(0.4deg);
+  }
+  80% {
+    transform: translate(26px, 1px) rotate(-0.2deg);
+  }
 }
 
-/* Font Family Classes */
+/* =============================================================================
+   TYPOGRAPHY SYSTEM
+   ============================================================================= */
+
+/* Font family utility classes */
 .font-wittgenstein {
   font-family: var(--font-wittgenstein);
 }
@@ -82,36 +110,7 @@ nav a:active,
   font-family: var(--font-satoshi);
 }
 
-/* Container Classes */
-.container-sm {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.container-md {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.container-lg {
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-/* Section Spacing */
-.section-padding {
-  padding: 4rem 2rem;
-}
-
-.services-background {
-  background: var(--services-bg);
-}
-
-.text-section-title.section-title-compact {
-  margin-bottom: 1rem;
-}
-
-/* Typography System */
+/* Heading styles */
 .text-headline {
   font-family: var(--font-satoshi);
   font-size: clamp(3rem, 8vw, 6rem);
@@ -127,6 +126,11 @@ nav a:active,
   margin-bottom: 3rem;
 }
 
+.text-section-title.section-title-compact {
+  margin-bottom: 1rem;
+}
+
+/* Body text styles */
 .text-subheading {
   font-size: 1.5rem;
   color: #555;
@@ -141,6 +145,7 @@ nav a:active,
   max-width: 650px;
 }
 
+/* Card text styles */
 .text-card-title {
   font-family: var(--font-satoshi);
   font-size: 1.3rem;
@@ -156,7 +161,142 @@ nav a:active,
   margin-bottom: 0.5rem;
 }
 
-/* Card Components */
+/* Gradient text effect */
+.gradient-text {
+  font-family: var(--font-satoshi);
+  background: linear-gradient(45deg, #9c27b0, #2196f3, #4caf50, #ffeb3b);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+/* =============================================================================
+   LAYOUT & CONTAINERS
+   ============================================================================= */
+
+/* Container width classes */
+.container-sm {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.container-md {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.container-lg {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Section spacing */
+.section-padding {
+  padding: 4rem 2rem;
+}
+
+/* Background utilities */
+.services-background {
+  background: var(--services-bg);
+}
+
+/* =============================================================================
+   HERO SECTION & LOGO ANIMATION
+   ============================================================================= */
+
+/* Hero layout */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  padding: 12rem 2rem 2rem;
+  gap: 4rem;
+}
+
+.hero-visual {
+  flex: 0 0 33.333%;
+  display: flex;
+  position: relative;
+}
+
+.hero-content {
+  flex: 0 0 66.666%;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+/* Animated logo container */
+.logo-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+/* White background circle for multiply blend mode */
+.logo-container::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
+  background: white;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* Logo layer positioning */
+.logo-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Individual logo layer animations with base offsets */
+.logo-yellow {
+  animation: float-yellow 8s ease-in-out infinite;
+  transform: translate(-16px, 24px);
+}
+
+.logo-magenta {
+  animation: float-magenta 10s ease-in-out infinite;
+  transform: translate(-12px, -18px);
+}
+
+.logo-cyan {
+  animation: float-cyan 12s ease-in-out infinite;
+  transform: translate(24px, 0);
+}
+
+/* =============================================================================
+   NAVIGATION COMPONENTS
+   ============================================================================= */
+
+/* Navigation link styling */
+.nav-links a {
+  @apply text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300;
+}
+
+/* =============================================================================
+   CARD COMPONENTS
+   ============================================================================= */
+
+/* Service cards */
 .card-service {
   background: white;
   padding: 2rem;
@@ -182,6 +322,7 @@ nav a:active,
   background: var(--rainbow-gradient);
 }
 
+/* Quick link cards */
 .card-quick-link {
   background: white;
   padding: 2rem 1.5rem;
@@ -213,7 +354,10 @@ nav a:active,
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* Footer Classes */
+/* =============================================================================
+   FOOTER COMPONENTS
+   ============================================================================= */
+
 .footer-heading {
   font-size: 1.3rem;
   color: #ffeb3b;
@@ -244,4 +388,59 @@ nav a:active,
   border-top: 1px solid #555;
   padding-top: 2rem;
   color: #bbb;
+}
+
+/* =============================================================================
+   GLOBAL LINK STYLES
+   ============================================================================= */
+
+/* Remove underlines from all links */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+nav a,
+nav a:link,
+nav a:visited,
+nav a:hover,
+nav a:active,
+.nav-links a,
+.nav-links a:link,
+.nav-links a:visited,
+.nav-links a:hover,
+.nav-links a:active,
+.quick-link,
+.quick-link:link,
+.quick-link:visited,
+.quick-link:hover,
+.quick-link:active {
+  text-decoration: none !important;
+}
+
+/* =============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================= */
+
+@media (max-width: 768px) {
+  /* Hero responsive layout */
+  .hero {
+    flex-direction: column;
+    padding: 8rem 1rem 2rem;
+    gap: 2rem;
+  }
+
+  .hero-visual,
+  .hero-content {
+    flex: none;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .logo-container {
+    max-width: 300px;
+    height: 300px;
+  }
 }
