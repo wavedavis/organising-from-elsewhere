@@ -54,16 +54,13 @@ src/
 │       └── logo-yellow.png      # Animated logo layer (yellow)
 ├── components/
 │   ├── Navigation.astro    # Fixed navigation with logo
-│   ├── Hero.astro         # Main hero section with animated logo
-│   ├── Services.astro     # Services grid
-│   ├── QuickLinks.astro   # Quick link cards
 │   └── Footer.astro       # Site footer
 ├── data/
 │   └── content.ts         # Shared data constants
 ├── layouts/
 │   └── Layout.astro       # Base HTML layout
 ├── pages/
-│   └── index.astro        # Main landing page
+│   └── index.astro        # Main landing page (includes hero, services, quicklinks)
 └── styles/
     └── global.css         # Global styles and CSS variables
 
