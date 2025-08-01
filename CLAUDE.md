@@ -48,10 +48,13 @@ src/
 │   │   ├── Satoshi-Variable.ttf                       # Variable weight sans-serif
 │   │   └── Satoshi-VariableItalic.ttf                 # Variable weight sans-serif italic
 │   └── images/
-│       └── OfE_Transparent_Logo_25.png  # Optimized organization logo
+│       ├── logo.png             # Main navigation logo
+│       ├── logo-cyan.png        # Animated logo layer (cyan)
+│       ├── logo-magenta.png     # Animated logo layer (magenta)
+│       └── logo-yellow.png      # Animated logo layer (yellow)
 ├── components/
 │   ├── Navigation.astro    # Fixed navigation with logo
-│   ├── Hero.astro         # Main hero section with optimized Image
+│   ├── Hero.astro         # Main hero section with animated logo
 │   ├── Services.astro     # Services grid
 │   ├── QuickLinks.astro   # Quick link cards
 │   └── Footer.astro       # Site footer
@@ -64,8 +67,13 @@ src/
 └── styles/
     └── global.css         # Global styles and CSS variables
 
-tests/
-└── visual-regression.spec.ts  # Playwright visual testing
+testing/
+├── README.md              # Testing documentation
+├── playwright.config.ts   # Playwright configuration
+├── spec/
+│   └── visual-regression.spec.ts  # Visual testing specs
+├── reports/               # Test reports (HTML output)
+└── results/               # Test results and artifacts
 
 public/
 └── favicon.svg           # Static assets served as-is
@@ -168,6 +176,11 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 
 ### Visual Regression Testing
 - **Framework**: Playwright MCP server for automated visual testing
+- **Location**: All testing files organized in `testing/` directory
+- **Configuration**: `testing/playwright.config.ts`
+- **Specs**: `testing/spec/visual-regression.spec.ts`
+- **Reports**: Generated in `testing/reports/`
+- **Results**: Stored in `testing/results/`
 - **Coverage**: Full page, component-level, responsive viewports
 - **Browser**: Chrome browser from /Applications (via MCP server)
 - **Methodology**: Screenshot validation using Playwright MCP server tools
