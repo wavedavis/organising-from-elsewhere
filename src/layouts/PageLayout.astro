@@ -1,0 +1,33 @@
+---
+import Layout from './Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+
+const { frontmatter } = Astro.props;
+const { title, description, pageTitle, intro } = frontmatter || {};
+---
+
+<Layout title={title} description={description}>
+  <Navigation />
+  
+  <Section padding="lg" class="pt-32 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+      {pageTitle && (
+        <h1 class="gradient-text text-headline">
+          {pageTitle}
+        </h1>
+      )}
+      {intro && (
+        <p class="text-intro mb-16">
+          {intro}
+        </p>
+      )}
+      <div class="prose prose-lg">
+        <slot />
+      </div>
+    </div>
+  </Section>
+
+  <Footer />
+</Layout>

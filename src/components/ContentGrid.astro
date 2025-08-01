@@ -22,12 +22,12 @@ export interface Props {
   };
 }
 
-const { 
-  title, 
-  items, 
-  cardSection, 
+const {
+  title,
+  items,
+  cardSection,
   cardBackground = 'services-bg',
-  viewAllButton 
+  viewAllButton
 } = Astro.props;
 ---
 
@@ -35,7 +35,7 @@ const {
   <h2 class="text-section-title">{title}</h2>
   <div class="space-y-12">
     {items.map((item) => (
-      <Card 
+      <Card
         href={item.href}
         section={cardSection}
         background={cardBackground}
@@ -47,8 +47,8 @@ const {
       />
     ))}
   </div>
-  <div class="mt-6">
-    <LinkButton 
+  <div class="mt-10">
+    <LinkButton
       href={viewAllButton.href}
       text={viewAllButton.text}
       background={viewAllButton.background}

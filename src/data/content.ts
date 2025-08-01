@@ -2,7 +2,7 @@ export const support = [
   {
     title: "Getting Started",
     icon: "🌱",
-    description: "Map your context, co-sense the interconnectedness, and learn a basic repertoire of practices",
+    description: "Map your context, co-sense interconnectedness, and learn a basic repertoire of practices",
     href: "support#getting-started"
   },
   {

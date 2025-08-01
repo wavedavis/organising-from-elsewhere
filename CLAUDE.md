@@ -63,9 +63,16 @@ src/
 ├── data/
 │   └── content.ts         # Shared data constants (support, blog, resources, footer, navigation)
 ├── layouts/
-│   └── Layout.astro       # Base HTML layout
+│   ├── Layout.astro       # Base HTML layout
+│   └── PageLayout.astro   # Common page layout with navigation and footer
 ├── pages/
-│   └── index.astro        # Main landing page (includes hero, services, content preview)
+│   ├── index.astro        # Main landing page (includes hero, services, content preview)
+│   ├── theory.md          # Theory page with sections for motivation, complex systems, etc.
+│   ├── framework.md       # Framework page with three pillars, commitment, review cycles
+│   ├── support.md         # Support page with getting started, consultation, training
+│   ├── resources.md       # Resources page with practice library, tools, case studies
+│   ├── about.md           # About page with story, team, partners, contact
+│   └── blog.md            # Blog placeholder page
 └── styles/
     └── global.css         # Global styles and CSS variables
 
@@ -215,10 +222,10 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 
 ### Phase 1: Foundation & Content
 - [x] Review and refactor code if needed (created reusable Card component)
-- [ ] Scaffold content pages based on navigation and footer links
+- [x] Scaffold content pages based on navigation and footer links
 - [ ] Set up infrastructure for blog and resource collections using Astro Content Collections
 - [ ] Add social links with proper URLs
-- [ ] Content migration from Jekyll (if applicable)
+- [ ] Initial content (from Google Docs and old website)
 
 ### Phase 2: User Experience
 - [ ] Add dark mode and OS-based trigger
