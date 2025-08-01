@@ -60,7 +60,7 @@ src/
 ├── layouts/
 │   └── Layout.astro       # Base HTML layout
 ├── pages/
-│   └── index.astro        # Main landing page (includes hero, services, quicklinks)
+│   └── index.astro        # Main landing page (includes hero, services, content preview)
 └── styles/
     └── global.css         # Global styles and CSS variables
 
@@ -142,7 +142,7 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 
 ### Data Architecture
 - **Shared Constants**: Centralized in `src/data/content.ts`
-- **Component Imports**: Services and QuickLinks data imported from shared source
+- **Component Imports**: Services, blog posts, resources, footer sections, and social links data imported from shared source
 - **DRY Principle**: Eliminates data duplication across components
 
 ### Font Management (Experimental Fonts API)

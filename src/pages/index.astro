@@ -6,70 +6,70 @@ import { Image } from 'astro:assets';
 import logoCyan from '../assets/images/logo-cyan.png';
 import logoMagenta from '../assets/images/logo-magenta.png';
 import logoYellow from '../assets/images/logo-yellow.png';
-import { services, quickLinks } from '../data/content';
+import { services, blogPosts, resources } from '../data/content';
 ---
 
 
 <Layout title="Organising from Elsewhere">
   <Navigation />
-  
+
   <!-- Hero Section -->
-  <section class="hero container-lg">
-    <div class="hero-visual">
-      <div class="logo-container">
-        <div class="logo-layer">
+  <section class="min-h-screen flex relative pt-56 pb-8 px-8 gap-16 container-lg md:flex-row flex-col md:pt-56 pt-32 md:gap-16 gap-8 md:px-8 px-4">
+    <div class="flex-none w-full md:w-1/3 flex relative">
+      <div class="relative w-full max-w-md h-96 md:h-[25rem] mx-auto before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-[90%] before:h-[90%] before:bg-white before:rounded-full before:-z-10">
+        <div class="absolute inset-0 w-full h-full">
           <Image
             src={logoYellow}
             alt=""
-            class="logo-element logo-yellow"
+            class="w-full h-full object-contain mix-blend-multiply logo-yellow"
           />
         </div>
-        <div class="logo-layer">
+        <div class="absolute inset-0 w-full h-full">
           <Image
             src={logoMagenta}
             alt=""
-            class="logo-element logo-magenta"
+            class="w-full h-full object-contain mix-blend-multiply logo-magenta"
           />
         </div>
-        <div class="logo-layer">
+        <div class="absolute inset-0 w-full h-full">
           <Image
             src={logoCyan}
             alt="Organising from Elsewhere Logo"
-            class="logo-element logo-cyan"
+            class="w-full h-full object-contain mix-blend-multiply logo-cyan"
           />
         </div>
       </div>
     </div>
 
-    <div class="hero-content">
+    <div class="flex-none w-full md:w-2/3 relative z-10 md:text-left text-center">
       <h1 class="gradient-text text-headline">
         New Ways of Organising for Social Change
       </h1>
 
-      <p class="text-subheading">
+      <p class="text-2xl text-gray-600 mb-8 max-w-2xl">
         We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality – moving beyond separation toward collective intelligence and transformative change.
       </p>
 
-      <p class="text-value-prop">
+      <p class="text-xl text-gray-600 mb-12 max-w-2xl">
         In the face of our escalating global polycrisis, traditional organising methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a framework and practices rooted in interconnectedness, enabling groups to harness full system intelligence and create more effective, life-affirming approaches to social change.
       </p>
     </div>
   </section>
 
   <!-- Services Section -->
-  <section class="section-padding services-background">
+  <section class="pt-24 pb-32 px-8 services-background">
     <div class="container-md">
-      <h2 class="text-section-title">
-        What We Offer
+      <h2 class="text-section-title text-center">
+        What we can help you with
       </h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
         {services.map((service) => (
           <div class="card-service card-gradient-border">
             <h3 class="text-card-title">
               {service.title}
             </h3>
-            <p class="text-gray-600 leading-relaxed">
+            <p class="text-description">
               {service.description}
             </p>
           </div>
@@ -78,24 +78,75 @@ import { services, quickLinks } from '../data/content';
     </div>
   </section>
 
-  <!-- Quick Links Section -->
-  <section class="text-center bg-white section-padding">
-    <div class="container-sm">
-      <h2 class="text-section-title section-title-compact">
-        Explore Our Work
-      </h2>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
-        {quickLinks.map((link) => (
-          <a href={link.href} class="card-quick-link">
-            <h4 class="text-card-subtitle relative z-10">
-              {link.title}
-            </h4>
-            <p class="text-sm text-gray-600 relative z-10">
-              {link.subtitle}
-            </p>
-          </a>
-        ))}
+  <!-- Content Preview Section -->
+  <section class="bg-white py-24 px-8">
+    <div class="container-md">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+        <!-- Blog Posts Column -->
+        <div>
+          <h2 class="text-section-title">Recent Writing</h2>
+          <div class="space-y-6">
+            {blogPosts.map((post) => (
+              <article class="border-b border-gray-200 pb-6 last:border-b-0">
+                <a href={post.href} class="block group">
+                  <h3 class="text-card-title group-hover:text-primary transition-colors duration-300">
+                    {post.title}
+                  </h3>
+                  <p class="text-description mb-3">
+                    {post.excerpt}
+                  </p>
+                  <time class="text-xs text-gray-500 font-satoshi">
+                    {new Date(post.date).toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </time>
+                </a>
+              </article>
+            ))}
+          </div>
+          <div class="mt-4">
+            <a href="/blog" class="inline-flex items-center text-primary font-satoshi font-medium hover:text-primary-hover transition-colors duration-300">
+              View all posts
+              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Resources Column -->
+        <div>
+          <h2 class="text-section-title">Fresh Resources</h2>
+          <div class="space-y-6">
+            {resources.map((resource) => (
+              <article class="border-b border-gray-200 pb-6 last:border-b-0">
+                <a href={resource.href} class="block group">
+                  <div class="flex items-start justify-between mb-2">
+                    <h3 class="text-card-title group-hover:text-primary transition-colors duration-300 flex-1">
+                      {resource.title}
+                    </h3>
+                    <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap">
+                      {resource.type}
+                    </span>
+                  </div>
+                  <p class="text-description">
+                    {resource.description}
+                  </p>
+                </a>
+              </article>
+            ))}
+          </div>
+          <div class="mt-4">
+            <a href="/resources" class="inline-flex items-center text-primary font-satoshi font-medium hover:text-primary-hover transition-colors duration-300">
+              Browse all resources
+              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

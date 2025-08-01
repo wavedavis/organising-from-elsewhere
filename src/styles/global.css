@@ -7,6 +7,17 @@
 @theme {
   --font-wittgenstein: var(--font-wittgenstein), serif;
   --font-satoshi: var(--font-satoshi), sans-serif;
+
+  /* Brand colors for Tailwind */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-text: var(--color-primary-text);
+  --color-brand-yellow: var(--color-brand-yellow);
+  --color-brand-green: var(--color-brand-green);
+  --color-brand-blue: var(--color-brand-blue);
+  --color-brand-purple: var(--color-brand-purple);
+  --color-brand-pink: var(--color-brand-pink);
 }
 
 /* =============================================================================
@@ -23,15 +34,31 @@
    ============================================================================= */
 
 :root {
+  /* Brand Color Palette */
+  --color-brand-yellow: #ffeb3b;
+  --color-brand-green: #4caf50;
+  --color-brand-blue: #2196f3;
+  --color-brand-purple: #9c27b0;
+  --color-brand-pink: #e91e63;
+
+  /* Interactive Colors */
+  --color-primary: #7c3aed;    /* purple-600 equivalent */
+  --color-primary-hover: #6d28d9; /* purple-700 equivalent */
+  --color-primary-light: #f3e8ff; /* purple-100 equivalent */
+  --color-primary-text: #581c87;  /* purple-800 equivalent for text on light backgrounds */
+
+  /* Accent Colors */
+  --color-accent-yellow: var(--color-brand-yellow);
+
   /* Background gradients */
   --gradient-bg: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
                  radial-gradient(circle at 80% 70%, rgba(255, 235, 59, 0.1) 0%, transparent 50%),
                  radial-gradient(circle at 20% 80%, rgba(156, 39, 176, 0.1) 0%, transparent 40%);
-  
+
   /* Rainbow gradients for effects */
-  --rainbow-gradient: linear-gradient(45deg, #ffeb3b, #4caf50, #2196f3, #9c27b0);
-  --rainbow-radial: radial-gradient(circle, #ffeb3b 0%, #4caf50 25%, #2196f3 50%, #9c27b0 75%, #e91e63 100%);
-  
+  --rainbow-gradient: linear-gradient(45deg, var(--color-brand-yellow), var(--color-brand-green), var(--color-brand-blue), var(--color-brand-purple));
+  --rainbow-radial: radial-gradient(circle, var(--color-brand-yellow) 0%, var(--color-brand-green) 25%, var(--color-brand-blue) 50%, var(--color-brand-purple) 75%, var(--color-brand-pink) 100%);
+
   /* Section-specific backgrounds */
   --services-bg: linear-gradient(135deg, rgba(255, 235, 59, 0.05), rgba(156, 39, 176, 0.05));
   --footer-bg: linear-gradient(135deg, #333, #444);
@@ -119,39 +146,28 @@
 
 .text-section-title {
   font-family: var(--font-satoshi);
-  font-size: 2.5rem;
-  font-weight: 700;
-  text-align: center;
-  color: #333;
-  margin-bottom: 3rem;
+  @apply text-4xl font-extrabold text-gray-700 mb-12;
 }
 
-.text-section-title.section-title-compact {
-  margin-bottom: 1rem;
-}
-
-/* Body text styles */
-.text-subheading {
-  font-size: 1.5rem;
-  color: #555;
-  margin-bottom: 2rem;
-  max-width: 600px;
-}
-
-.text-value-prop {
-  font-size: 1.1rem;
-  color: #666;
-  margin-bottom: 3rem;
-  max-width: 650px;
+/* Gradient text effect */
+.gradient-text {
+  font-family: var(--font-satoshi);
+  background: linear-gradient(45deg, var(--color-brand-purple), var(--color-brand-blue), var(--color-brand-green), var(--color-brand-yellow));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 8s ease-in-out infinite;
 }
 
 /* Card text styles */
 .text-card-title {
   font-family: var(--font-satoshi);
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: #333;
+  @apply text-xl font-extrabold text-gray-700 mb-4;
+}
+
+.text-description {
+  @apply text-gray-600 leading-relaxed;
 }
 
 .text-card-subtitle {
@@ -159,17 +175,6 @@
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-}
-
-/* Gradient text effect */
-.gradient-text {
-  font-family: var(--font-satoshi);
-  background: linear-gradient(45deg, #9c27b0, #2196f3, #4caf50, #ffeb3b);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientShift 8s ease-in-out infinite;
 }
 
 /* =============================================================================
@@ -192,80 +197,29 @@
   margin: 0 auto;
 }
 
-/* Section spacing */
-.section-padding {
-  padding: 4rem 2rem;
-}
-
 /* Background utilities */
 .services-background {
   background: var(--services-bg);
 }
 
 /* =============================================================================
+   NAVIGATION COMPONENTS
+   ============================================================================= */
+
+/* Navigation link styling */
+.nav-links a {
+  @apply text-gray-700 font-satoshi font-medium transition-colors duration-300;
+  color: #374151; /* gray-700 */
+}
+
+.nav-links a:hover {
+  color: var(--color-primary);
+}
+
+/* =============================================================================
    HERO SECTION & LOGO ANIMATION
    ============================================================================= */
 
-/* Hero layout */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  position: relative;
-  padding: 12rem 2rem 2rem;
-  gap: 4rem;
-}
-
-.hero-visual {
-  flex: 0 0 33.333%;
-  display: flex;
-  position: relative;
-}
-
-.hero-content {
-  flex: 0 0 66.666%;
-  text-align: left;
-  position: relative;
-  z-index: 2;
-}
-
-/* Animated logo container */
-.logo-container {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-  height: 400px;
-  margin: 0 auto;
-}
-
-/* White background circle for multiply blend mode */
-.logo-container::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  height: 90%;
-  background: white;
-  border-radius: 50%;
-  z-index: -1;
-}
-
-/* Logo layer positioning */
-.logo-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.logo-element {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
 
 /* Individual logo layer animations with base offsets */
 .logo-yellow {
@@ -284,15 +238,6 @@
 }
 
 /* =============================================================================
-   NAVIGATION COMPONENTS
-   ============================================================================= */
-
-/* Navigation link styling */
-.nav-links a {
-  @apply text-gray-700 font-satoshi font-medium hover:text-purple-600 transition-colors duration-300;
-}
-
-/* =============================================================================
    CARD COMPONENTS
    ============================================================================= */
 
@@ -301,7 +246,6 @@
   background: white;
   padding: 2rem;
   border-radius: 1.25rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   position: relative;
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -309,7 +253,7 @@
 
 .card-service:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .card-gradient-border::before {
@@ -322,72 +266,13 @@
   background: var(--rainbow-gradient);
 }
 
-/* Quick link cards */
-.card-quick-link {
-  background: white;
-  padding: 2rem 1.5rem;
-  border-radius: 0.9375rem;
-  text-decoration: none;
-  color: #333;
-  border: 2px solid transparent;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  display: block;
-}
-
-.card-quick-link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--rainbow-gradient);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.card-quick-link:hover::before {
-  opacity: 0.1;
-}
-
-.card-quick-link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-}
-
 /* =============================================================================
    FOOTER COMPONENTS
    ============================================================================= */
 
-.footer-heading {
-  font-size: 1.3rem;
-  color: #ffeb3b;
-  margin-bottom: 1.5rem;
-}
-
-.footer-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-list-item {
-  margin-bottom: 0.8rem;
-}
-
-.footer-link {
-  color: #ddd;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.footer-link:hover {
-  color: #ffeb3b;
-}
-
-.footer-bottom {
-  border-top: 1px solid #555;
-  padding-top: 2rem;
-  color: #bbb;
+/* Footer link hover states using custom color variables */
+.footer-link-styled:hover {
+  color: var(--color-accent-yellow);
 }
 
 /* =============================================================================
@@ -409,12 +294,7 @@ nav a:active,
 .nav-links a:link,
 .nav-links a:visited,
 .nav-links a:hover,
-.nav-links a:active,
-.quick-link,
-.quick-link:link,
-.quick-link:visited,
-.quick-link:hover,
-.quick-link:active {
+.nav-links a:active {
   text-decoration: none !important;
 }
 
@@ -423,24 +303,5 @@ nav a:active,
    ============================================================================= */
 
 @media (max-width: 768px) {
-  /* Hero responsive layout */
-  .hero {
-    flex-direction: column;
-    padding: 8rem 1rem 2rem;
-    gap: 2rem;
-  }
-
-  .hero-visual,
-  .hero-content {
-    flex: none;
-  }
-
-  .hero-content {
-    text-align: center;
-  }
-
-  .logo-container {
-    max-width: 300px;
-    height: 300px;
-  }
+  /* Responsive adjustments handled by Tailwind utilities */
 }
