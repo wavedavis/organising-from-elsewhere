@@ -1,0 +1,56 @@
+---
+export interface Props {
+  background?: 'white' | 'services' | 'gradient' | 'custom';
+  containerSize?: 'sm' | 'md' | 'lg' | 'none';
+  padding?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+  style?: string;
+}
+
+const { 
+  background = 'white',
+  containerSize = 'md',
+  padding = 'lg',
+  class: className = '',
+  style = ''
+} = Astro.props;
+
+const backgroundClasses = {
+  white: 'bg-white',
+  services: 'services-background',
+  gradient: '',
+  custom: ''
+};
+
+const containerClasses = {
+  sm: 'container-sm',
+  md: 'container-md',
+  lg: 'container-lg',
+  none: ''
+};
+
+const paddingClasses = {
+  sm: 'py-12 px-4',
+  md: 'py-16 px-6',
+  lg: 'py-24 px-8',
+  xl: 'pt-24 pb-32 px-8'
+};
+
+const sectionClasses = [
+  backgroundClasses[background],
+  paddingClasses[padding],
+  className
+].filter(Boolean).join(' ');
+
+const hasContainer = containerSize !== 'none';
+---
+
+<section class={sectionClasses} style={style}>
+  {hasContainer ? (
+    <div class={containerClasses[containerSize]}>
+      <slot />
+    </div>
+  ) : (
+    <slot />
+  )}
+</section>

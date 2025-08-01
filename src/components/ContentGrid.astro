@@ -1,0 +1,57 @@
+---
+import Card from './Card.astro';
+import LinkButton from './LinkButton.astro';
+
+export interface Props {
+  title: string;
+  items: Array<{
+    title: string;
+    description?: string;
+    excerpt?: string;
+    href: string;
+    type?: string;
+    date?: string;
+    icon?: string;
+  }>;
+  cardSection: 'blog' | 'resources' | 'support' | 'theory' | 'framework' | 'about';
+  cardBackground?: 'white' | 'services-bg';
+  viewAllButton: {
+    href: string;
+    text: string;
+    background: string;
+  };
+}
+
+const { 
+  title, 
+  items, 
+  cardSection, 
+  cardBackground = 'services-bg',
+  viewAllButton 
+} = Astro.props;
+---
+
+<div>
+  <h2 class="text-section-title">{title}</h2>
+  <div class="space-y-12">
+    {items.map((item) => (
+      <Card 
+        href={item.href}
+        section={cardSection}
+        background={cardBackground}
+        title={item.title}
+        description={item.description || item.excerpt || ''}
+        badge={item.type ? { text: item.type } : undefined}
+        date={item.date}
+        icon={item.icon}
+      />
+    ))}
+  </div>
+  <div class="mt-6">
+    <LinkButton 
+      href={viewAllButton.href}
+      text={viewAllButton.text}
+      background={viewAllButton.background}
+    />
+  </div>
+</div>

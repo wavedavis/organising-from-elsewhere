@@ -1,0 +1,41 @@
+---
+export interface Props {
+  href: string;
+  text: string;
+  background?: string;
+  showArrow?: boolean;
+  class?: string;
+}
+
+const { 
+  href, 
+  text, 
+  background = 'var(--color-primary)', 
+  showArrow = true,
+  class: className = '' 
+} = Astro.props;
+
+const buttonClasses = [
+  'inline-flex',
+  'items-center',
+  'text-white',
+  'font-satoshi',
+  'font-medium',
+  'px-6',
+  'py-3',
+  'rounded-full',
+  'transition-all',
+  'duration-300',
+  'hover:scale-105',
+  className
+].filter(Boolean).join(' ');
+---
+
+<a href={href} class={buttonClasses} style={`background: ${background};`}>
+  {text}
+  {showArrow && (
+    <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+  )}
+</a>

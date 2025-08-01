@@ -2,10 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import { Image } from 'astro:assets';
-import logoCyan from '../assets/images/logo-cyan.png';
-import logoMagenta from '../assets/images/logo-magenta.png';
-import logoYellow from '../assets/images/logo-yellow.png';
+import Card from '../components/Card.astro';
+import LinkButton from '../components/LinkButton.astro';
+import AnimatedLogo from '../components/AnimatedLogo.astro';
+import Section from '../components/Section.astro';
+import ContentGrid from '../components/ContentGrid.astro';
 import { support, blogPosts, resources } from '../data/content';
 ---
 
@@ -16,29 +17,7 @@ import { support, blogPosts, resources } from '../data/content';
   <!-- Hero Section -->
   <section class="min-h-screen flex relative pt-56 pb-8 px-8 gap-16 container-lg md:flex-row flex-col md:pt-56 pt-32 md:gap-16 gap-8 md:px-8 px-4">
     <div class="flex-none w-full md:w-1/3 flex relative">
-      <div class="relative w-full max-w-md h-96 md:h-[25rem] mx-auto before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-[90%] before:h-[90%] before:bg-white before:rounded-full before:-z-10">
-        <div class="absolute inset-0 w-full h-full">
-          <Image
-            src={logoYellow}
-            alt=""
-            class="w-full h-full object-contain mix-blend-multiply logo-yellow"
-          />
-        </div>
-        <div class="absolute inset-0 w-full h-full">
-          <Image
-            src={logoMagenta}
-            alt=""
-            class="w-full h-full object-contain mix-blend-multiply logo-magenta"
-          />
-        </div>
-        <div class="absolute inset-0 w-full h-full">
-          <Image
-            src={logoCyan}
-            alt="Organising from Elsewhere Logo"
-            class="w-full h-full object-contain mix-blend-multiply logo-cyan"
-          />
-        </div>
-      </div>
+      <AnimatedLogo size="lg" />
     </div>
 
     <div class="flex-none w-full md:w-2/3 relative z-10 md:text-left text-center">
@@ -57,102 +36,51 @@ import { support, blogPosts, resources } from '../data/content';
   </section>
 
   <!-- Support Section -->
-  <section class="pt-24 pb-32 px-8 services-background">
-    <div class="container-md">
-      <h2 class="text-section-title text-center">
-        What we can help you with
-      </h2>
+  <Section background="services" padding="xl">
+    <h2 class="text-section-title text-center">
+      What we can help you with
+    </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
-        {support.map((service) => (
-          <div class="card card-white card-border-support">
-            <a href={service.href} class="block group">
-              <h3 class="text-card-title group-hover:text-support transition-colors duration-300 flex items-center gap-3">
-                <span class="text-2xl">{service.icon}</span>
-                {service.title}
-              </h3>
-              <p class="text-description">
-                {service.description}
-              </p>
-            </a>
-          </div>
-        ))}
-      </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+      {support.map((service) => (
+        <Card 
+          href={service.href}
+          section="support"
+          background="white"
+          title={service.title}
+          description={service.description}
+          icon={service.icon}
+        />
+      ))}
     </div>
-  </section>
+  </Section>
 
   <!-- Content Preview Section -->
-  <section class="bg-white py-24 px-8">
-    <div class="container-md">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
-        <!-- Blog Posts Column -->
-        <div>
-          <h2 class="text-section-title">Recent Writing</h2>
-          <div class="space-y-12">
-            {blogPosts.map((post) => (
-              <article class="card card-services-bg card-border-blog">
-                <a href={post.href} class="block group">
-                  <h3 class="text-card-title group-hover:text-primary transition-colors duration-300">
-                    {post.title}
-                  </h3>
-                  <p class="text-description mb-4">
-                    {post.excerpt}
-                  </p>
-                  <time class="text-xs text-gray-500 font-satoshi">
-                    {new Date(post.date).toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric'
-                    })}
-                  </time>
-                </a>
-              </article>
-            ))}
-          </div>
-          <div class="mt-6">
-            <a href="/blog" class="inline-flex items-center text-white font-satoshi font-medium px-6 py-3 rounded-full transition-all duration-300 hover:scale-105" style="background: var(--rainbow-gradient);">
-              View all posts
-              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
+  <Section background="white" padding="lg">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+      <ContentGrid 
+        title="Recent Writing"
+        items={blogPosts}
+        cardSection="blog"
+        viewAllButton={{
+          href: "/blog",
+          text: "View all posts",
+          background: "var(--rainbow-gradient)"
+        }}
+      />
 
-        <!-- Resources Column -->
-        <div>
-          <h2 class="text-section-title">Fresh Resources</h2>
-          <div class="space-y-12">
-            {resources.map((resource) => (
-              <article class="card card-services-bg card-border-resources">
-                <a href={resource.href} class="block group">
-                  <div class="flex items-start justify-between mb-3">
-                    <h3 class="text-card-title group-hover:text-primary transition-colors duration-300 flex-1">
-                      {resource.title}
-                    </h3>
-                    <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap flex-shrink-0">
-                      {resource.type}
-                    </span>
-                  </div>
-                  <p class="text-description">
-                    {resource.description}
-                  </p>
-                </a>
-              </article>
-            ))}
-          </div>
-          <div class="mt-6">
-            <a href="/resources" class="inline-flex items-center text-white font-satoshi font-medium px-6 py-3 rounded-full transition-all duration-300 hover:scale-105" style="background: var(--color-resources);">
-              Browse all resources
-              <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
+      <ContentGrid 
+        title="Fresh Resources"
+        items={resources}
+        cardSection="resources"
+        viewAllButton={{
+          href: "/resources",
+          text: "Browse all resources",
+          background: "var(--color-resources)"
+        }}
+      />
     </div>
-  </section>
+  </Section>
 
   <Footer />
 </Layout>

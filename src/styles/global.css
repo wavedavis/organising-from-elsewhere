@@ -451,21 +451,7 @@ p a[href="blog"]:hover, p a[href^="blog"]:hover {
    ============================================================================= */
 
 /* Remove underlines from all links */
-a,
-a:link,
-a:visited,
-a:hover,
-a:active,
-nav a,
-nav a:link,
-nav a:visited,
-nav a:hover,
-nav a:active,
-.nav-links a,
-.nav-links a:link,
-.nav-links a:visited,
-.nav-links a:hover,
-.nav-links a:active {
+a {
   text-decoration: none !important;
 }
 

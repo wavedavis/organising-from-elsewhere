@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import logoCyan from '../assets/images/logo-cyan.png';
+import logoMagenta from '../assets/images/logo-magenta.png';
+import logoYellow from '../assets/images/logo-yellow.png';
+
+export interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { size = 'lg', class: className = '' } = Astro.props;
+
+const sizeClasses = {
+  sm: 'w-48 h-48 md:h-52',
+  md: 'w-64 h-64 md:h-72',
+  lg: 'w-full max-w-md h-96 md:h-[25rem]'
+};
+
+const containerClasses = [
+  'relative',
+  sizeClasses[size],
+  'mx-auto',
+  `before:content-['']`,
+  'before:absolute',
+  'before:top-1/2',
+  'before:left-1/2',
+  'before:-translate-x-1/2',
+  'before:-translate-y-1/2',
+  'before:w-[90%]',
+  'before:h-[90%]',
+  'before:bg-white',
+  'before:rounded-full',
+  'before:-z-10',
+  className
+].filter(Boolean).join(' ');
+---
+
+<div class={containerClasses}>
+  <div class="absolute inset-0 w-full h-full">
+    <Image
+      src={logoYellow}
+      alt=""
+      class="w-full h-full object-contain mix-blend-multiply logo-yellow"
+    />
+  </div>
+  <div class="absolute inset-0 w-full h-full">
+    <Image
+      src={logoMagenta}
+      alt=""
+      class="w-full h-full object-contain mix-blend-multiply logo-magenta"
+    />
+  </div>
+  <div class="absolute inset-0 w-full h-full">
+    <Image
+      src={logoCyan}
+      alt="Organising from Elsewhere Logo"
+      class="w-full h-full object-contain mix-blend-multiply logo-cyan"
+    />
+  </div>
+</div>

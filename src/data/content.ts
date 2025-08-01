@@ -121,3 +121,12 @@ export const socialLinks = [
   { text: "Newsletter", href: "#newsletter" },
   { text: "Blog", href: "blog" }
 ];
+
+export const navigationLinks = [
+  { text: "Theory", href: "theory" },
+  { text: "Framework", href: "framework" },
+  { text: "Support", href: "support" },
+  { text: "Resources", href: "resources" },
+  { text: "About", href: "about" },
+  { text: "Blog", href: "blog" }
+];

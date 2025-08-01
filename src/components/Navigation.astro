@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/images/logo.png';
+import { navigationLinks } from '../data/content';
 ---
 
 <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-lg z-50 px-8 py-4">
@@ -14,12 +15,9 @@ import logo from '../assets/images/logo.png';
       <span class="font-satoshi font-extrabold text-md leading-[0.9]">Organising<br/>from<br/>Elsewhere</span>
     </a>
     <ul class="nav-links hidden md:flex gap-8 list-none">
-      <li><a href="theory">Theory</a></li>
-      <li><a href="framework">Framework</a></li>
-      <li><a href="support">Support</a></li>
-      <li><a href="resources">Resources</a></li>
-      <li><a href="about">About</a></li>
-      <li><a href="blog">Blog</a></li>
+      {navigationLinks.map((link) => (
+        <li><a href={link.href}>{link.text}</a></li>
+      ))}
     </ul>
     <!-- Mobile menu toggle (can be implemented later) -->
     <div class="md:hidden">

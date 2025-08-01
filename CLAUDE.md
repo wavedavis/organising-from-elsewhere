@@ -54,9 +54,14 @@ src/
 │       └── logo-yellow.png      # Animated logo layer (yellow)
 ├── components/
 │   ├── Navigation.astro    # Fixed navigation with logo
-│   └── Footer.astro       # Site footer
+│   ├── Footer.astro       # Site footer
+│   ├── Card.astro         # Reusable card component with section-aware styling
+│   ├── LinkButton.astro   # Button component with arrow icon
+│   ├── AnimatedLogo.astro # Three-layer animated logo component
+│   ├── Section.astro      # Section wrapper with consistent padding and backgrounds
+│   └── ContentGrid.astro  # Grid layout for content cards with view-all button
 ├── data/
-│   └── content.ts         # Shared data constants
+│   └── content.ts         # Shared data constants (support, blog, resources, footer, navigation)
 ├── layouts/
 │   └── Layout.astro       # Base HTML layout
 ├── pages/
@@ -209,9 +214,10 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 ## Development Roadmap
 
 ### Phase 1: Foundation & Content
-- [ ] Review and refactor code if needed
+- [x] Review and refactor code if needed (created reusable Card component)
 - [ ] Scaffold content pages based on navigation and footer links
 - [ ] Set up infrastructure for blog and resource collections using Astro Content Collections
+- [ ] Add social links with proper URLs
 - [ ] Content migration from Jekyll (if applicable)
 
 ### Phase 2: User Experience
@@ -222,7 +228,6 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 
 ### Phase 3: Infrastructure & Features
 - [ ] Set up deployment pipeline (GitHub Pages configuration)
-- [ ] Add social links with proper URLs
 - [ ] Contact form implementation
 - [ ] Newsletter signup functionality
 - [ ] Search functionality for content
