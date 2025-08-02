@@ -1,0 +1,76 @@
+/* =============================================================================
+   CARD COMPONENTS
+   ============================================================================= */
+
+/* Generic card base styles */
+.card {
+  padding: 2rem;
+  border-radius: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Card background variations */
+.card-white {
+  background: white;
+}
+
+.card-gradient {
+  background: var(--services-bg);
+}
+
+/* Card gradient borders */
+.card-gradient-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--rainbow-gradient);
+}
+
+/* Section-specific card borders - DRY approach using custom properties */
+.card-border-theory::before,
+.card-border-framework::before,
+.card-border-support::before,
+.card-border-resources::before,
+.card-border-about::before,
+.card-border-blog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.card-border-theory::before {
+  background: var(--color-theory);
+}
+
+.card-border-framework::before {
+  background: var(--color-framework);
+}
+
+.card-border-support::before {
+  background: var(--color-support);
+}
+
+.card-border-resources::before {
+  background: var(--color-resources);
+}
+
+.card-border-about::before {
+  background: var(--color-about);
+}
+
+.card-border-blog::before {
+  background: var(--color-blog);
+}

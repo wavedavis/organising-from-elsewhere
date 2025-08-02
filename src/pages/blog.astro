@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import ContentGrid from '../components/ContentGrid.astro';
+
+// Get blog posts, sorted by date (newest first)
+const blogPosts = await getCollection('blog', ({ data }) => {
+  return data.draft !== true;
+});
+
+const sortedPosts = blogPosts.sort((a, b) => {
+  return new Date(b.data.publishedDate).getTime() - new Date(a.data.publishedDate).getTime();
+});
+
+// Transform blog posts for ContentGrid
+const blogItems = sortedPosts.map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  href: `/blog/${post.slug}`,
+  date: post.data.publishedDate.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  }),
+  type: `By ${post.data.author}`
+}));
+---
+
+<Layout 
+  title="Blog - Organising from Elsewhere" 
+  description="Insights, stories, and reflections from the edges of what's possible when we organize from interconnectedness rather than separation."
+>
+  <Navigation />
+  
+  <Section padding="lg" class="pt-32 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="gradient-text text-headline">
+        Blog
+      </h1>
+      <p class="text-intro mb-16">
+        Insights, stories, and reflections from the edges of what's possible when we organize from interconnectedness rather than separation.
+      </p>
+      
+      {blogItems.length > 0 ? (
+        <ContentGrid
+          title="Latest Posts"
+          items={blogItems}
+          cardSection="blog"
+          cardBackground="gradient"
+          viewAllButton={{
+            href: "#newsletter",
+            text: "Subscribe to Newsletter",
+            background: "var(--color-blog)"
+          }}
+        />
+      ) : (
+        <div class="prose prose-lg">
+          <p>Our blog explores the edges of what's possible when we organize from interconnectedness. Here you'll find:</p>
+          <ul>
+            <li>Deep dives into theory and practice</li>
+            <li>Stories from the field</li>
+            <li>Reflections on challenges and breakthroughs</li>
+            <li>Conversations with practitioners and thinkers</li>
+            <li>Updates on our evolving understanding</li>
+          </ul>
+          <p><em>Blog posts coming soon. Subscribe to our newsletter to be notified when we publish new content.</em></p>
+        </div>
+      )}
+    </div>
+  </Section>
+
+  <Footer />
+</Layout>

@@ -14,8 +14,8 @@ export interface Props {
     icon?: string;
   }>;
   cardSection: 'blog' | 'resources' | 'support' | 'theory' | 'framework' | 'about';
-  cardBackground?: 'white' | 'services-bg';
-  viewAllButton: {
+  cardBackground?: 'white' | 'gradient';
+  viewAllButton?: {
     href: string;
     text: string;
     background: string;
@@ -26,7 +26,7 @@ const {
   title,
   items,
   cardSection,
-  cardBackground = 'services-bg',
+  cardBackground = 'gradient',
   viewAllButton
 } = Astro.props;
 ---
@@ -47,11 +47,13 @@ const {
       />
     ))}
   </div>
-  <div class="mt-10">
-    <LinkButton
-      href={viewAllButton.href}
-      text={viewAllButton.text}
-      background={viewAllButton.background}
-    />
-  </div>
+  {viewAllButton && (
+    <div class="mt-10">
+      <LinkButton
+        href={viewAllButton.href}
+        text={viewAllButton.text}
+        background={viewAllButton.background}
+      />
+    </div>
+  )}
 </div>

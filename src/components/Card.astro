@@ -2,7 +2,7 @@
 export interface Props {
   href?: string;
   section: 'support' | 'blog' | 'resources' | 'theory' | 'framework' | 'about';
-  background?: 'white' | 'services-bg';
+  background?: 'white' | 'gradient';
   title: string;
   description: string;
   icon?: string;
@@ -28,7 +28,7 @@ const {
 
 const cardClasses = [
   'card',
-  background === 'white' ? 'card-white' : 'card-services-bg',
+  background === 'white' ? 'card-white' : 'card-gradient',
   `card-border-${section}`,
   className
 ].filter(Boolean).join(' ');

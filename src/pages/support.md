@@ -27,7 +27,7 @@ Our consultation services provide ongoing support for organizations implementing
 
 Consultation can be short-term for specific transitions or long-term for deeper transformation.
 
-## Training Programs {#training}
+## Training Programs
 
 Our training programs build capacity for radical listening and collective intelligence. These include:
 
@@ -38,7 +38,7 @@ Our training programs build capacity for radical listening and collective intell
 
 All trainings emphasize experiential learning and practical application.
 
-## Community Support {#community}
+## Community Support
 
 Transformation happens in relationship. Our community support includes:
 

@@ -1,0 +1,89 @@
+/* =============================================================================
+   NAVIGATION COMPONENTS
+   ============================================================================= */
+
+/* Navigation link styling */
+.nav-links a {
+  @apply text-gray-700 font-satoshi font-medium transition-colors duration-300;
+  color: #374151; /* gray-700 */
+}
+
+/* Active navigation link */
+.nav-links .nav-link-active {
+  @apply font-semibold;
+}
+
+/* Section-specific active navigation colors */
+.nav-links a[href="/theory"].nav-link-active {
+  color: var(--color-theory-dark);
+}
+
+.nav-links a[href="/framework"].nav-link-active {
+  color: var(--color-framework);
+}
+
+.nav-links a[href="/support"].nav-link-active {
+  color: var(--color-support);
+}
+
+.nav-links a[href="/resources"].nav-link-active {
+  color: var(--color-resources);
+}
+
+.nav-links a[href="/about"].nav-link-active {
+  color: var(--color-about);
+}
+
+.nav-links a[href="/blog"].nav-link-active {
+  color: var(--color-blog);
+}
+
+/* Section-specific navigation hover colors - DRY approach with shared logic */
+.nav-links a[href="/theory"]:hover {
+  color: var(--color-theory-dark);
+}
+
+.nav-links a[href="/framework"]:hover {
+  color: var(--color-framework);
+}
+
+.nav-links a[href="/support"]:hover {
+  color: var(--color-support);
+}
+
+.nav-links a[href="/resources"]:hover {
+  color: var(--color-resources);
+}
+
+.nav-links a[href="/about"]:hover {
+  color: var(--color-about);
+}
+
+.nav-links a[href="/blog"]:hover {
+  color: var(--color-resources); /* Using purple for blog as rainbow can't be used for text */
+}
+
+/* =============================================================================
+   FOOTER COMPONENTS
+   ============================================================================= */
+
+/* Footer link hover states by section - DRY approach */
+.footer-link-theory:hover {
+  color: var(--color-theory);
+}
+
+.footer-link-framework:hover {
+  color: var(--color-framework);
+}
+
+.footer-link-support:hover {
+  color: var(--color-support);
+}
+
+.footer-link-resources:hover {
+  color: var(--color-resources);
+}
+
+.footer-link-about:hover {
+  color: var(--color-about);
+}

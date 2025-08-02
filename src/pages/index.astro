@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -6,7 +7,40 @@ import Card from '../components/Card.astro';
 import AnimatedLogo from '../components/AnimatedLogo.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
-import { support, blogPosts, resources } from '../data/content';
+import { support } from '../data/content';
+
+// Get recent blog posts
+const blogCollection = await getCollection('blog', ({ data }) => {
+  return data.draft !== true;
+});
+
+const recentBlogPosts = blogCollection
+  .sort((a, b) => new Date(b.data.publishedDate).getTime() - new Date(a.data.publishedDate).getTime())
+  .slice(0, 3)
+  .map((post) => ({
+    title: post.data.title,
+    excerpt: post.data.description,
+    date: post.data.publishedDate.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }),
+    href: `/blog/${post.slug}`
+  }));
+
+// Get recent resources
+const resourcesCollection = await getCollection('resources', ({ data }) => {
+  return data.draft !== true;
+});
+
+const recentResources = resourcesCollection
+  .slice(0, 3)
+  .map((resource) => ({
+    title: resource.data.title,
+    description: resource.data.description,
+    type: resource.data.tags.slice(0, 1).join(', '), // Show first tag as type
+    href: `/resources/${resource.slug}`
+  }));
 ---
 
 
@@ -59,7 +93,7 @@ import { support, blogPosts, resources } from '../data/content';
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
       <ContentGrid 
         title="Recent Writing"
-        items={blogPosts}
+        items={recentBlogPosts}
         cardSection="blog"
         viewAllButton={{
           href: "/blog",
@@ -70,7 +104,7 @@ import { support, blogPosts, resources } from '../data/content';
 
       <ContentGrid 
         title="Fresh Resources"
-        items={resources}
+        items={recentResources}
         cardSection="resources"
         viewAllButton={{
           href: "/resources",

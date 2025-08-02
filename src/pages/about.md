@@ -5,7 +5,7 @@ pageTitle: "About"
 intro: "We are a network of practitioners, thinkers, and activists exploring new ways of organizing that reflect the interconnected nature of reality and support life-affirming social change."
 ---
 
-## Our Story {#story}
+## Our Story
 
 Organising from Elsewhere emerged from years of experimentation in social movements, organizations, and communities seeking more life-affirming ways of working together. 
 
@@ -13,7 +13,7 @@ Our journey began with a simple question: What if the way we organize could refl
 
 Today, we're a growing network of practitioners committed to nurturing collective intelligence and interconnected ways of organizing for social change.
 
-## Team {#team}
+## Team
 
 Our team brings together diverse perspectives and experiences:
 
@@ -25,7 +25,7 @@ Our team brings together diverse perspectives and experiences:
 
 We operate as a distributed team, practicing the principles we teach.
 
-## Partners {#partners}
+## Partners
 
 We work in partnership with:
 
@@ -37,7 +37,7 @@ We work in partnership with:
 
 These partnerships enrich our understanding and expand our impact.
 
-## Contact {#contact}
+## Contact
 
 We'd love to hear from you. Whether you're:
 

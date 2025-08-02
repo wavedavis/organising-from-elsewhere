@@ -1,0 +1,166 @@
+/* =============================================================================
+   TYPOGRAPHY SYSTEM
+   ============================================================================= */
+
+/* Font family utility classes */
+.font-wittgenstein {
+  font-family: var(--font-wittgenstein);
+}
+
+.font-satoshi {
+  font-family: var(--font-satoshi);
+}
+
+/* Heading styles */
+.text-headline {
+  font-family: var(--font-satoshi);
+  font-size: clamp(3rem, 8vw, 6rem);
+  @apply font-extrabold tracking-tight leading-none pb-8;
+}
+
+.text-section-title {
+  font-family: var(--font-satoshi);
+  @apply text-4xl font-extrabold text-gray-700 mt-8 mb-12;
+}
+
+/* Gradient text effect */
+.gradient-text {
+  font-family: var(--font-satoshi);
+  background: linear-gradient(45deg, var(--color-brand-purple), var(--color-brand-blue), var(--color-brand-green), var(--color-brand-yellow));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+/* Card text styles */
+.text-card-title {
+  font-family: var(--font-satoshi);
+  @apply text-xl font-extrabold leading-tight text-gray-700 mb-4;
+}
+
+/* Intro text style */
+.text-intro {
+  @apply text-2xl text-gray-600 mb-8 max-w-2xl;
+}
+
+/* Description text */
+.text-description {
+  @apply text-gray-600 leading-relaxed;
+}
+
+.text-card-subtitle {
+  font-family: var(--font-satoshi);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Section-specific hover colors for card titles */
+.group:hover .group-hover\:text-support {
+  color: var(--color-support);
+}
+
+/* =============================================================================
+   SECTION-SPECIFIC LINK COLORS
+   ============================================================================= */
+
+/* Section colors for links in paragraph text - DRY approach using CSS custom properties */
+p a[href="theory"],
+p a[href^="theory#"] {
+  color: var(--color-theory-dark);
+}
+
+p a[href="framework"],
+p a[href^="framework#"] {
+  color: var(--color-framework);
+}
+
+p a[href="support"],
+p a[href^="support#"] {
+  color: var(--color-support);
+}
+
+p a[href="resources"],
+p a[href^="resources#"] {
+  color: var(--color-resources);
+}
+
+p a[href="about"],
+p a[href^="about#"] {
+  color: var(--color-about);
+}
+
+p a[href="blog"],
+p a[href^="blog"] {
+  color: var(--color-resources); /* Using purple since rainbow can't be used for text */
+}
+
+/* Hover effects for section links in paragraphs - DRY approach */
+p a[href="theory"]:hover,
+p a[href^="theory#"]:hover {
+  color: color-mix(in srgb, var(--color-theory-dark) 80%, black);
+}
+
+p a[href="framework"]:hover,
+p a[href^="framework#"]:hover {
+  color: color-mix(in srgb, var(--color-framework) 80%, black);
+}
+
+p a[href="support"]:hover,
+p a[href^="support#"]:hover {
+  color: color-mix(in srgb, var(--color-support) 80%, black);
+}
+
+p a[href="resources"]:hover,
+p a[href^="resources#"]:hover {
+  color: color-mix(in srgb, var(--color-resources) 80%, black);
+}
+
+p a[href="about"]:hover,
+p a[href^="about#"]:hover {
+  color: color-mix(in srgb, var(--color-about) 80%, black);
+}
+
+p a[href="blog"]:hover,
+p a[href^="blog"]:hover {
+  color: color-mix(in srgb, var(--color-resources) 80%, black);
+}
+
+/* =============================================================================
+   PROSE CONTENT
+   ============================================================================= */
+
+/* Prose content styling for markdown pages */
+.prose {
+  font-family: var(--font-wittgenstein);
+  color: #374151; /* gray-700 */
+}
+
+.prose h2 {
+  font-family: var(--font-satoshi);
+  @apply text-3xl font-bold text-gray-800 mt-12 mb-6;
+}
+
+.prose h3 {
+  font-family: var(--font-satoshi);
+  @apply text-2xl font-bold text-gray-800 mt-8 mb-4;
+}
+
+.prose p {
+  @apply mb-6 leading-relaxed text-lg;
+}
+
+.prose ul,
+.prose ol {
+  @apply mb-6 ml-6;
+}
+
+.prose li {
+  @apply mb-2 text-lg;
+}
+
+.prose strong {
+  @apply font-bold text-gray-900;
+}

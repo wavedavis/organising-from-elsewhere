@@ -17,7 +17,7 @@ Reality operates as a complex, interconnected system where everything affects ev
 
 By understanding organizations as living systems rather than machines, we can work with natural patterns of emergence, adaptation, and collective intelligence.
 
-## Constraints & Change {#constraints-change}
+## Constraints & Change
 
 Change happens not through force or control, but by shifting the constraints that shape behavior. When we change the conditions within which people organize, new possibilities naturally emerge.
 

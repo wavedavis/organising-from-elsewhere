@@ -15,7 +15,7 @@ Our framework rests on three interconnected pillars that support transformative 
 
 These pillars work together to create resilient, responsive organizational structures.
 
-## Central Commitment {#commitment}
+## Central Commitment
 
 At the heart of our framework is a commitment to life-affirming change. This means prioritizing:
 
@@ -37,7 +37,7 @@ Regular review cycles create space for reflection, learning, and adaptation. The
 
 Review cycles help organizations stay aligned with their purpose while remaining flexible and responsive.
 
-## Radical Listening & Learning {#listening}
+## Radical Listening & Learning
 
 Radical listening goes beyond hearing words to sensing the deeper currents of collective wisdom. It involves:
 

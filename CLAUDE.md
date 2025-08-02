@@ -74,7 +74,11 @@ src/
 │   ├── about.md           # About page with story, team, partners, contact
 │   └── blog.md            # Blog placeholder page
 └── styles/
-    └── global.css         # Global styles and CSS variables
+    ├── global.css         # Imports, config, variables, layout, responsive
+    ├── animations.css     # Keyframes and animation classes
+    ├── typography.css     # Typography system and prose styles
+    ├── components.css     # Card and UI component styles
+    └── navigation.css     # Navigation and footer styles
 
 testing/
 ├── README.md              # Testing documentation
@@ -101,10 +105,16 @@ The site uses a cohesive design system featuring:
 ## CSS Architecture
 
 - **Tailwind CSS v4**: Uses `@import "tailwindcss"` syntax
-- **Custom CSS Variables**: Complex gradients defined in `:root`
-- **Font Classes**: `.font-wittgenstein` and `.font-figtree`
-- **Custom Animations**: `.animate-gradient` for text effects
-- **Color Palette**: Purple, blue, green, yellow gradient theme
+- **Modular Structure**: CSS organized into concern-specific files
+  - `global.css`: Imports, Tailwind config, variables, layout, responsive
+  - `animations.css`: Keyframes (@keyframes) and animation utility classes
+  - `typography.css`: Font families, headings, prose styles, section-specific link colors
+  - `components.css`: Card styles, borders, and UI component styles
+  - `navigation.css`: Navigation and footer link styles with hover states
+- **Custom CSS Variables**: Complex gradients and section colors defined in `:root`
+- **Font Classes**: `.font-wittgenstein` and `.font-satoshi`
+- **Custom Animations**: `.animate-gradient` for text effects, logo animation classes
+- **Color Palette**: Purple, blue, green, yellow gradient theme with section-specific assignments
 
 ## Component Guidelines
 
@@ -156,6 +166,62 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 - **Shared Constants**: Centralized in `src/data/content.ts`
 - **Component Imports**: Services, blog posts, resources, footer sections, and social links data imported from shared source
 - **DRY Principle**: Eliminates data duplication across components
+
+## Navigation Management
+
+The site's navigation is managed through static data structures in `src/data/content.ts` rather than being dynamically generated from the page structure. This approach provides full control over navigation order, labeling, and organization while remaining simple to maintain.
+
+### Navigation Structure
+
+**Main Navigation (`navigationLinks`)**:
+- Used by `src/components/Navigation.astro`
+- Defines the primary site navigation in the header
+- Current order: Theory, Framework, Support, Resources, About, Blog
+- Each entry has `text` (display name) and `href` (URL path)
+
+**Footer Navigation (`footerSections`)**:
+- Used by `src/components/Footer.astro`
+- Organized into sections matching main pages
+- Contains carefully curated links to specific page sections using anchor tags
+- Links point to semantic headings with IDs (e.g., `theory#motivation`)
+
+**Social Links (`socialLinks`)**:
+- Used in footer for external social media and newsletter links
+- Includes placeholder links that should be updated with actual URLs
+
+### Updating Navigation
+
+When adding, removing, or restructuring content:
+
+1. **Adding a new main page:**
+   - Create the page file in `src/pages/` 
+   - Add entry to `navigationLinks` array in the desired position
+   - Add corresponding section to `footerSections` if the page has multiple sections
+
+2. **Adding sections to existing pages:**
+   - Ensure section headings have meaningful IDs (auto-generated from text)
+   - Add links to appropriate `footerSections` entry
+   - Links should use format: `"page#section-id"`
+
+3. **Reordering navigation:**
+   - Rearrange items in `navigationLinks` array
+   - Consider reordering corresponding `footerSections` entries for consistency
+
+4. **Page titles and metadata:**
+   - Update page frontmatter `title` (full title for browser tab)
+   - Update `pageTitle` (display title used in components)
+   - Update `intro` text that appears below page titles
+
+### Why Static Navigation?
+
+Dynamic navigation generation was considered but avoided because:
+- **Footer complexity**: Links to specific page sections require manual curation
+- **Semantic meaning**: Current footer links highlight key concepts meaningfully
+- **Content stability**: The main navigation structure changes infrequently
+- **Simplicity**: Static approach is predictable and easy to customize
+- **Performance**: No build-time page parsing or complexity
+
+This approach balances maintenance ease with full control over the user experience.
 
 ### Font Management (Experimental Fonts API)
 - **Local Variable Fonts**: Wittgenstein (serif) and Satoshi (sans-serif) with full weight ranges
