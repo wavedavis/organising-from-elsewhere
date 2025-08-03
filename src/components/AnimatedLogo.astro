@@ -30,6 +30,7 @@ const containerClasses = [
   'before:w-[90%]',
   'before:h-[90%]',
   'before:bg-white',
+  'dark:before:bg-slate-800',
   'before:rounded-full',
   'before:-z-10',
   className
@@ -41,21 +42,21 @@ const containerClasses = [
     <Image
       src={logoYellow}
       alt=""
-      class="w-full h-full object-contain mix-blend-multiply logo-yellow"
+      class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-screen logo-yellow"
     />
   </div>
   <div class="absolute inset-0 w-full h-full">
     <Image
       src={logoMagenta}
       alt=""
-      class="w-full h-full object-contain mix-blend-multiply logo-magenta"
+      class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-screen logo-magenta"
     />
   </div>
   <div class="absolute inset-0 w-full h-full">
     <Image
       src={logoCyan}
       alt="Organising from Elsewhere Logo"
-      class="w-full h-full object-contain mix-blend-multiply logo-cyan"
+      class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-screen logo-cyan"
     />
   </div>
 </div>

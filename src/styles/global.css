@@ -4,6 +4,9 @@
 
 @import "tailwindcss";
 
+/* Configure Tailwind to use class-based dark mode */
+@config "../../tailwind.config.mjs";
+
 /* Import concern-specific stylesheets */
 @import "./animations.css";
 @import "./typography.css";
@@ -68,9 +71,18 @@ a {
   --color-about: var(--color-brand-pink);
   --color-blog: var(--rainbow-gradient);
 
-
   /* Accent Colors */
   --color-accent-yellow: var(--color-brand-yellow);
+
+  /* Light Mode Colors */
+  --color-bg-primary: #fefefe;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #f9fafb;
+  --color-text-primary: #374151;
+  --color-text-secondary: #6b7280;
+  --color-text-tertiary: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-shadow: rgba(0, 0, 0, 0.1);
 
   /* Background gradients */
   --gradient-bg: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
@@ -84,6 +96,34 @@ a {
   /* Section-specific backgrounds */
   --services-bg: linear-gradient(135deg, rgba(255, 235, 59, 0.05), rgba(156, 39, 176, 0.05));
   --footer-bg: linear-gradient(135deg, #333, #444);
+}
+
+/* Dark Mode Colors */
+.dark {
+  /* Brand colors remain the same for consistency */
+  
+  /* Dark Mode Specific Colors */
+  --color-bg-primary: #0f172a;      /* slate-900 */
+  --color-bg-secondary: #1e293b;    /* slate-800 */
+  --color-bg-tertiary: #334155;     /* slate-700 */
+  --color-text-primary: #f1f5f9;    /* slate-100 */
+  --color-text-secondary: #cbd5e1;  /* slate-300 */
+  --color-text-tertiary: #94a3b8;   /* slate-400 */
+  --color-border: #475569;          /* slate-600 */
+  --color-shadow: rgba(0, 0, 0, 0.3);
+
+  /* Adjusted section colors for dark mode readability */
+  --color-theory-dark: #fbbf24;     /* More readable yellow in dark mode */
+  --color-primary-light: #1e1b4b;   /* Dark purple background */
+  --color-primary-text: #c4b5fd;    /* Light purple text */
+
+  /* Dark mode backgrounds */
+  --gradient-bg: radial-gradient(circle at 30% 20%, rgba(15, 23, 42, 0.8) 0%, transparent 60%),
+                 radial-gradient(circle at 80% 70%, rgba(255, 235, 59, 0.05) 0%, transparent 50%),
+                 radial-gradient(circle at 20% 80%, rgba(156, 39, 176, 0.05) 0%, transparent 40%);
+
+  --services-bg: linear-gradient(135deg, rgba(255, 235, 59, 0.02), rgba(156, 39, 176, 0.02));
+  --footer-bg: linear-gradient(135deg, #0f172a, #1e293b);
 }
 
 /* =============================================================================

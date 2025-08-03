@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/images/logo.png';
 import { navigationLinks } from '../data/content';
+import DarkModeToggle from './DarkModeToggle.astro';
 
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) => {
@@ -19,7 +20,7 @@ const isActive = (href: string) => {
 };
 ---
 
-<nav class="fixed top-0 w-full bg-white/95 backdrop-blur-lg z-50 px-8 py-4">
+<nav class="fixed top-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg z-50 px-8 py-4 transition-colors duration-300">
   <div class="flex justify-between items-center container-lg">
     <a class="flex items-center gap-2" href="/">
       <Image
@@ -27,23 +28,29 @@ const isActive = (href: string) => {
         alt="Organising from Elsewhere Logo"
         class="w-14 h-14"
       />
-      <span class="font-satoshi font-extrabold text-md leading-[0.9]">Organising<br/>from<br/>Elsewhere</span>
+      <span class="font-satoshi font-extrabold text-md leading-[0.9] text-gray-900 dark:text-white transition-colors duration-300">Organising<br/>from<br/>Elsewhere</span>
     </a>
-    <ul class="nav-links hidden md:flex gap-8 list-none">
-      {navigationLinks.map((link) => (
-        <li>
-          <a 
-            href={link.href}
-            class={isActive(link.href) ? 'nav-link-active' : ''}
-          >
-            {link.text}
-          </a>
-        </li>
-      ))}
-    </ul>
-    <!-- Mobile menu toggle (can be implemented later) -->
-    <div class="md:hidden">
-      <button class="text-gray-700">☰</button>
+    
+    <div class="flex items-center gap-4">
+      <ul class="nav-links hidden md:flex gap-8 list-none">
+        {navigationLinks.map((link) => (
+          <li>
+            <a 
+              href={link.href}
+              class={isActive(link.href) ? 'nav-link-active' : ''}
+            >
+              {link.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+      
+      <DarkModeToggle />
+      
+      <!-- Mobile menu toggle (can be implemented later) -->
+      <div class="md:hidden">
+        <button class="text-gray-700 dark:text-gray-300 transition-colors duration-300">☰</button>
+      </div>
     </div>
   </div>
 </nav>

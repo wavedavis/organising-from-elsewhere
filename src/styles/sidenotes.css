@@ -47,7 +47,7 @@ span.hidden[id^="marginnote-label"] {
   vertical-align: baseline;
   position: relative;
   font-family: var(--font-wittgenstein);
-  color: #6b7280; /* gray-500 */
+  color: var(--color-text-secondary);
 }
 
 /* Marginnote number styling */
@@ -73,7 +73,7 @@ span.hidden[id^="marginnote-label"] {
     width: 100%;
     margin: 1rem 0;
     padding: 1rem;
-    background: #f9fafb; /* gray-50 */
+    background: var(--color-bg-tertiary);
     border-left: 3px solid var(--color-brand-purple);
     border-radius: 0.25rem;
     display: block;
@@ -137,7 +137,7 @@ label.margin-toggle {
   vertical-align: baseline;
   position: relative;
   font-family: var(--font-wittgenstein);
-  color: #6b7280; /* gray-500 */
+  color: var(--color-text-secondary);
 }
 
 /* Mobile styles for component-based notes */
@@ -150,7 +150,7 @@ label.margin-toggle {
     width: 100%;
     margin: 1rem 0;
     padding: 1rem;
-    background: #f9fafb; /* gray-50 */
+    background: var(--color-bg-tertiary);
     border-left: 3px solid var(--color-brand-purple);
     border-radius: 0.25rem;
   }

@@ -1,0 +1,41 @@
+---
+// Dark mode toggle component
+---
+
+<button
+  id="dark-mode-toggle"
+  class="flex items-center justify-center w-10 h-10 rounded-full bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300 text-xl"
+  aria-label="Toggle dark mode"
+  title="Toggle dark mode"
+>
+  🌓
+</button>
+
+<style>
+  #dark-mode-toggle {
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+  }
+  
+  #dark-mode-toggle:hover {
+    background: var(--color-bg-tertiary);
+  }
+  
+  /* Smooth transitions for theme changes */
+  #dark-mode-toggle {
+    transition: all 0.3s ease;
+  }
+</style>
+
+<script>
+  // The script will be automatically initialized by the darkMode.js file
+  // This ensures the toggle state is set correctly on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('dark-mode-toggle');
+    if (toggle && window.darkModeManager) {
+      // Update initial state
+      const { preference } = window.darkModeManager.getCurrentTheme();
+      window.darkModeManager.updateToggleState(preference);
+    }
+  });
+</script>

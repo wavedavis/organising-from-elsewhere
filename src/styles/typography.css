@@ -20,7 +20,8 @@
 
 .text-section-title {
   font-family: var(--font-satoshi);
-  @apply text-4xl font-extrabold text-gray-700 mt-8 mb-12;
+  @apply text-4xl font-extrabold mt-8 mb-12;
+  color: var(--color-text-primary);
 }
 
 /* Gradient text effect */
@@ -37,17 +38,20 @@
 /* Card text styles */
 .text-card-title {
   font-family: var(--font-satoshi);
-  @apply text-xl font-extrabold leading-tight text-gray-700 mb-2;
+  @apply text-xl font-extrabold leading-tight mb-2;
+  color: var(--color-text-primary);
 }
 
 /* Intro text style */
 .text-intro {
-  @apply text-2xl text-gray-600 mb-8 max-w-2xl;
+  @apply text-2xl mb-8 max-w-2xl;
+  color: var(--color-text-secondary);
 }
 
 /* Description text */
 .text-description {
-  @apply text-gray-600 leading-relaxed;
+  @apply leading-relaxed;
+  color: var(--color-text-secondary);
 }
 
 .text-card-subtitle {
@@ -133,13 +137,13 @@ p a[href*="blog"]:hover, .prose a[href*="blog"]:hover {
 /* Prose content styling for markdown pages */
 .prose {
   font-family: var(--font-wittgenstein);
-  color: #374151; /* gray-700 */
+  color: var(--color-text-primary);
 }
 
 /* Prose with sidenotes - wider container with content constrained to left */
 .prose-with-sidenotes {
   font-family: var(--font-wittgenstein);
-  color: #374151; /* gray-700 */
+  color: var(--color-text-primary);
 }
 
 /* Constrain main content width when using sidenotes */
@@ -155,16 +159,19 @@ p a[href*="blog"]:hover, .prose a[href*="blog"]:hover {
 
 .prose h2 {
   font-family: var(--font-satoshi);
-  @apply text-3xl font-bold text-gray-800 mt-10 mb-6;
+  @apply text-3xl font-bold mt-10 mb-6;
+  color: var(--color-text-primary);
 }
 
 .prose h3 {
   font-family: var(--font-satoshi);
-  @apply text-2xl font-bold text-gray-800 mt-8 mb-4;
+  @apply text-2xl font-bold mt-8 mb-4;
+  color: var(--color-text-primary);
 }
 
 .prose p {
   @apply mb-6 leading-relaxed text-lg;
+  color: var(--color-text-primary);
 }
 
 .prose ul,
@@ -174,15 +181,18 @@ p a[href*="blog"]:hover, .prose a[href*="blog"]:hover {
 
 .prose li {
   @apply mb-2 text-lg;
+  color: var(--color-text-primary);
   list-style: auto;
 }
 
 .prose strong {
-  @apply font-bold text-gray-900;
+  @apply font-bold;
+  color: var(--color-text-primary);
 }
 
 .prose blockquote p {
   @apply pl-6 text-base;
+  color: var(--color-text-secondary);
 }
 
 .prose #references ~ p {

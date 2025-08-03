@@ -12,7 +12,7 @@ This is a website for "Organising from Elsewhere" built using Astro and Tailwind
 - **CSS Framework**: Tailwind CSS v4.1.11
 - **Content Format**: Markdown/MDX (via @astrojs/mdx integration)
 - **Fonts**: Local variable fonts (Wittgenstein, Satoshi) via Astro's experimental Fonts API
-- **Deployment**: GitHub Pages (to be configured)
+- **Deployment**: GitHub Pages (configured with automated deployment)
 - **Domain**: organisingfromelsewhere.org (existing)
 
 ## Development Commands
@@ -54,13 +54,14 @@ src/
 │       ├── logo-magenta.png     # Animated logo layer (magenta)
 │       └── logo-yellow.png      # Animated logo layer (yellow)
 ├── components/
-│   ├── Navigation.astro    # Fixed navigation with logo
+│   ├── Navigation.astro    # Fixed navigation with logo and dark mode toggle
 │   ├── Footer.astro       # Site footer
 │   ├── Card.astro         # Reusable card component with section-aware styling
 │   ├── LinkButton.astro   # Button component with arrow icon
-│   ├── AnimatedLogo.astro # Three-layer animated logo component
-│   ├── Section.astro      # Section wrapper with consistent padding and backgrounds
-│   └── ContentGrid.astro  # Grid layout for content cards with view-all button
+│   ├── AnimatedLogo.astro # Three-layer animated logo component with dark mode support
+│   ├── Section.astro      # Section wrapper with consistent padding and dark mode backgrounds
+│   ├── ContentGrid.astro  # Grid layout for content cards with view-all button
+│   └── DarkModeToggle.astro # Dark mode toggle component with 3-state cycling
 ├── data/
 │   └── content.ts         # Shared data constants (support, blog, resources, footer, navigation)
 ├── layouts/
@@ -74,11 +75,14 @@ src/
 │   ├── resources.md       # Resources page with practice library, tools, case studies
 │   ├── about.md           # About page with story, team, partners, contact
 │   └── blog.md            # Blog placeholder page
+├── scripts/
+│   └── darkMode.js        # Dark mode management and OS preference detection
 └── styles/
-    ├── global.css         # Imports, config, variables, layout, responsive
+    ├── global.css         # Imports, config, variables, layout, responsive, dark mode colors
     ├── animations.css     # Keyframes and animation classes
-    ├── typography.css     # Typography system and prose styles
-    ├── components.css     # Card and UI component styles
+    ├── typography.css     # Typography system and prose styles with dark mode support
+    ├── components.css     # Card and UI component styles with dark mode variants
+    ├── sidenotes.css      # Tufte-style sidenotes and marginnotes styling
     └── navigation.css     # Navigation and footer styles
 
 testing/
@@ -96,6 +100,7 @@ public/
 ## Design System
 
 The site uses a cohesive design system featuring:
+- **Dark/Light Mode Support** with OS preference detection and manual override
 - **Radial gradient backgrounds** using CSS variables
 - **Rainbow gradient effects** on headings and borders
 - **Component-based architecture** for maintainability
@@ -105,18 +110,49 @@ The site uses a cohesive design system featuring:
 
 ## CSS Architecture
 
-- **Tailwind CSS v4**: Uses `@import "tailwindcss"` syntax
+- **Tailwind CSS v4**: Uses `@import "tailwindcss"` syntax with class-based dark mode
 - **Modular Structure**: CSS organised into concern-specific files
-  - `global.css`: Imports, Tailwind config, variables, layout, responsive
+  - `global.css`: Imports, Tailwind config, variables, layout, responsive, dark mode colors
   - `animations.css`: Keyframes (@keyframes) and animation utility classes
-  - `typography.css`: Font families, headings, prose styles, section-specific link colors
-  - `components.css`: Card styles, borders, and UI component styles
+  - `typography.css`: Font families, headings, prose styles, section-specific link colors with dark mode variants
+  - `components.css`: Card styles, borders, and UI component styles with dark mode support
   - `sidenotes.css`: Tufte-style sidenotes and marginnotes styling
   - `navigation.css`: Navigation and footer link styles with hover states
-- **Custom CSS Variables**: Complex gradients and section colors defined in `:root`
+- **Custom CSS Variables**: Complex gradients and section colors defined in `:root` with dark mode variants
 - **Font Classes**: `.font-wittgenstein` and `.font-satoshi`
 - **Custom Animations**: `.animate-gradient` for text effects, logo animation classes
 - **Color Palette**: Purple, blue, green, yellow gradient theme with section-specific assignments
+- **Dark Mode**: Semantic color variables that adapt automatically based on `.dark` class
+
+## Dark Mode Implementation
+
+The site features a comprehensive dark mode system with OS preference detection and manual override capabilities.
+
+### Features
+- **OS Detection**: Automatically respects system dark mode preference on initial load
+- **Manual Toggle**: 3-state cycling button (🌓 Auto → ☀️ Light → 🌙 Dark → 🌓 Auto)
+- **Persistent Preferences**: User choices saved in localStorage
+- **Anti-Flash**: Inline script prevents white flash during theme application
+- **Logo Adaptation**: Animated logo uses different blend modes for optimal contrast
+
+### Technical Implementation
+- **Tailwind Configuration**: `tailwind.config.mjs` with `darkMode: 'class'`
+- **Environment-Aware Base URLs**: Development uses `/`, production uses `/organising-from-elsewhere`
+- **CSS Variables**: Semantic color tokens (e.g., `--color-text-primary`) that change with theme
+- **Component Classes**: All components use `dark:` prefixed classes for theme variants
+- **Script Management**: `src/scripts/darkMode.js` handles detection, storage, and toggle logic
+
+### Color System
+- **Light Mode**: White/gray backgrounds with dark text
+- **Dark Mode**: Slate-800/900 backgrounds with light text
+- **Brand Colors**: Consistent across themes with adjusted contrast
+- **Interactive Elements**: Proper hover states and focus indicators for both themes
+
+### Usage Guidelines
+- Use semantic color variables instead of hardcoded colors
+- Test all new components in both light and dark modes
+- Ensure proper contrast ratios for accessibility
+- Logo blend modes: `mix-blend-multiply` (light) / `mix-blend-screen` (dark)
 
 ## Component Guidelines
 
@@ -326,13 +362,13 @@ This approach balances maintenance ease with full control over the user experien
 - [ ] Initial content (from Google Docs and old website)
 
 ### Phase 2: User Experience
-- [ ] Add dark mode and OS-based trigger
+- [x] Add dark mode and OS-based trigger
 - [ ] Mobile menu implementation (expand hamburger menu functionality)
 - [ ] SEO optimization (meta tags, Open Graph, structured data)
 - [ ] Accessibility improvements (ARIA labels, focus management, keyboard navigation)
 
 ### Phase 3: Infrastructure & Features
-- [ ] Set up deployment pipeline (GitHub Pages configuration)
+- [x] Set up deployment pipeline (GitHub Pages configuration)
 - [ ] Contact form implementation
 - [ ] Newsletter signup functionality
 - [ ] Additional content

@@ -7,7 +7,7 @@ export interface Props {
   description?: string;
 }
 
-const { title = "Organising from Elsewhere", description = "We help activists and organizations develop new ways of working together that reflect the interconnected nature of reality." } = Astro.props;
+const { title = "Organising from Elsewhere", description = "We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality." } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,14 +19,49 @@ const { title = "Organising from Elsewhere", description = "We help activists an
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
-		
+
 		<!-- Font Components with preload -->
 		<Font cssVariable="--font-wittgenstein" preload />
 		<Font cssVariable="--font-satoshi" preload />
-		
+
+		<!-- Dark mode script - loaded early to prevent flash -->
+		<script is:inline>
+		// Inline dark mode script to prevent flash
+		(function() {
+			const storageKey = 'dark-mode-preference';
+			const darkClass = 'dark';
+			
+			function getPreference() {
+				const stored = localStorage.getItem(storageKey);
+				if (stored && ['light', 'dark', 'auto'].includes(stored)) {
+					return stored;
+				}
+				return 'auto';
+			}
+			
+			function shouldUseDarkMode(preference) {
+				if (preference === 'dark') return true;
+				if (preference === 'light') return false;
+				return window.matchMedia('(prefers-color-scheme: dark)').matches;
+			}
+			
+			const preference = getPreference();
+			const isDark = shouldUseDarkMode(preference);
+			
+			if (isDark) {
+				document.documentElement.classList.add(darkClass);
+			} else {
+				document.documentElement.classList.remove(darkClass);
+			}
+		})();
+		</script>
 	</head>
-	<body class="font-wittgenstein overflow-x-hidden" style="background: var(--gradient-bg), #fefefe; line-height: 1.6;">
+	<body class="font-wittgenstein overflow-x-hidden transition-colors duration-300" style="background: var(--gradient-bg), var(--color-bg-primary); line-height: 1.6;">
 		<slot />
+		
+		<!-- Full dark mode management script -->
+		<script>
+		import('/src/scripts/darkMode.js');
+		</script>
 	</body>
 </html>
-
