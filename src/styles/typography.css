@@ -66,65 +66,63 @@
    SECTION-SPECIFIC LINK COLORS
    ============================================================================= */
 
-/* Section colors for links in paragraph text - DRY approach using CSS custom properties */
-p a[href="theory"],
-p a[href^="theory#"] {
+/* Default pink color for all prose links */
+.prose a {
+  color: var(--color-brand-pink);
+}
+
+/* Default hover effect for prose links */
+.prose a:hover {
+  color: color-mix(in srgb, var(--color-brand-pink) 80%, black);
+}
+
+/* Section colors using consolidated selectors */
+p a[href*="theory"], .prose a[href*="theory"] {
   color: var(--color-theory-dark);
 }
 
-p a[href="framework"],
-p a[href^="framework#"] {
+p a[href*="framework"], .prose a[href*="framework"] {
   color: var(--color-framework);
 }
 
-p a[href="support"],
-p a[href^="support#"] {
+p a[href*="support"], .prose a[href*="support"] {
   color: var(--color-support);
 }
 
-p a[href="resources"],
-p a[href^="resources#"] {
+p a[href*="resources"], .prose a[href*="resources"] {
   color: var(--color-resources);
 }
 
-p a[href="about"],
-p a[href^="about#"] {
+p a[href*="about"], .prose a[href*="about"] {
   color: var(--color-about);
 }
 
-p a[href="blog"],
-p a[href^="blog"] {
+p a[href*="blog"], .prose a[href*="blog"] {
   color: var(--color-resources); /* Using purple since rainbow can't be used for text */
 }
 
-/* Hover effects for section links in paragraphs - DRY approach */
-p a[href="theory"]:hover,
-p a[href^="theory#"]:hover {
+/* Hover effects using color-mix function directly */
+p a[href*="theory"]:hover, .prose a[href*="theory"]:hover {
   color: color-mix(in srgb, var(--color-theory-dark) 80%, black);
 }
 
-p a[href="framework"]:hover,
-p a[href^="framework#"]:hover {
+p a[href*="framework"]:hover, .prose a[href*="framework"]:hover {
   color: color-mix(in srgb, var(--color-framework) 80%, black);
 }
 
-p a[href="support"]:hover,
-p a[href^="support#"]:hover {
+p a[href*="support"]:hover, .prose a[href*="support"]:hover {
   color: color-mix(in srgb, var(--color-support) 80%, black);
 }
 
-p a[href="resources"]:hover,
-p a[href^="resources#"]:hover {
+p a[href*="resources"]:hover, .prose a[href*="resources"]:hover {
   color: color-mix(in srgb, var(--color-resources) 80%, black);
 }
 
-p a[href="about"]:hover,
-p a[href^="about#"]:hover {
+p a[href*="about"]:hover, .prose a[href*="about"]:hover {
   color: color-mix(in srgb, var(--color-about) 80%, black);
 }
 
-p a[href="blog"]:hover,
-p a[href^="blog"]:hover {
+p a[href*="blog"]:hover, .prose a[href*="blog"]:hover {
   color: color-mix(in srgb, var(--color-resources) 80%, black);
 }
 

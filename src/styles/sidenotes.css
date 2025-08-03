@@ -20,14 +20,17 @@ span.hidden[id^="marginnote-label"] {
   font-family: var(--font-satoshi);
 }
 
-.marginnote-ref {
+/* Sidenote reference styling - using higher specificity instead of !important */
+.prose-with-sidenotes a.marginnote-ref,
+.prose a.marginnote-ref {
   color: var(--color-brand-purple);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.75rem;
 }
 
-.marginnote-ref:hover {
+.prose-with-sidenotes a.marginnote-ref:hover,
+.prose a.marginnote-ref:hover {
   color: var(--color-brand-blue);
   text-decoration: underline;
 }

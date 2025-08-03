@@ -111,6 +111,7 @@ The site uses a cohesive design system featuring:
   - `animations.css`: Keyframes (@keyframes) and animation utility classes
   - `typography.css`: Font families, headings, prose styles, section-specific link colors
   - `components.css`: Card styles, borders, and UI component styles
+  - `sidenotes.css`: Tufte-style sidenotes and marginnotes styling
   - `navigation.css`: Navigation and footer link styles with hover states
 - **Custom CSS Variables**: Complex gradients and section colors defined in `:root`
 - **Font Classes**: `.font-wittgenstein` and `.font-satoshi`
@@ -321,7 +322,7 @@ This approach balances maintenance ease with full control over the user experien
 - [x] Scaffold content pages based on navigation and footer links
 - [x] Set up infrastructure for blog and resource collections using Astro Content Collections
 - [x] Add Tufte-style sidenotes
-- [ ] Add social links with proper URLs
+- [x] Add social links with proper URLs
 - [ ] Initial content (from Google Docs and old website)
 
 ### Phase 2: User Experience
@@ -334,6 +335,7 @@ This approach balances maintenance ease with full control over the user experien
 - [ ] Set up deployment pipeline (GitHub Pages configuration)
 - [ ] Contact form implementation
 - [ ] Newsletter signup functionality
+- [ ] Additional content
 - [ ] Search functionality for content
 
 ### Phase 4: Analytics & Performance

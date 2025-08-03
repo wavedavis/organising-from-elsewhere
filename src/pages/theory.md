@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/PageLayout.astro
 title: "Theoretical Foundations – Organising from Elsewhere"
-pageTitle: "Theoretical Foundations"
+pageTitle: "Our Theoretical Foundations"
 intro: "Exploring the interconnected nature of reality, how complex systems change, why focusing on organisational methods is a promising strategy, and how we can make all of this relevant to work on social change by focusing on tangible practices."
 ---
 

@@ -83,3 +83,18 @@
 .card-border-blog::before {
   background: var(--color-blog);
 }
+
+/* =============================================================================
+   LINKBUTTON COMPONENT
+   ============================================================================= */
+
+/* Ensure LinkButton text stays white and doesn't inherit prose link colors */
+.prose a.inline-flex.rounded-full,
+.prose-with-sidenotes a.inline-flex.rounded-full {
+  color: white;
+}
+
+.prose a.inline-flex.rounded-full:hover,
+.prose-with-sidenotes a.inline-flex.rounded-full:hover {
+  color: white;
+}

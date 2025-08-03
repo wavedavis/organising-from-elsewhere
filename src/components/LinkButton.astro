@@ -10,10 +10,30 @@ export interface Props {
 const { 
   href, 
   text, 
-  background = 'var(--color-primary)', 
+  background,
   showArrow = true,
   class: className = '' 
 } = Astro.props;
+
+// Auto-detect section color based on href if background not provided
+let bgColor = background;
+if (!bgColor) {
+  if (href.includes('/theory') || href.includes('theory')) {
+    bgColor = 'var(--color-theory-dark)';
+  } else if (href.includes('/framework') || href.includes('framework')) {
+    bgColor = 'var(--color-framework)';
+  } else if (href.includes('/support') || href.includes('support')) {
+    bgColor = 'var(--color-support)';
+  } else if (href.includes('/resources') || href.includes('resources')) {
+    bgColor = 'var(--color-resources)';
+  } else if (href.includes('/about') || href.includes('about')) {
+    bgColor = 'var(--color-about)';
+  } else if (href.includes('/blog') || href.includes('blog')) {
+    bgColor = 'var(--color-resources)'; // Using purple for blog
+  } else {
+    bgColor = 'var(--color-primary)'; // Default fallback
+  }
+}
 
 const buttonClasses = [
   'inline-flex',
@@ -31,7 +51,7 @@ const buttonClasses = [
 ].filter(Boolean).join(' ');
 ---
 
-<a href={href} class={buttonClasses} style={`background: ${background};`}>
+<a href={href} class={buttonClasses} style={`background: ${bgColor};`}>
   {text}
   {showArrow && (
     <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
