@@ -2,12 +2,12 @@
 layout: ../layouts/PageLayout.astro
 title: "Framework - Organising from Elsewhere"
 pageTitle: "Framework"
-intro: "A practical approach to transformative organizing based on interconnectedness, emergence, and collective intelligence – moving beyond traditional hierarchies toward life-affirming change."
+intro: "A practical approach to transformative organising based on interconnectedness, emergence, and collective intelligence – moving beyond traditional hierarchies toward life-affirming change."
 ---
 
 ## Three Pillars
 
-Our framework rests on three interconnected pillars that support transformative organizing:
+Our framework rests on three interconnected pillars that support transformative organising:
 
 1. **Interconnectedness** - Recognizing that all aspects of our work are deeply connected
 2. **Emergence** - Allowing solutions to arise naturally from collective wisdom

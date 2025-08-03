@@ -156,9 +156,9 @@ Rather than just advocating for more supermarkets, the group might focus on tran
 - Connect insights back to strategic questions
 - Focus on factors that can be influenced
 
-## Integration with Organizing Strategy
+## Integration with organising Strategy
 
-Systems maps become most powerful when integrated with broader organizing strategy:
+Systems maps become most powerful when integrated with broader organising strategy:
 
 ### Campaign Planning
 Use maps to identify multiple intervention points and sequence campaigns for maximum impact.
@@ -184,7 +184,7 @@ Use maps to imagine how systems could work differently and identify pathways tow
 ## Resources for Deeper Learning
 
 - Systems thinking training programs
-- Community organizing networks using systems approaches
+- Community organising networks using systems approaches
 - Academic resources on system dynamics
 - Online communities of systems mappers
 

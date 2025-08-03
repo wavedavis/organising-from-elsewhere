@@ -6,7 +6,7 @@ sourceName: "Sociocracy For All"
 sourceUrl: "https://www.sociocracyforall.org/"
 ---
 
-Making decisions together in ways that honor both individual wisdom and collective intelligence is one of the foundational skills for any group seeking to organize from interconnectedness.
+Making decisions together in ways that honor both individual wisdom and collective intelligence is one of the foundational skills for any group seeking to organise from interconnectedness.
 
 ## Overview
 

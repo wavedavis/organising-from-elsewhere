@@ -236,7 +236,7 @@ Sometimes, despite best efforts, relationships can't be repaired or people can't
 ### Ongoing Practice
 - Regular practice groups
 - Mentorship relationships
-- Integration with other organizing skills
+- Integration with other organising skills
 
 ## Conclusion
 

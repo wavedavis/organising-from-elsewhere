@@ -1,10 +1,29 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
+import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
+import { remarkMarginnotesPlugin, marginnoteHandlers } from 'remark-marginnotes';
 
 // https://astro.build/config
 export default defineConfig({
+  integrations: [
+    mdx({
+      remarkPlugins: [remarkMarginnotesPlugin],
+      remarkRehype: {
+        handlers: {
+          ...marginnoteHandlers({ label: 'numbers' })
+        }
+      }
+    })
+  ],
+  markdown: {
+    remarkPlugins: [remarkMarginnotesPlugin],
+    remarkRehype: {
+      handlers: {
+        ...marginnoteHandlers({ label: 'numbers' })
+      }
+    }
+  },
   experimental: {
     fonts: [
       {

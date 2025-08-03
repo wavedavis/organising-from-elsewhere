@@ -5,7 +5,7 @@ publishedDate: 2024-12-15
 author: "Sarah Chen"
 ---
 
-In traditional organizing, we often start with a predetermined plan and work toward executing it. But what happens when we instead create conditions for solutions to emerge organically from collective intelligence?
+In traditional organising, we often start with a predetermined plan and work toward executing it. But what happens when we instead create conditions for solutions to emerge organically from collective intelligence?
 
 ## The Limits of Linear Planning
 
@@ -24,7 +24,7 @@ Rather than imposing solutions from above, we can create enabling constraints—
 
 ## A Story from the Field
 
-Last year, a community facing gentrification tried this approach. Instead of starting with a protest strategy, they began with listening circles. What emerged was unexpected: a community land trust proposal that none of the initial organizers had imagined.
+Last year, a community facing gentrification tried this approach. Instead of starting with a protest strategy, they began with listening circles. What emerged was unexpected: a community land trust proposal that none of the initial organisers had imagined.
 
 The solution arose from the collective wisdom of longtime residents, new arrivals, local business owners, and even some sympathetic developers. It addressed the core issue while creating new possibilities none of them could have planned alone.
 

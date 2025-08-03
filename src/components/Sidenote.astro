@@ -1,0 +1,20 @@
+---
+export interface Props {
+  id: string;
+  content: string;
+  numbered?: boolean;
+}
+
+const { id, content, numbered = true } = Astro.props;
+---
+
+<label 
+  for={`mn-${id}`} 
+  class={numbered ? "margin-toggle sidenote-number" : "margin-toggle"}
+>
+  {!numbered && "⊕"}
+</label>
+<input type="checkbox" id={`mn-${id}`} class="margin-toggle" />
+<span class={numbered ? "sidenote" : "marginnote"}>
+  {content}
+</span>

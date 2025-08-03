@@ -36,6 +36,7 @@ npm run preview
 - Always read files first before trying to write to them.
 - Always check if the dev server is already running before starting a new one.
 - Use the Playwright MCP server (not npx) for visual testing with Chrome browser in /Applications.
+- Always stage all changes with `git add .` before preparing a commit to ensure no modifications are missed.
 
 ## Project Structure
 
@@ -105,7 +106,7 @@ The site uses a cohesive design system featuring:
 ## CSS Architecture
 
 - **Tailwind CSS v4**: Uses `@import "tailwindcss"` syntax
-- **Modular Structure**: CSS organized into concern-specific files
+- **Modular Structure**: CSS organised into concern-specific files
   - `global.css`: Imports, Tailwind config, variables, layout, responsive
   - `animations.css`: Keyframes (@keyframes) and animation utility classes
   - `typography.css`: Font families, headings, prose styles, section-specific link colors
@@ -154,6 +155,33 @@ The project uses the `@astrojs/mdx` integration to enable enhanced Markdown feat
 - **Features**: Leverage MDX for interactive components, dynamic data, and enhanced layouts
 - **Styling**: Apply component-based styling and Tailwind classes within MDX
 
+### Sidenotes (Tufte-style margin notes)
+The project implements Tufte-style sidenotes using the `remark-marginnotes` plugin, allowing clean markdown syntax for margin notes.
+
+#### Usage in Markdown/MDX files
+```markdown
+<div class="prose-with-sidenotes">
+
+Your text with a sidenote [+note1].
+
+[+note1]: This appears in the margin on desktop and as an inline expandable note on mobile.
+
+You can have multiple notes [+note2] in the same document [+note3].
+
+[+note2]: Notes are automatically numbered.
+[+note3]: They stack vertically without overlapping.
+
+</div>
+```
+
+#### Implementation Details
+- **Plugin**: `remark-marginnotes` configured in `astro.config.mjs`
+- **Styling**: CSS in `typography.css` handles desktop margin positioning and mobile responsive behavior
+- **Container**: Use `.prose-with-sidenotes` class to enable proper layout
+- **Desktop**: Notes appear in right margin at 45% width
+- **Mobile**: Notes appear inline with purple border and gray background
+- **Component Alternative**: `Sidenote.astro` component available for MDX files with more control
+
 ## Asset Management
 
 ### Images and Optimization
@@ -181,20 +209,22 @@ The site's navigation is managed through static data structures in `src/data/con
 
 **Footer Navigation (`footerSections`)**:
 - Used by `src/components/Footer.astro`
-- Organized into sections matching main pages
+- organised into sections matching main pages
 - Contains carefully curated links to specific page sections using anchor tags
 - Links point to semantic headings with IDs (e.g., `theory#motivation`)
 
 **Social Links (`socialLinks`)**:
 - Used in footer for external social media and newsletter links
-- Includes placeholder links that should be updated with actual URLs
+- Supports optional `external: true` parameter for external URLs (prevents adding `/` prefix)
+- Internal links get `/` prefix automatically; anchor links (`#`) and external links are preserved as-is
+- Example: `{ text: "Instagram", href: "https://instagram.com/...", external: true }`
 
 ### Updating Navigation
 
 When adding, removing, or restructuring content:
 
 1. **Adding a new main page:**
-   - Create the page file in `src/pages/` 
+   - Create the page file in `src/pages/`
    - Add entry to `navigationLinks` array in the desired position
    - Add corresponding section to `footerSections` if the page has multiple sections
 
@@ -251,7 +281,7 @@ This approach balances maintenance ease with full control over the user experien
 
 ### Visual Regression Testing
 - **Framework**: Playwright MCP server for automated visual testing
-- **Location**: All testing files organized in `testing/` directory
+- **Location**: All testing files organised in `testing/` directory
 - **Configuration**: `testing/playwright.config.ts`
 - **Specs**: `testing/spec/visual-regression.spec.ts`
 - **Reports**: Generated in `testing/reports/`
@@ -289,7 +319,8 @@ This approach balances maintenance ease with full control over the user experien
 ### Phase 1: Foundation & Content
 - [x] Review and refactor code if needed (created reusable Card component)
 - [x] Scaffold content pages based on navigation and footer links
-- [ ] Set up infrastructure for blog and resource collections using Astro Content Collections
+- [x] Set up infrastructure for blog and resource collections using Astro Content Collections
+- [x] Add Tufte-style sidenotes
 - [ ] Add social links with proper URLs
 - [ ] Initial content (from Google Docs and old website)
 

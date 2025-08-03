@@ -31,9 +31,9 @@ export const footerSections = [
     title: "Theory",
     links: [
       { text: "Motivation", href: "theory#motivation" },
-      { text: "Complex Systems", href: "theory#complex-systems" },
+      { text: "Conceptual Framework", href: "theory#conceptual-framework" },
       { text: "Constraints & Change", href: "theory#constraints--change" },
-      { text: "Practices & Learning", href: "theory#practices-learning" }
+      { text: "Practices & Learning", href: "theory#practices--learning" }
     ]
   },
   {
@@ -75,17 +75,17 @@ export const footerSections = [
 ];
 
 export const socialLinks = [
-  { text: "Instagram", href: "#instagram" },
-  { text: "Podcast", href: "#podcast" },
-  { text: "Newsletter", href: "#newsletter" },
+  { text: "Instagram", href: "https://www.instagram.com/organisingfromelsewhere/", external: true },
+  { text: "Podcast", href: "https://www.youtube.com/@Org_Elsewhere", external: true },
+  { text: "Newsletter", href: "#" },
   { text: "Blog", href: "blog" }
 ];
 
 export const navigationLinks = [
-  { text: "Theory", href: "theory" },
-  { text: "Framework", href: "framework" },
-  { text: "Support", href: "support" },
-  { text: "Resources", href: "resources" },
-  { text: "About", href: "about" },
-  { text: "Blog", href: "blog" }
+  { text: "Theory", href: "/theory" },
+  { text: "Framework", href: "/framework" },
+  { text: "Support", href: "/support" },
+  { text: "Resources", href: "/resources" },
+  { text: "About", href: "/about" },
+  { text: "Blog", href: "/blog" }
 ];

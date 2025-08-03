@@ -5,7 +5,7 @@ publishedDate: 2024-10-22
 author: "Dr. Amara Okafor"
 ---
 
-As activists and organizers, we often focus on the symptoms of injustice—the immediate problems we can see and touch. But what if the key to lasting change lies in understanding the deeper systems that create these problems in the first place?
+As activists and organisers, we often focus on the symptoms of injustice—the immediate problems we can see and touch. But what if the key to lasting change lies in understanding the deeper systems that create these problems in the first place?
 
 ## Beyond Linear Cause and Effect
 
@@ -36,9 +36,9 @@ Let's look at housing displacement through a systems lens:
 **Structure level**: Zoning laws, tax policies, investment patterns
 **Mental model level**: Housing as commodity vs. human right
 
-Traditional organizing might focus on stopping specific evictions. Systems thinking asks: How do we shift the underlying structures and mental models that create displacement?
+Traditional organising might focus on stopping specific evictions. Systems thinking asks: How do we shift the underlying structures and mental models that create displacement?
 
-## Key Systems Concepts for Organizers
+## Key Systems Concepts for organisers
 
 ### Leverage Points
 Not all interventions are equal. Systems thinker Donella Meadows identified 12 leverage points, from least to most effective:

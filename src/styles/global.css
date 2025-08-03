@@ -8,6 +8,7 @@
 @import "./animations.css";
 @import "./typography.css";
 @import "./components.css";
+@import "./sidenotes.css";
 @import "./navigation.css";
 
 @theme {
@@ -35,6 +36,11 @@
   box-sizing: border-box;
 }
 
+/* Remove underlines from all links */
+a {
+  text-decoration: none !important;
+}
+
 /* =============================================================================
    CSS CUSTOM PROPERTIES (VARIABLES)
    ============================================================================= */
@@ -55,7 +61,7 @@
 
   /* Section Color Assignments */
   --color-theory: var(--color-brand-yellow);
-  --color-theory-dark: color-mix(in srgb, var(--color-brand-yellow) 80%, black);
+  --color-theory-dark: color-mix(in srgb, var(--color-brand-yellow) 70%, brown);
   --color-framework: var(--color-brand-green);
   --color-support: var(--color-brand-blue);
   --color-resources: var(--color-brand-purple);
@@ -97,20 +103,6 @@
 .container-lg {
   max-width: 1400px;
   margin: 0 auto;
-}
-
-/* Background utilities */
-.services-background {
-  background: var(--services-bg);
-}
-
-/* =============================================================================
-   GLOBAL LINK STYLES
-   ============================================================================= */
-
-/* Remove underlines from all links */
-a {
-  text-decoration: none !important;
 }
 
 /* =============================================================================

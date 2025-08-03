@@ -32,7 +32,7 @@ import { footerSections, socialLinks } from '../data/content';
       </p>
       <div class="flex justify-center gap-8 mt-4">
         {socialLinks.map((link) => (
-          <a href={link.href.startsWith('#') ? link.href : `/${link.href}`} class="footer-link-styled font-satoshi font-medium text-gray-300 no-underline transition-colors duration-300">
+          <a href={link.external || link.href.startsWith('#') ? link.href : `/${link.href}`} class="footer-link-styled font-satoshi font-medium text-gray-300 no-underline transition-colors duration-300">
             {link.text}
           </a>
         ))}

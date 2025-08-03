@@ -117,7 +117,7 @@ Seeing difficulty as information rather than obstacle.
 ## Specific Formats and Methods
 
 ### 1. Open Space Technology
-Self-organizing format for exploring complex topics.
+Self-organising format for exploring complex topics.
 
 **Process**:
 1. **Opening**: Present the theme and principles

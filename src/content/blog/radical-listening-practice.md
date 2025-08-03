@@ -30,7 +30,7 @@ We listen from the perspective of the other person, sensing their emotional real
 ### Level 4: Field Listening
 We listen from the emerging collective intelligence of the group, sensing what wants to emerge that's larger than any individual perspective.
 
-## Why It Matters in Organizing
+## Why It Matters in organising
 
 In social change work, we often focus on speaking truth to power. But equally important is our capacity to listen for collective wisdom. Many breakthrough solutions come not from individual brilliance but from the intersection of different perspectives held in skillful dialogue.
 

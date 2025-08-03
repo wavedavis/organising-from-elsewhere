@@ -7,7 +7,7 @@ intro: "We offer comprehensive support for organizations ready to embrace interc
 
 ## Getting Started
 
-Beginning your journey with interconnected organizing starts with mapping your current context and understanding where you are. We help groups:
+Beginning your journey with interconnected organising starts with mapping your current context and understanding where you are. We help groups:
 
 - Assess current organizational patterns and structures
 - Identify areas of strength and challenge

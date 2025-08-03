@@ -2,16 +2,16 @@
 layout: ../layouts/PageLayout.astro
 title: "About - Organising from Elsewhere"
 pageTitle: "About"
-intro: "We are a network of practitioners, thinkers, and activists exploring new ways of organizing that reflect the interconnected nature of reality and support life-affirming social change."
+intro: "We are a network of practitioners, thinkers, and activists exploring new ways of organising that reflect the interconnected nature of reality and support life-affirming social change."
 ---
 
 ## Our Story
 
-Organising from Elsewhere emerged from years of experimentation in social movements, organizations, and communities seeking more life-affirming ways of working together. 
+Organising from Elsewhere emerged from years of experimentation in social movements, organizations, and communities seeking more life-affirming ways of working together.
 
-Our journey began with a simple question: What if the way we organize could reflect the interconnected nature of reality itself? This inquiry led us through diverse contexts – from grassroots activism to organizational transformation – always learning, always evolving.
+Our journey began with a simple question: What if the way we organise could reflect the interconnected nature of reality itself? This inquiry led us through diverse contexts – from grassroots activism to organizational transformation – always learning, always evolving.
 
-Today, we're a growing network of practitioners committed to nurturing collective intelligence and interconnected ways of organizing for social change.
+Today, we're a growing network of practitioners committed to nurturing collective intelligence and interconnected ways of organising for social change.
 
 ## Team
 
@@ -29,7 +29,7 @@ We operate as a distributed team, practicing the principles we teach.
 
 We work in partnership with:
 
-- Social movements seeking new organizing models
+- Social movements seeking new organising models
 - Organizations transforming their structures
 - Indigenous communities sharing traditional practices
 - Academic institutions researching collective intelligence
@@ -44,8 +44,8 @@ We'd love to hear from you. Whether you're:
 - Curious about our approach
 - Interested in working together
 - Want to share your own experiences
-- Looking for support in your organizing
+- Looking for support in your organising
 
-Reach out through our contact form or join one of our open community calls. 
+Reach out through our contact form or join one of our open community calls.
 
 The transformation we seek happens through connection and conversation.
