@@ -6,8 +6,8 @@ import { remarkMarginnotesPlugin, marginnoteHandlers } from 'remark-marginnotes'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://wowo101.github.io',
-  base: process.env.NODE_ENV === 'production' ? '/organising-from-elsewhere' : '/',
+  site: process.env.CUSTOM_DOMAIN ? 'https://organisingfromelsewhere.org' : 'https://wowo101.github.io',
+  base: process.env.CUSTOM_DOMAIN ? '/' : (process.env.NODE_ENV === 'production' ? '/organising-from-elsewhere' : '/'),
   integrations: [
     mdx({
       remarkPlugins: [remarkMarginnotesPlugin],

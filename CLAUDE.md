@@ -14,6 +14,7 @@ This is a website for "Organising from Elsewhere" built using Astro and Tailwind
 - **Fonts**: Local variable fonts (Wittgenstein, Satoshi) via Astro's experimental Fonts API
 - **Deployment**: GitHub Pages (configured with automated deployment)
 - **Domain**: organisingfromelsewhere.org (existing)
+- **Base Path**: Dynamically handled for GitHub Pages vs custom domain deployment
 
 ## Development Commands
 
@@ -361,6 +362,33 @@ This approach balances maintenance ease with full control over the user experien
 - **Fonts preloaded** for critical above-the-fold content
 - Tailwind purges unused classes automatically in production
 - **CRITICAL**: Always use the **Context7 MCP server** to consult documentation of frameworks, libraries and APIs – this is MANDATORY, not optional
+
+## Deployment Configuration
+
+### GitHub Pages vs Custom Domain
+
+The site is configured to work on both GitHub Pages (`/organising-from-elsewhere` base path) and custom domain (no base path):
+
+- **Development**: Uses `BASE_URL = "/"` for local testing
+- **GitHub Pages**: Uses `BASE_URL = "/organising-from-elsewhere/"` when `NODE_ENV=production` and no `CUSTOM_DOMAIN` env var
+- **Custom Domain**: Uses `BASE_URL = "/"` when `CUSTOM_DOMAIN=true` environment variable is set
+
+### Base Path Usage
+
+All internal links use `import.meta.env.BASE_URL` to ensure compatibility:
+
+```astro
+// Navigation component example
+const baseUrl = import.meta.env.BASE_URL;
+const linkHref = link.href.startsWith('/') ? `${baseUrl}${link.href.slice(1)}` : `${baseUrl}${link.href}`;
+```
+
+### Switching to Custom Domain
+
+When ready to deploy to custom domain:
+1. Set `CUSTOM_DOMAIN=true` environment variable in deployment
+2. Astro will automatically use the correct site URL and base path
+3. All links will work without the `/organising-from-elsewhere` prefix
 
 ## Context7 Usage - CRITICAL REQUIREMENT
 

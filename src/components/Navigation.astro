@@ -4,17 +4,19 @@ import logo from '../assets/images/logo.png';
 import { navigationLinks } from '../data/content';
 import DarkModeToggle from './DarkModeToggle.astro';
 
+const baseUrl = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname;
+
 const isActive = (href: string) => {
-  // Remove leading slash for comparison
-  const cleanHref = href.startsWith('/') ? href : `/${href}`;
+  // Create full path with base URL
+  const fullHref = href.startsWith('/') ? `${baseUrl}${href.slice(1)}` : `${baseUrl}${href}`;
   const cleanPath = currentPath;
   
   // For exact match
-  if (cleanPath === cleanHref) return true;
+  if (cleanPath === fullHref) return true;
   
   // For sub-pages (e.g., /blog/post-slug should highlight /blog)
-  if (cleanHref !== '/' && cleanPath.startsWith(cleanHref + '/')) return true;
+  if (fullHref !== baseUrl && cleanPath.startsWith(fullHref + '/')) return true;
   
   return false;
 };
@@ -22,7 +24,7 @@ const isActive = (href: string) => {
 
 <nav class="fixed top-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg z-50 px-8 py-4 transition-colors duration-300">
   <div class="flex justify-between items-center container-lg">
-    <a class="flex items-center gap-2" href="/">
+    <a class="flex items-center gap-2" href={baseUrl}>
       <Image
         src={logo}
         alt="Organising from Elsewhere Logo"
@@ -33,16 +35,19 @@ const isActive = (href: string) => {
     
     <div class="flex items-center gap-4">
       <ul class="nav-links hidden md:flex gap-8 list-none">
-        {navigationLinks.map((link) => (
-          <li>
-            <a 
-              href={link.href}
-              class={isActive(link.href) ? 'nav-link-active' : ''}
-            >
-              {link.text}
-            </a>
-          </li>
-        ))}
+        {navigationLinks.map((link) => {
+          const linkHref = link.href.startsWith('/') ? `${baseUrl}${link.href.slice(1)}` : `${baseUrl}${link.href}`;
+          return (
+            <li>
+              <a 
+                href={linkHref}
+                class={isActive(link.href) ? 'nav-link-active' : ''}
+              >
+                {link.text}
+              </a>
+            </li>
+          );
+        })}
       </ul>
       
       <DarkModeToggle />

@@ -43,10 +43,10 @@ All trainings emphasize experiential learning and practical application.
 
 Transformation happens in relationship. Our community support includes:
 
-- Connection with other practitioners and organisations
+- Linking up with other practitioners and organisations
 - Regular community calls and gatherings
 - Shared learning resources and case studies
 - Peer mentoring and buddy systems
-- Access to traditional knowledge holders and elders
+- Connection with traditional knowledge holders and elders
 
 Being part of a larger movement amplifies individual efforts and creates collective resilience.
