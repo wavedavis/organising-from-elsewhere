@@ -20,8 +20,8 @@ const baseUrl = import.meta.env.BASE_URL;
 // Process href to include base URL for internal links
 const processedHref = href && !href.startsWith('http') && !href.startsWith('#')
   ? href.startsWith('/') 
-    ? baseUrl + href  // href already has leading slash
-    : baseUrl + '/' + href  // add slash if href doesn't have one
+    ? baseUrl === '/' ? href : baseUrl + href
+    : baseUrl === '/' ? '/' + href : baseUrl + '/' + href
   : href;
 
 // Auto-detect section color based on href if background not provided

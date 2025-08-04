@@ -36,10 +36,10 @@ const isActive = (href: string) => {
     <div class="flex items-center gap-4">
       <ul class="nav-links hidden md:flex gap-8 list-none">
         {navigationLinks.map((link) => {
-          // BASE_URL does NOT end with '/', so we need to handle the slash properly
+          // Handle BASE_URL which can be "/" in dev or "/path" in production
           const linkHref = link.href.startsWith('/') 
-            ? baseUrl + link.href  // href already has leading slash
-            : baseUrl + '/' + link.href;  // add slash if href doesn't have one
+            ? baseUrl === '/' ? link.href : baseUrl + link.href
+            : baseUrl === '/' ? '/' + link.href : baseUrl + '/' + link.href;
           return (
             <li>
               <a 
