@@ -35,7 +35,7 @@
 }
 
 .nav-links a[href="/blog"].nav-link-active {
-  color: var(--color-blog);
+  color: var(--color-blog-text);
 }
 
 /* Section-specific navigation hover colors - DRY approach with shared logic */
@@ -60,7 +60,7 @@
 }
 
 .nav-links a[href="/blog"]:hover {
-  color: var(--color-resources); /* Using purple for blog as rainbow can't be used for text */
+  color: var(--color-blog-text);
 }
 
 /* =============================================================================
