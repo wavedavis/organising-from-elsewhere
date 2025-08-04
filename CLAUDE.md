@@ -464,7 +464,7 @@ During the contact form implementation, Context7 was instrumental in:
   - [ ] Configure DNS records for domain verification
   - [ ] Update Edge Function to use custom domain (contact@organisingfromelsewhere.org)
   - [ ] Update notification recipient to wolfgang@organisingfromelsewhere.org
-  [ ] Resoruces content and layout (incl. images)
+  [ ] Resources content and layout (incl. images)
 - [ ] Search functionality for content
 
 ### Phase 4: Analytics & Performance

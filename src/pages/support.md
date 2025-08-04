@@ -7,9 +7,9 @@ intro: "We offer comprehensive support for organizations ready to embrace interc
 
 ## Getting Started
 
-Beginning your journey with interconnected organising starts with mapping your current context and understanding where you are. We help groups:
+Beginning your journey with interconnected organising starts with mapping your current context and exploring what you understand by “interconnectedness”. We help groups:
 
-- Assess current organizational patterns and structures
+- Assess current organisational patterns and structures
 - Identify areas of strength and challenge
 - Co-sense what interconnectedness means in your specific context
 - Learn foundational practices for collective intelligence
@@ -18,12 +18,13 @@ Our getting started process is collaborative and adaptive, meeting you where you
 
 ## Consultation
 
-Our consultation services provide ongoing support for organizations implementing new ways of working. We offer:
+Our consultation services provide ongoing support for organisations implementing new ways of working, building organisational infrastructure as we go. We offer:
 
-- Customized guidance for your specific context
+- Customised guidance for your specific context
 - Help developing review cycles that fit your rhythm
-- Support for navigating challenges and resistance
+- A [Notion](https://notio.so) space for sharing practices and experiences
 - Integration with existing structures and processes
+- Support for navigating challenges and resistance
 
 Consultation can be short-term for specific transitions or long-term for deeper transformation.
 
@@ -42,7 +43,7 @@ All trainings emphasize experiential learning and practical application.
 
 Transformation happens in relationship. Our community support includes:
 
-- Connection with other practitioners and organizations
+- Connection with other practitioners and organisations
 - Regular community calls and gatherings
 - Shared learning resources and case studies
 - Peer mentoring and buddy systems
