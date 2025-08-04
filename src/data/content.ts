@@ -1,27 +1,27 @@
-export const support = [
+export const consulting = [
   {
     title: "Getting Started",
     icon: "🌱",
     description: "Map your context, co-sense interconnectedness, and learn a basic repertoire of practices",
-    href: "support#getting-started"
+    href: "consulting#getting-started"
   },
   {
     title: "Infrastructure",
     icon: "🏠",
     description: "Develop context-specific review cycles and integrate them into your organisation, supported by smart software",
-    href: "support#consultation"
+    href: "consulting#building-infrastructure"
   },
   {
     title: "Radical Listening",
     icon: "👂",
     description: "Discover and explore practices for accessing collective intelligence beyond rational thought",
-    href: "support#training"
+    href: "consulting#training"
   },
   {
     title: "Journey Together",
     icon: "🌈",
     description: "Connect and learn together in a network with other practitioners and traditional knowledge holders",
-    href: "support#community"
+    href: "consulting#community"
   }
 ];
 
@@ -46,12 +46,12 @@ export const footerSections = [
     ]
   },
   {
-    title: "Support",
+    title: "Consulting",
     links: [
-      { text: "Getting Started", href: "support#getting-started" },
-      { text: "Consultation", href: "support#consultation" },
-      { text: "Training Programs", href: "support#training-programs" },
-      { text: "Community Support", href: "support#community-support" }
+      { text: "Getting Started", href: "consulting#getting-started" },
+      { text: "Building Infrastructure", href: "consulting#building-infrastructure" },
+      { text: "Training Programs", href: "consulting#training-programs" },
+      { text: "Community Support", href: "consulting#community-support" }
     ]
   },
   {
@@ -84,7 +84,7 @@ export const socialLinks = [
 export const navigationLinks = [
   { text: "Theory", href: "/theory" },
   { text: "Framework", href: "/framework" },
-  { text: "Support", href: "/support" },
+  { text: "Consulting", href: "/consulting" },
   { text: "Resources", href: "/resources" },
   { text: "About", href: "/about" },
   { text: "Blog", href: "/blog" }

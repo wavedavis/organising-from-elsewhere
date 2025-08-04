@@ -22,7 +22,7 @@
   color: var(--color-framework);
 }
 
-.nav-links a[href="/support"].nav-link-active {
+.nav-links a[href="/consulting"].nav-link-active {
   color: var(--color-support);
 }
 
@@ -47,7 +47,7 @@
   color: var(--color-framework);
 }
 
-.nav-links a[href="/support"]:hover {
+.nav-links a[href="/consulting"]:hover {
   color: var(--color-support);
 }
 
@@ -76,7 +76,7 @@
   color: var(--color-framework);
 }
 
-.footer-link-support:hover {
+.footer-link-consulting:hover {
   color: var(--color-support);
 }
 

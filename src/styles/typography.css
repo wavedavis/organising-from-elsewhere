@@ -89,7 +89,7 @@ p a[href*="framework"], .prose a[href*="framework"] {
   color: var(--color-framework);
 }
 
-p a[href*="support"], .prose a[href*="support"] {
+p a[href*="consulting"], .prose a[href*="consulting"] {
   color: var(--color-support);
 }
 
@@ -114,7 +114,7 @@ p a[href*="framework"]:hover, .prose a[href*="framework"]:hover {
   color: color-mix(in srgb, var(--color-framework) 80%, black);
 }
 
-p a[href*="support"]:hover, .prose a[href*="support"]:hover {
+p a[href*="consulting"]:hover, .prose a[href*="consulting"]:hover {
   color: color-mix(in srgb, var(--color-support) 80%, black);
 }
 

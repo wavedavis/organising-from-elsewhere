@@ -7,7 +7,7 @@ import Card from '../components/Card.astro';
 import AnimatedLogo from '../components/AnimatedLogo.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
-import { support } from '../data/content';
+import { consulting } from '../data/content';
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -77,10 +77,10 @@ const recentResources = resourcesCollection
     </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
-      {support.map((service) => (
+      {consulting.map((service) => (
         <Card 
           href={service.href}
-          section="support"
+          section="consulting"
           background="white"
           title={service.title}
           description={service.description}

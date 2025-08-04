@@ -49,7 +49,7 @@
 /* Section-specific card borders - DRY approach using custom properties */
 .card-border-theory::before,
 .card-border-framework::before,
-.card-border-support::before,
+.card-border-consulting::before,
 .card-border-resources::before,
 .card-border-about::before,
 .card-border-blog::before {
@@ -69,7 +69,7 @@
   background: var(--color-framework);
 }
 
-.card-border-support::before {
+.card-border-consulting::before {
   background: var(--color-support);
 }
 

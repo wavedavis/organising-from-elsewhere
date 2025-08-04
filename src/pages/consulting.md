@@ -1,8 +1,8 @@
 ---
 layout: ../layouts/PageLayout.astro
-title: "Support - Organising from Elsewhere"
-pageTitle: "Support"
-intro: "We offer comprehensive support for organizations ready to embrace interconnected ways of working – from initial exploration to deep transformation and ongoing community connection."
+title: "Consulting - Organising from Elsewhere"
+pageTitle: "Consulting"
+intro: "We offer comprehensive consulting for organizations ready to embrace interconnected ways of working – from initial exploration to deep transformation and ongoing community connection."
 ---
 
 ## Getting Started
@@ -16,7 +16,7 @@ Beginning your journey with interconnected organising starts with mapping your c
 
 Our getting started process is collaborative and adaptive, meeting you where you are.
 
-## Consultation
+## Building Infrastructure
 
 Our consultation services provide ongoing support for organisations implementing new ways of working, building organisational infrastructure as we go. We offer:
 

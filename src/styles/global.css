@@ -67,6 +67,7 @@ a {
   --color-theory-text: color-mix(in srgb, var(--color-brand-yellow) 70%, brown); /* Darker for light mode */
   --color-framework: var(--color-brand-green);
   --color-support: var(--color-brand-blue);
+  --color-consulting: var(--color-brand-blue); /* Alias for support color */
   --color-resources: var(--color-brand-purple);
   --color-about: var(--color-brand-pink);
   --color-blog: var(--rainbow-gradient);
