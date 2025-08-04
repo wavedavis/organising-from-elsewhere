@@ -80,6 +80,45 @@ Automatic email notifications are sent when forms are submitted:
 - Always read files first before trying to write to them.
 - Always check if the dev server is already running before starting a new one.
 - Use the Playwright MCP server (not npx) for visual testing with Chrome browser in /Applications.
+
+## BASE_URL and GitHub Pages Deployment
+
+### Important: BASE_URL Behavior
+- **Astro's `import.meta.env.BASE_URL` does NOT include a trailing slash**
+- In production on GitHub Pages: `BASE_URL = "/organising-from-elsewhere"`
+- In development or with custom domain: `BASE_URL = ""`
+- When concatenating URLs, you MUST add the slash between BASE_URL and the path
+
+### Correct URL Construction Pattern
+```javascript
+// ✅ CORRECT - Add slash when concatenating
+const linkHref = href.startsWith('/') 
+  ? baseUrl + href  // href already has leading slash
+  : baseUrl + '/' + href;  // add slash if href doesn't have one
+
+// ❌ WRONG - Assuming BASE_URL has trailing slash
+const linkHref = baseUrl + href;  // Results in: /organising-from-elsewheretheory
+```
+
+### Common Pitfalls
+1. **Assuming BASE_URL has trailing slash** - It doesn't!
+2. **Using template literals without slash** - `${baseUrl}${href}` creates malformed URLs
+3. **Not handling both cases** - Some paths start with '/', some don't
+
+### Testing URL Construction
+Always check built HTML files to verify URLs are correct:
+```bash
+grep -o 'href="/organising-from-elsewhere[^"]*"' dist/index.html | head -10
+```
+
+### Components That Handle URLs
+When modifying these components, remember to handle BASE_URL correctly:
+- `Navigation.astro` - Main navigation links
+- `Footer.astro` - Footer section and social links  
+- `Card.astro` - Card component href processing
+- `LinkButton.astro` - Button component href processing
+- `Layout.astro` - Favicon and asset paths
+- Any component that constructs internal links
 - Always stage all changes with `git add .` before preparing a commit to ensure no modifications are missed.
 
 ## Project Structure
