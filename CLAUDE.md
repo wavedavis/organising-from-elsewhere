@@ -32,6 +32,32 @@ npm run build
 npm run preview
 ```
 
+### Testing Requirements Before Commits
+
+**CRITICAL: Always test both development and production builds before committing changes that affect URLs, components, or functionality.**
+
+1. **Local Development Testing**:
+   ```bash
+   npm run dev
+   # Test all navigation links, internal links, and functionality
+   # Verify URLs show correct format (e.g., /theory, /framework)
+   ```
+
+2. **Production Build Testing**:
+   ```bash
+   npm run build
+   # Check built HTML files for correct URLs
+   grep -o 'href="/organising-from-elsewhere[^"]*"' dist/index.html | head -10
+   # Should show /organising-from-elsewhere/theory format
+   ```
+
+3. **Cross-Environment Validation**:
+   - Development links should work as `/page`
+   - Production links should work as `/organising-from-elsewhere/page`
+   - Both environments must be tested before any commit affecting internal links
+
+**Failure to test locally before commits can break the user experience and requires immediate rollback/fix.**
+
 ## Supabase Integration
 
 The project uses Supabase for form handling and newsletter management:
@@ -106,10 +132,24 @@ const linkHref = baseUrl + href;  // Results in: /organising-from-elsewheretheor
 3. **Not handling both cases** - Some paths start with '/', some don't
 
 ### Testing URL Construction
-Always check built HTML files to verify URLs are correct:
+**MANDATORY: Test both environments before any commit affecting internal links**
+
+Development testing:
 ```bash
-grep -o 'href="/organising-from-elsewhere[^"]*"' dist/index.html | head -10
+npm run dev
+# Navigate to http://localhost:4321 and test all internal links
+# URLs should show /theory, /framework, etc.
 ```
+
+Production testing:
+```bash
+npm run build
+# Check built HTML files to verify URLs are correct
+grep -o 'href="/organising-from-elsewhere[^"]*"' dist/index.html | head -10
+# Should show /organising-from-elsewhere/theory, /organising-from-elsewhere/framework, etc.
+```
+
+**Never commit changes to URL-handling components without testing both environments.**
 
 ### Components That Handle URLs
 When modifying these components, remember to handle BASE_URL correctly:
@@ -483,19 +523,22 @@ During the contact form implementation, Context7 was instrumental in:
 
 ### Key Lessons Learned
 1. **Always validate each incremental change** - Never skip testing steps
-2. **Use visual regression tests** to catch styling issues code analysis misses
-3. **Maintain working state** - Roll back if breaking changes occur
-4. **CSS specificity matters** - Use compound selectors when needed
-5. **Follow Astro best practices** - `src/assets/` for optimized images
+2. **Test both dev and production builds** - BASE_URL behavior differs between environments
+3. **Use visual regression tests** to catch styling issues code analysis misses
+4. **Maintain working state** - Roll back if breaking changes occur
+5. **CSS specificity matters** - Use compound selectors when needed
+6. **Follow Astro best practices** - `src/assets/` for optimized images
 
 ### Critical Process
 1. Create baseline visual tests before refactoring
 2. Make small, incremental changes
-3. Validate build success after each change
-4. Take visual regression screenshots
-5. Compare against baseline
-6. Fix any deviations immediately
-7. Only proceed when validation passes
+3. **MANDATORY: Test both `npm run dev` and `npm run build` after each change**
+4. Validate internal links work in both environments
+5. Take visual regression screenshots if UI changes
+6. Compare against baseline
+7. Fix any deviations immediately
+8. Only proceed when validation passes
+9. **Never commit without local testing**
 
 ### Common Pitfalls Avoided
 - Removing imported files while components still reference them
