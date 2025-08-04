@@ -4,14 +4,14 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, class: pageClass } = Astro.props;
 const { title, description, pageTitle, intro } = frontmatter || {};
 ---
 
 <Layout title={title} description={description}>
   <Navigation />
 
-  <Section padding="lg" class="pt-32 min-h-screen">
+  <Section padding="lg" class={`pt-32 min-h-screen ${pageClass || ''}`}>
     <div class="max-w-4xl mx-auto">
       {pageTitle && (
         <h1 class="gradient-text text-headline">

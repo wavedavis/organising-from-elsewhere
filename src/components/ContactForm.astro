@@ -1,0 +1,173 @@
+---
+// Simple contact form component
+export interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`contact-form ${className}`}>
+  <form
+    action="#"
+    method="post"
+    class="max-w-2xl space-y-6 font-satoshi"
+    id="contact-form"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label for="name" class="form-label">
+          Name *
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          class="form-input"
+          placeholder="Your name"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="form-label">
+          Email *
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          class="form-input"
+          placeholder="your.email@example.com"
+        />
+      </div>
+    </div>
+
+    <div>
+      <label for="subject" class="form-label">
+        Subject
+      </label>
+      <select
+        id="subject"
+        name="subject"
+        class="form-input"
+      >
+        <option value="">Choose a topic...</option>
+        <option value="getting-started">Getting Started</option>
+        <option value="consultation">Consultation & Training</option>
+        <option value="collaboration">Collaboration & Partnership</option>
+        <option value="share-experiences">Share Your Experiences</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="message" class="form-label">
+        Message *
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        rows="6"
+        required
+        class="form-input resize-y"
+        placeholder="Tell us about your context, what you're working on, and how we might be able to help..."
+      ></textarea>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <input
+        type="checkbox"
+        id="newsletter"
+        name="newsletter"
+        class="w-4 h-4 text-primary border-2 rounded focus:ring-primary focus:ring-2"
+        style="border-color: var(--color-border);"
+      />
+      <label for="newsletter" class="text-sm" style="color: var(--color-text-secondary);">
+        I'd like to receive updates about new resources and practices
+      </label>
+    </div>
+
+    <div class="pt-4 flex flex-col md:flex-row md:items-start md:gap-6">
+      <button
+        type="submit"
+        id="submit-button"
+        class="w-full md:w-auto px-8 py-3 form-button"
+      >
+        <span id="button-text">Send Message</span>
+        <span id="button-loading" class="hidden">Sending...</span>
+      </button>
+
+      <p class="form-privacy">
+        We respect your privacy and will only use your information to respond to your message and, if requested, to send you updates about our work.
+      </p>
+    </div>
+
+    <div id="form-message" class="hidden mt-4 p-4 rounded-lg"></div>
+  </form>
+</div>
+
+<script>
+  import { submitContactForm } from '../lib/supabase.ts';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const submitButton = document.getElementById('submit-button') as HTMLButtonElement;
+    const buttonText = document.getElementById('button-text') as HTMLSpanElement;
+    const buttonLoading = document.getElementById('button-loading') as HTMLSpanElement;
+    const messageDiv = document.getElementById('form-message') as HTMLDivElement;
+
+    if (!form) return;
+
+    const showMessage = (message: string, isError = false) => {
+      messageDiv.textContent = message;
+      messageDiv.className = `mt-4 p-4 rounded-lg font-satoshi ${isError ? 'bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800' : 'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800'}`;
+      messageDiv.classList.remove('hidden');
+    };
+
+    const setLoading = (loading: boolean) => {
+      submitButton.disabled = loading;
+      if (loading) {
+        buttonText.classList.add('hidden');
+        buttonLoading.classList.remove('hidden');
+      } else {
+        buttonText.classList.remove('hidden');
+        buttonLoading.classList.add('hidden');
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      setLoading(true);
+      messageDiv.classList.add('hidden');
+
+      try {
+        const formData = new FormData(form);
+        const name = formData.get('name') as string;
+        const email = formData.get('email') as string;
+        const subject = formData.get('subject') as string || null;
+        const message = formData.get('message') as string;
+        const newsletter = formData.has('newsletter');
+
+        await submitContactForm({
+          name,
+          email,
+          subject,
+          message,
+          newsletter
+        });
+
+        showMessage('Thank you for your message! We\'ll get back to you soon.');
+        form.reset();
+
+      } catch (error) {
+        console.error('Form submission error:', error);
+        showMessage('There was an error sending your message. Please try again or email us directly at info@organisingfromelsewhere.org', true);
+      } finally {
+        setLoading(false);
+      }
+    });
+  });
+</script>

@@ -64,7 +64,7 @@ a {
 
   /* Section Color Assignments */
   --color-theory: var(--color-brand-yellow);
-  --color-theory-dark: color-mix(in srgb, var(--color-brand-yellow) 70%, brown);
+  --color-theory-text: color-mix(in srgb, var(--color-brand-yellow) 70%, brown); /* Darker for light mode */
   --color-framework: var(--color-brand-green);
   --color-support: var(--color-brand-blue);
   --color-resources: var(--color-brand-purple);
@@ -113,7 +113,7 @@ a {
   --color-shadow: rgba(0, 0, 0, 0.3);
 
   /* Adjusted section colors for dark mode readability */
-  --color-theory-dark: #fbbf24;     /* More readable yellow in dark mode */
+  --color-theory-text: var(--color-brand-yellow); /* Use bright yellow in dark mode */
   --color-primary-light: #1e1b4b;   /* Dark purple background */
   --color-primary-text: #c4b5fd;    /* Light purple text */
 
@@ -143,6 +143,11 @@ a {
 
 .container-lg {
   max-width: 1400px;
+  margin: 0 auto;
+}
+
+.container-2xl {
+  max-width: 1536px;
   margin: 0 auto;
 }
 

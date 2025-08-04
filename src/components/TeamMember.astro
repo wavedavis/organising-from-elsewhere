@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+
+export interface Props {
+  name: string;
+  country: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const { name, country, description, image, alt } = Astro.props;
+---
+
+<div class="team-member">
+  <Image
+    src={image}
+    alt={alt}
+    class="team-photo"
+  />
+  <div class="team-bio">
+    <p class="name">{name}</p>
+    <p class="country">{country}</p>
+    <p class="description">{description}</p>
+  </div>
+</div>

@@ -99,3 +99,62 @@
 .prose-with-sidenotes a.inline-flex.rounded-full:hover {
   color: white;
 }
+
+/* =============================================================================
+   FORM COMPONENTS - REUSABLE CLASSES
+   ============================================================================= */
+
+/* Reusable form classes */
+.form-input {
+  @apply w-full px-4 py-3 rounded-lg border transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-primary;
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.form-label {
+  @apply block text-sm font-medium mb-2;
+  color: var(--color-text-primary);
+}
+
+.form-button {
+  @apply font-satoshi font-medium text-white rounded-full transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  background: var(--color-primary);
+}
+
+.form-privacy, .prose p.form-privacy {
+  @apply mt-4 md:mt-0 md:flex-1 text-sm;
+  color: var(--color-text-tertiary);
+}
+
+/* =============================================================================
+   TEAM GRID LAYOUT
+   ============================================================================= */
+
+.team-grid {
+  @apply space-y-8 mt-8;
+}
+
+.team-member {
+  @apply grid grid-cols-1 md:grid-cols-4 gap-6 items-start;
+}
+
+.team-photo {
+  @apply w-full aspect-square object-cover rounded-lg;
+  max-width: 200px;
+}
+
+.team-bio {
+  @apply md:col-span-3 text-base leading-relaxed;
+  color: var(--color-text-secondary);
+}
+
+.team-bio p.name {
+  @apply text-lg font-semibold mb-2;
+  color: var(--color-text-primary);
+}
+
+.team-bio p.country {
+  @apply mb-2;
+  color: var(--color-text-secondary);
+}

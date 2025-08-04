@@ -15,7 +15,7 @@
 
 /* Section-specific active navigation colors */
 .nav-links a[href="/theory"].nav-link-active {
-  color: var(--color-theory-dark);
+  color: var(--color-theory-text);
 }
 
 .nav-links a[href="/framework"].nav-link-active {
@@ -40,7 +40,7 @@
 
 /* Section-specific navigation hover colors - DRY approach with shared logic */
 .nav-links a[href="/theory"]:hover {
-  color: var(--color-theory-dark);
+  color: var(--color-theory-text);
 }
 
 .nav-links a[href="/framework"]:hover {

@@ -82,7 +82,7 @@
 
 /* Section colors using consolidated selectors */
 p a[href*="theory"], .prose a[href*="theory"] {
-  color: var(--color-theory-dark);
+  color: var(--color-theory-text);
 }
 
 p a[href*="framework"], .prose a[href*="framework"] {
@@ -107,7 +107,7 @@ p a[href*="blog"], .prose a[href*="blog"] {
 
 /* Hover effects using color-mix function directly */
 p a[href*="theory"]:hover, .prose a[href*="theory"]:hover {
-  color: color-mix(in srgb, var(--color-theory-dark) 80%, black);
+  color: color-mix(in srgb, var(--color-theory-text) 80%, black);
 }
 
 p a[href*="framework"]:hover, .prose a[href*="framework"]:hover {
@@ -185,6 +185,14 @@ p a[href*="blog"]:hover, .prose a[href*="blog"]:hover {
   list-style: auto;
 }
 
+.prose ul li {
+  list-style-type: disc;
+}
+
+.prose ol li {
+  list-style-type: decimal;
+}
+
 .prose strong {
   @apply font-bold;
   color: var(--color-text-primary);
@@ -198,4 +206,3 @@ p a[href*="blog"]:hover, .prose a[href*="blog"]:hover {
 .prose #references ~ p {
   @apply pl-6 -indent-6 mb-2;
 }
-

@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Unsubscribe - Organising from Elsewhere">
+  <div class="pt-32 pb-16 px-8">
+    <div class="container-md max-w-2xl">
+      <h1 class="text-4xl font-bold mb-8 font-satoshi text-center" style="color: var(--color-text-primary);">
+        Unsubscribe from Newsletter
+      </h1>
+
+      <div id="unsubscribe-form" class="space-y-6">
+        <div class="text-center mb-8">
+          <p class="text-lg mb-4 font-satoshi" style="color: var(--color-text-secondary);">
+            We're sorry to see you go. Enter your email address below to unsubscribe from our newsletter.
+          </p>
+          <p class="text-sm font-satoshi" style="color: var(--color-text-tertiary);">
+            You can always resubscribe later if you change your mind.
+          </p>
+        </div>
+
+        <form id="unsubscribe-email-form" class="space-y-6 font-satoshi">
+          <div>
+            <label for="unsubscribe-email" class="form-label">
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="unsubscribe-email"
+              name="email"
+              required
+              class="form-input"
+              placeholder="your.email@example.com"
+            />
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-start md:gap-6 md:justify-center">
+            <button
+              type="submit"
+              id="unsubscribe-submit"
+              class="w-full md:w-auto px-8 py-3 form-button"
+              style="background: #dc2626; --tw-ring-color: rgb(239 68 68);"
+            >
+              <span id="unsubscribe-button-text">Unsubscribe</span>
+              <span id="unsubscribe-button-loading" class="hidden">Processing...</span>
+            </button>
+            
+            <p class="form-privacy md:max-w-xs text-center md:text-left">
+              This will remove your email from all future newsletter communications.
+            </p>
+          </div>
+
+          <div id="unsubscribe-message" class="hidden mt-6 p-4 rounded-lg text-center"></div>
+        </form>
+
+        <div class="mt-12 text-center pt-8 border-t" style="border-color: var(--color-border);">
+          <p class="text-sm mb-4 font-satoshi" style="color: var(--color-text-secondary);">
+            Changed your mind? You can also:
+          </p>
+          <div class="space-y-2">
+            <a
+              href="/about#contact"
+              class="inline-block text-sm font-satoshi hover:underline transition-colors duration-300"
+              style="color: var(--color-primary);"
+            >
+              Update your preferences instead
+            </a>
+            <br>
+            <a
+              href="/"
+              class="inline-block text-sm font-satoshi hover:underline transition-colors duration-300"
+              style="color: var(--color-text-secondary);"
+            >
+              Return to homepage
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { unsubscribeFromNewsletter } from '../lib/supabase.ts';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('unsubscribe-email-form') as HTMLFormElement;
+    const emailInput = document.getElementById('unsubscribe-email') as HTMLInputElement;
+    const submitButton = document.getElementById('unsubscribe-submit') as HTMLButtonElement;
+    const buttonText = document.getElementById('unsubscribe-button-text') as HTMLSpanElement;
+    const buttonLoading = document.getElementById('unsubscribe-button-loading') as HTMLSpanElement;
+    const messageDiv = document.getElementById('unsubscribe-message') as HTMLDivElement;
+
+    if (!form) return;
+
+    // Check for email in URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const emailParam = urlParams.get('email');
+    if (emailParam) {
+      emailInput.value = emailParam;
+    }
+
+    const showMessage = (message: string, isError = false) => {
+      messageDiv.innerHTML = message;
+      messageDiv.className = `mt-6 p-4 rounded-lg text-center font-satoshi ${isError ? 'bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800' : 'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800'}`;
+      messageDiv.classList.remove('hidden');
+    };
+
+    const setLoading = (loading: boolean) => {
+      submitButton.disabled = loading;
+      emailInput.disabled = loading;
+      if (loading) {
+        buttonText.classList.add('hidden');
+        buttonLoading.classList.remove('hidden');
+      } else {
+        buttonText.classList.remove('hidden');
+        buttonLoading.classList.add('hidden');
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      setLoading(true);
+      messageDiv.classList.add('hidden');
+
+      try {
+        const formData = new FormData(form);
+        const email = formData.get('email') as string;
+
+        await unsubscribeFromNewsletter(email);
+
+        showMessage(`
+          <div>
+            <p class="font-medium mb-2">You have been successfully unsubscribed.</p>
+            <p class="text-sm">We're sorry to see you go. If you ever want to resubscribe, you can do so at any time through our website.</p>
+          </div>
+        `);
+
+        form.style.display = 'none';
+
+      } catch (error) {
+        console.error('Unsubscribe error:', error);
+        showMessage('There was an error processing your request. Please try again or contact us directly at info@organisingfromelsewhere.org', true);
+      } finally {
+        setLoading(false);
+      }
+    });
+  });
+</script>

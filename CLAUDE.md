@@ -31,6 +31,49 @@ npm run build
 npm run preview
 ```
 
+## Supabase Integration
+
+The project uses Supabase for form handling and newsletter management:
+
+- **Contact Forms**: All contact form submissions are stored in Supabase
+- **Newsletter Subscriptions**: Manages newsletter signups with preferences
+- **Unsubscribe Functionality**: One-click unsubscribe with graceful handling
+- **Data Privacy**: Row Level Security (RLS) policies protect user data
+
+### Environment Variables
+
+Create a `.env` file with your Supabase credentials:
+
+```bash
+PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+### Database Schema
+
+The Supabase database includes:
+- `contact_submissions` table for form submissions
+- `newsletter_subscriptions` table for email subscriptions
+- Database functions for handling form submissions and newsletter management
+- RLS policies for secure data access
+
+### Components
+
+- `ContactForm.astro`: Main contact form with newsletter signup option
+- `NewsletterForm.astro`: Standalone newsletter subscription component (used on newsletter page and inline in other components)
+- `TeamMember.astro`: Reusable component for displaying team member information with grid layout
+- Newsletter page at `/newsletter` with dedicated subscription form and content explanation
+- Unsubscribe page at `/unsubscribe` for managing newsletter preferences
+
+### Email Notifications
+
+Automatic email notifications are sent when forms are submitted:
+- Pure Supabase solution using database triggers
+- No external deployments required
+- Notifications sent via Resend API
+- Setup instructions in `email-setup-simple.md`
+- SQL triggers in `supabase-email-notifications.sql`
+
 ## Tool Use
 
 - Always read files first before trying to write to them.
@@ -61,7 +104,10 @@ src/
 │   ├── AnimatedLogo.astro # Three-layer animated logo component with dark mode support
 │   ├── Section.astro      # Section wrapper with consistent padding and dark mode backgrounds
 │   ├── ContentGrid.astro  # Grid layout for content cards with view-all button
-│   └── DarkModeToggle.astro # Dark mode toggle component with 3-state cycling
+│   ├── DarkModeToggle.astro # Dark mode toggle component with 3-state cycling
+│   ├── ContactForm.astro  # Contact form with Supabase integration
+│   ├── NewsletterForm.astro # Newsletter subscription form component
+│   └── TeamMember.astro   # Team member display component for about page
 ├── data/
 │   └── content.ts         # Shared data constants (support, blog, resources, footer, navigation)
 ├── layouts/
@@ -73,8 +119,10 @@ src/
 │   ├── framework.md       # Framework page with three pillars, commitment, review cycles
 │   ├── support.md         # Support page with getting started, consultation, training
 │   ├── resources.md       # Resources page with practice library, tools, case studies
-│   ├── about.md           # About page with story, team, partners, contact
-│   └── blog.md            # Blog placeholder page
+│   ├── about.mdx          # About page with story, team, partners, contact
+│   ├── blog.md            # Blog placeholder page
+│   ├── newsletter.astro   # Newsletter subscription page with signup form
+│   └── unsubscribe.astro  # Newsletter unsubscribe page
 ├── scripts/
 │   └── darkMode.js        # Dark mode management and OS preference detection
 └── styles/
@@ -123,6 +171,7 @@ The site uses a cohesive design system featuring:
 - **Custom Animations**: `.animate-gradient` for text effects, logo animation classes
 - **Color Palette**: Purple, blue, green, yellow gradient theme with section-specific assignments
 - **Dark Mode**: Semantic color variables that adapt automatically based on `.dark` class
+- **Form System**: Reusable form classes (`.form-input`, `.form-label`, `.form-button`, `.form-privacy`) for consistent styling across all forms
 
 ## Dark Mode Implementation
 
@@ -166,7 +215,6 @@ Each Astro component follows these patterns:
 ## Coding Guidelines
 
 - **Indentation**: Use 2 spaces per level
-- **Line length**: Keep lines under 140 characters
 - **CSS**: Use Tailwind utility classes, minimize custom CSS
 - **Components**: Break UI into reusable Astro components
 - **Naming**: Use camelCase for variables, PascalCase for components
@@ -312,7 +360,44 @@ This approach balances maintenance ease with full control over the user experien
 - **Local fonts optimized automatically** from `src/assets/fonts/` directory
 - **Fonts preloaded** for critical above-the-fold content
 - Tailwind purges unused classes automatically in production
-- Always use the **Context7 MCP server** to consult documentation of frameworks, libraries and APIs – do this instead of guessing or searching the web
+- **CRITICAL**: Always use the **Context7 MCP server** to consult documentation of frameworks, libraries and APIs – this is MANDATORY, not optional
+
+## Context7 Usage - CRITICAL REQUIREMENT
+
+**ALWAYS use Context7 MCP server for documentation lookups** - this is a MANDATORY requirement that must be followed without exception.
+
+### When to Use Context7 (Always Required)
+- **Before implementing any feature** with external libraries or frameworks
+- **Before troubleshooting** issues with known technologies
+- **Instead of guessing** API syntax or configuration options
+- **Instead of web searching** for code examples or documentation
+- **When debugging** errors related to third-party tools
+- **Before asking user** about library-specific implementation details
+
+### How to Use Context7 Properly
+1. **Always call `resolve-library-id`** first to get the correct library identifier
+2. **Then call `get-library-docs`** with specific topic keywords for focused results
+3. **Use relevant code snippets** from the official documentation
+4. **Follow documented patterns** rather than making assumptions
+
+### Examples of REQUIRED Context7 Usage
+- ❌ **Wrong**: Guessing Supabase RLS syntax and troubleshooting for hours
+- ✅ **Correct**: `resolve-library-id` for "Supabase" → `get-library-docs` with "RLS policies anonymous users" → implement using official patterns
+
+- ❌ **Wrong**: Assuming Astro component syntax or configuration
+- ✅ **Correct**: `resolve-library-id` for "Astro" → `get-library-docs` with relevant topic → use documented examples
+
+- ❌ **Wrong**: Trial-and-error with Tailwind CSS, Supabase, or any other library
+- ✅ **Correct**: Check Context7 for official documentation and established patterns
+
+### Context7 Success Story
+During the contact form implementation, Context7 was instrumental in:
+- ✅ **Resolving RLS policy issues** by consulting official Supabase documentation
+- ✅ **Finding correct permission syntax** that solved the 401 authentication errors
+- ✅ **Implementing proper security patterns** following documented best practices
+- ✅ **Saving significant debugging time** by using official examples instead of guessing
+
+**IMPORTANT**: Context7 contains more current and comprehensive information than general web searches and should be the PRIMARY source for all technical documentation needs. Using Context7 proactively prevents hours of debugging and ensures implementation follows best practices.
 
 ## Testing Strategy
 
@@ -359,7 +444,7 @@ This approach balances maintenance ease with full control over the user experien
 - [x] Set up infrastructure for blog and resource collections using Astro Content Collections
 - [x] Add Tufte-style sidenotes
 - [x] Add social links with proper URLs
-- [ ] Initial content (from Google Docs and old website)
+- [x] Initial content (from Google Docs and old website)
 
 ### Phase 2: User Experience
 - [x] Add dark mode and OS-based trigger
@@ -369,9 +454,17 @@ This approach balances maintenance ease with full control over the user experien
 
 ### Phase 3: Infrastructure & Features
 - [x] Set up deployment pipeline (GitHub Pages configuration)
-- [ ] Contact form implementation
-- [ ] Newsletter signup functionality
-- [ ] Additional content
+- [x] Contact form implementation (Supabase + Edge Functions)
+- [x] Email notifications for contact form (Resend integration)
+- [x] Newsletter signup functionality (integrated with contact form)
+- [x] Dedicated newsletter subscription page (/newsletter)
+- [ ] Blog content and layout (from old website, plus images)
+- [ ] Set up custom email domain for production
+  - [ ] Add organisingfromelsewhere.org domain to Resend
+  - [ ] Configure DNS records for domain verification
+  - [ ] Update Edge Function to use custom domain (contact@organisingfromelsewhere.org)
+  - [ ] Update notification recipient to wolfgang@organisingfromelsewhere.org
+  [ ] Resoruces content and layout (incl. images)
 - [ ] Search functionality for content
 
 ### Phase 4: Analytics & Performance
