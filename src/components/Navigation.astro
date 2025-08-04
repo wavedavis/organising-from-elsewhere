@@ -36,7 +36,10 @@ const isActive = (href: string) => {
     <div class="flex items-center gap-4">
       <ul class="nav-links hidden md:flex gap-8 list-none">
         {navigationLinks.map((link) => {
-          const linkHref = link.href.startsWith('/') ? `${baseUrl}${link.href.slice(1)}` : `${baseUrl}${link.href}`;
+          // BASE_URL already ends with '/', so we need to remove leading '/' from href
+          const linkHref = link.href.startsWith('/') 
+            ? baseUrl + link.href.slice(1)
+            : baseUrl + link.href;
           return (
             <li>
               <a 
