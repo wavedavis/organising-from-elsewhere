@@ -14,13 +14,14 @@
 /* Heading styles */
 .text-headline {
   font-family: var(--font-satoshi);
-  font-size: clamp(3rem, 8vw, 6rem);
-  @apply font-extrabold tracking-tight leading-none pb-8;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  @apply font-extrabold tracking-tight leading-tight pb-6 md:pb-8;
+  line-height: 1.1;
 }
 
 .text-section-title {
   font-family: var(--font-satoshi);
-  @apply text-4xl font-extrabold mt-8 mb-12;
+  @apply text-3xl md:text-4xl font-extrabold mt-6 mb-8 md:mt-8 md:mb-12;
   color: var(--color-text-primary);
 }
 
@@ -38,14 +39,15 @@
 /* Card text styles */
 .text-card-title {
   font-family: var(--font-satoshi);
-  @apply text-xl font-extrabold leading-tight mb-2;
+  @apply text-lg md:text-xl font-extrabold leading-tight mb-2;
   color: var(--color-text-primary);
 }
 
 /* Intro text style */
 .text-intro {
-  @apply text-2xl mb-8 max-w-2xl;
+  @apply text-lg md:text-2xl mb-6 md:mb-8 max-w-2xl;
   color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 
 /* Description text */

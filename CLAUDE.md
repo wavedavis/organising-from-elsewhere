@@ -229,24 +229,28 @@ public/
 
 The site uses a cohesive design system featuring:
 - **Dark/Light Mode Support** with OS preference detection and manual override
+- **Mobile-First Responsive Design** following 2025 mobile UI best practices
+- **Functional Mobile Menu** with hamburger navigation, accessibility, and focus management
 - **Radial gradient backgrounds** using CSS variables
 - **Rainbow gradient effects** on headings and borders
 - **Component-based architecture** for maintainability
 - **Tailwind utility classes** for consistent spacing and typography
 - **Custom animations** for gradient text effects
-- **Mobile-responsive grid layouts**
+- **Touch-friendly UI elements** with proper touch targets (44px minimum)
 
 ## CSS Architecture
 
 - **Tailwind CSS v4**: Uses `@import "tailwindcss"` syntax with class-based dark mode
+- **Mobile-First Approach**: Base styles target mobile (<768px), enhanced with responsive breakpoints
 - **Modular Structure**: CSS organised into concern-specific files
   - `global.css`: Imports, Tailwind config, variables, layout, responsive, dark mode colors
   - `animations.css`: Keyframes (@keyframes) and animation utility classes
-  - `typography.css`: Font families, headings, prose styles, section-specific link colors with dark mode variants
-  - `components.css`: Card styles, borders, and UI component styles with dark mode support
+  - `typography.css`: Font families, headings, prose styles, mobile-optimized text sizes with dark mode variants
+  - `components.css`: Card styles, borders, UI component styles with mobile touch targets and dark mode support
   - `sidenotes.css`: Tufte-style sidenotes and marginnotes styling
-  - `navigation.css`: Navigation and footer link styles with hover states
+  - `navigation.css`: Navigation and footer link styles with hover states and mobile menu support
 - **Custom CSS Variables**: Complex gradients and section colors defined in `:root` with dark mode variants
+- **Touch Target Compliance**: All interactive elements meet 44px minimum size for mobile accessibility
 - **Font Classes**: `.font-wittgenstein` and `.font-satoshi`
 - **Custom Animations**: `.animate-gradient` for text effects, logo animation classes
 - **Color Palette**: Purple, blue, green, yellow gradient theme with section-specific assignments
@@ -346,6 +350,30 @@ You can have multiple notes [+note2] in the same document [+note3].
 - **Desktop**: Notes appear in right margin at 45% width
 - **Mobile**: Notes appear inline with purple border and gray background
 - **Component Alternative**: `Sidenote.astro` component available for MDX files with more control
+
+## Mobile Optimization
+
+The site is fully optimized for mobile devices following 2025 mobile UI best practices:
+
+### Mobile Menu
+- **Hamburger Navigation**: Functional slide-out overlay menu with backdrop blur
+- **Accessibility**: Full ARIA support, focus trapping, keyboard navigation (Tab/Shift+Tab, Escape)
+- **Touch Targets**: All interactive elements meet 44px minimum size requirement
+- **Typography**: Mobile menu uses Satoshi font for consistency with navigation design
+- **Auto-close**: Menu closes on link clicks and screen resize to desktop breakpoints
+
+### Mobile-First Responsive Design
+- **Typography**: Mobile-optimized font sizes with `clamp()` functions and proper line heights (1.4-1.5x)
+- **Touch Targets**: Minimum 44x44px size with 8px spacing between interactive elements
+- **Layout**: Mobile-first approach with `px-4 md:px-8` consistent padding across all sections
+- **Grid Systems**: Responsive grids with mobile-appropriate gaps and spacing
+- **Hero Section**: Mobile-optimized height (`min-h-[80vh] md:min-h-screen`) and layout flow
+
+### Component Optimizations
+- **Cards**: Mobile-friendly padding (`1.5rem` mobile, `2rem` desktop) with proper touch areas
+- **Navigation**: Compact mobile design with optimized logo and text sizing
+- **Footer**: Proper mobile padding alignment with content sections
+- **Buttons**: All buttons meet touch target requirements with adequate spacing
 
 ## Asset Management
 
@@ -558,7 +586,8 @@ During the contact form implementation, Context7 was instrumental in:
 
 ### Phase 2: User Experience
 - [x] Add dark mode and OS-based trigger
-- [ ] Mobile menu implementation (expand hamburger menu functionality)
+- [x] Mobile menu implementation (expand hamburger menu functionality)
+- [x] Mobile optimization following 2025 UI best practices (touch targets, typography, spacing)
 - [ ] SEO optimization (meta tags, Open Graph, structured data)
 - [ ] Accessibility improvements (ARIA labels, focus management, keyboard navigation)
 

@@ -22,18 +22,18 @@ const isActive = (href: string) => {
 };
 ---
 
-<nav class="fixed top-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg z-50 px-8 py-4 transition-colors duration-300">
+<nav class="fixed top-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg z-50 px-4 md:px-8 py-3 md:py-4 transition-colors duration-300">
   <div class="flex justify-between items-center container-lg">
     <a class="flex items-center gap-2" href={baseUrl}>
       <Image
         src={logo}
         alt="Organising from Elsewhere Logo"
-        class="w-14 h-14"
+        class="w-12 h-12 md:w-14 md:h-14"
       />
-      <span class="font-satoshi font-extrabold text-md leading-[0.9] text-gray-900 dark:text-white transition-colors duration-300">Organising<br/>from<br/>Elsewhere</span>
+      <span class="font-satoshi font-extrabold text-sm md:text-md leading-[0.9] text-gray-900 dark:text-white transition-colors duration-300">Organising<br/>from<br/>Elsewhere</span>
     </a>
     
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 md:gap-4">
       <ul class="nav-links hidden md:flex gap-8 list-none">
         {navigationLinks.map((link) => {
           // Handle BASE_URL which can be "/" in dev or "/path" in production
@@ -55,10 +55,180 @@ const isActive = (href: string) => {
       
       <DarkModeToggle />
       
-      <!-- Mobile menu toggle (can be implemented later) -->
+      <!-- Mobile menu toggle -->
       <div class="md:hidden">
-        <button class="text-gray-700 dark:text-gray-300 transition-colors duration-300">☰</button>
+        <button 
+          id="mobile-menu-toggle"
+          class="w-11 h-11 flex items-center justify-center rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300"
+          aria-label="Toggle mobile menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" class="hamburger-line"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </div>
 </nav>
+
+<!-- Mobile menu overlay -->
+<div 
+  id="mobile-menu" 
+  class="fixed inset-0 z-50 md:hidden transform translate-x-full transition-transform duration-300 ease-in-out"
+  aria-hidden="true"
+>
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+  
+  <!-- Menu panel -->
+  <div class="absolute top-0 right-0 w-80 max-w-[90vw] h-full bg-white dark:bg-slate-900 shadow-xl">
+    <!-- Header with close button -->
+    <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+      <span class="font-satoshi font-bold text-lg text-gray-900 dark:text-white">Menu</span>
+      <button 
+        id="mobile-menu-close"
+        class="w-11 h-11 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300"
+        aria-label="Close mobile menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Navigation links -->
+    <nav class="p-6" role="navigation" aria-label="Mobile navigation">
+      <ul class="space-y-4">
+        {navigationLinks.map((link) => {
+          // Handle BASE_URL which can be "/" in dev or "/path" in production
+          const linkHref = link.href.startsWith('/') 
+            ? baseUrl === '/' ? link.href : baseUrl + link.href
+            : baseUrl === '/' ? '/' + link.href : baseUrl + '/' + link.href;
+          return (
+            <li>
+              <a 
+                href={linkHref}
+                class={`mobile-nav-link block w-full py-4 px-4 rounded-lg text-lg font-medium font-satoshi transition-colors duration-300 ${
+                  isActive(link.href) 
+                    ? 'bg-primary/10 text-primary font-semibold' 
+                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                }`}
+              >
+                {link.text}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // Mobile menu functionality
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuClose = document.getElementById('mobile-menu-close');
+    const menuBackdrop = document.getElementById('mobile-menu-backdrop');
+    const body = document.body;
+
+    if (!menuToggle || !mobileMenu || !menuClose || !menuBackdrop) return;
+
+    let isMenuOpen = false;
+    let focusableElements: HTMLElement[] = [];
+    let firstFocusableElement: HTMLElement | null = null;
+    let lastFocusableElement: HTMLElement | null = null;
+
+    // Update focusable elements when menu opens
+    const updateFocusableElements = () => {
+      focusableElements = Array.from(
+        mobileMenu.querySelectorAll('button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])')
+      ) as HTMLElement[];
+      firstFocusableElement = focusableElements[0] || null;
+      lastFocusableElement = focusableElements[focusableElements.length - 1] || null;
+    };
+
+    // Open mobile menu
+    const openMenu = () => {
+      isMenuOpen = true;
+      mobileMenu.classList.remove('translate-x-full');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      body.style.overflow = 'hidden'; // Prevent background scrolling
+      
+      updateFocusableElements();
+      // Focus the close button when menu opens
+      setTimeout(() => {
+        menuClose.focus();
+      }, 300); // Match transition duration
+    };
+
+    // Close mobile menu
+    const closeMenu = () => {
+      isMenuOpen = false;
+      mobileMenu.classList.add('translate-x-full');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      body.style.overflow = ''; // Restore scrolling
+      
+      // Return focus to menu toggle
+      menuToggle.focus();
+    };
+
+    // Handle keyboard navigation (trap focus within menu)
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isMenuOpen) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        if (focusableElements.length === 0) return;
+
+        if (e.shiftKey) {
+          // Shift + Tab (backward)
+          if (document.activeElement === firstFocusableElement) {
+            e.preventDefault();
+            lastFocusableElement?.focus();
+          }
+        } else {
+          // Tab (forward)
+          if (document.activeElement === lastFocusableElement) {
+            e.preventDefault();
+            firstFocusableElement?.focus();
+          }
+        }
+      }
+    };
+
+    // Event listeners
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuBackdrop.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Close menu when clicking on nav links (for single-page navigation)
+    const mobileNavLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        // Small delay to allow navigation to start
+        setTimeout(closeMenu, 100);
+      });
+    });
+
+    // Handle resize events - close menu if screen becomes large
+    const handleResize = () => {
+      if (window.innerWidth >= 768 && isMenuOpen) { // md breakpoint
+        closeMenu();
+      }
+    };
+    
+    window.addEventListener('resize', handleResize);
+  });
+</script>
