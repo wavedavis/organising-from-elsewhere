@@ -9,6 +9,8 @@ import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
 import { support } from '../data/content';
 
+const baseUrl = import.meta.env.BASE_URL;
+
 // Get recent blog posts
 const blogCollection = await getCollection('blog', ({ data }) => {
   return data.draft !== true;
@@ -59,11 +61,11 @@ const recentResources = resourcesCollection
       </h1>
 
       <p class="text-intro">
-        We help activists and organisations develop new ways of working together that reflect <a href="theory">the interconnected nature of reality</a> – moving beyond separation toward collective intelligence and transformative change.
+        We help activists and organisations develop new ways of working together that reflect <a href={`${baseUrl}theory`}>the interconnected nature of reality</a> – moving beyond separation toward collective intelligence and transformative change.
       </p>
 
       <p class="text-xl mb-12 max-w-2xl" style="color: var(--color-text-secondary);">
-        In the face of our escalating global polycrisis, traditional organising methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a <a href="framework">framework</a> and <a href="resources#practice-library">practices</a> rooted in interconnectedness, enabling groups to harness full system intelligence and create more effective, life-affirming approaches to social change.
+        In the face of our escalating global polycrisis, traditional organising methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a <a href={`${baseUrl}framework`}>framework</a> and <a href={`${baseUrl}resources#practice-library`}>practices</a> rooted in interconnectedness, enabling groups to harness full system intelligence and create more effective, life-affirming approaches to social change.
       </p>
     </div>
   </section>
@@ -96,7 +98,7 @@ const recentResources = resourcesCollection
         items={recentBlogPosts}
         cardSection="blog"
         viewAllButton={{
-          href: "/blog",
+          href: `${baseUrl}blog`,
           text: "View all posts",
           background: "var(--rainbow-gradient)"
         }}
@@ -107,7 +109,7 @@ const recentResources = resourcesCollection
         items={recentResources}
         cardSection="resources"
         viewAllButton={{
-          href: "/resources",
+          href: `${baseUrl}resources`,
           text: "Browse all resources",
           background: "var(--color-resources)"
         }}
