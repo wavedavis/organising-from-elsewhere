@@ -30,7 +30,9 @@ const baseUrl = import.meta.env.BASE_URL;
 
 // Process href to include base URL for internal links
 const processedHref = href && !href.startsWith('http') && !href.startsWith('#')
-  ? baseUrl + href  // BASE_URL already ends with '/'
+  ? href.startsWith('/')
+    ? baseUrl + href  // href already has leading slash
+    : baseUrl + '/' + href  // add slash if href doesn't have one
   : href;
 
 const cardClasses = [

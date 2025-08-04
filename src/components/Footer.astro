@@ -14,8 +14,8 @@ const baseUrl = import.meta.env.BASE_URL;
           </h4>
           <ul class="list-none p-0 m-0">
             {section.links.map((link) => {
-              // BASE_URL already ends with '/', so concatenate directly
-              const linkHref = baseUrl + link.href;
+              // BASE_URL does NOT end with '/', so add slash
+              const linkHref = baseUrl + '/' + link.href;
               return (
                 <li class="mb-3">
                   <a href={linkHref} class={`footer-link-${section.title.toLowerCase()} text-gray-300 no-underline transition-colors duration-300`}>
@@ -42,8 +42,8 @@ const baseUrl = import.meta.env.BASE_URL;
           if (link.external || link.href.startsWith('#') || link.href.startsWith('http')) {
             linkHref = link.href;
           } else {
-            // BASE_URL already ends with '/', so concatenate directly
-            linkHref = baseUrl + link.href;
+            // BASE_URL does NOT end with '/', so add slash
+            linkHref = baseUrl + '/' + link.href;
           }
           return (
             <a href={linkHref} class="footer-link-styled font-satoshi font-medium text-gray-300 no-underline transition-colors duration-300">
