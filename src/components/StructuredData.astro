@@ -1,0 +1,14 @@
+---
+export interface Props {
+  schema: object | object[];
+}
+
+const { schema } = Astro.props;
+
+// Ensure schema is an array for consistent handling
+const schemas = Array.isArray(schema) ? schema : [schema];
+---
+
+{schemas.map((schemaData) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+))}

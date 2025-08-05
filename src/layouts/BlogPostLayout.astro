@@ -4,28 +4,74 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import LinkButton from '../components/LinkButton.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { getBlogArticleSchema } from '../utils/seo';
 
 export interface Props {
   title: string;
   description: string;
   publishedDate: Date;
+  modifiedDate?: Date;
   author: string;
+  tags?: string[];
+  ogImage?: string;
+  draft?: boolean;
 }
 
-const { title, description, publishedDate, author } = Astro.props;
+const { 
+  title, 
+  description, 
+  publishedDate, 
+  modifiedDate,
+  author, 
+  tags = [],
+  ogImage,
+  draft = false
+} = Astro.props;
 
 const formattedDate = publishedDate.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric'
 });
+
+// Generate SEO data for this blog post
+const seoData = {
+  type: 'article' as const,
+  publishedTime: publishedDate.toISOString(),
+  modifiedTime: modifiedDate?.toISOString() || publishedDate.toISOString(),
+  author,
+  section: 'Blog',
+  tags,
+  image: ogImage || '/og-blog-default.jpg',
+  imageAlt: `${title} - Organising from Elsewhere Blog`,
+  noindex: draft
+};
+
+// Generate structured data for this article
+const articleSchema = getBlogArticleSchema({
+  title,
+  description,
+  publishedDate,
+  modifiedDate,
+  author,
+  tags,
+  ogImage
+}, Astro.url.pathname);
 ---
 
-<Layout title={`${title} - Organising from Elsewhere`} description={description}>
+<Layout 
+  title={`${title} - Organising from Elsewhere`} 
+  description={description}
+  seo={seoData}
+>
   <Navigation />
 
   <Section padding="lg" class="pt-32 min-h-screen">
     <div class="max-w-4xl mx-auto">
+      <!-- Blog Article Structured Data -->
+      <StructuredData schema={articleSchema} />
+      
       <!-- Article Header -->
       <header class="mb-12">
         <h1 class="gradient-text text-headline mb-6">

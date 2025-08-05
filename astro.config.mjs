@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { remarkMarginnotesPlugin, marginnoteHandlers } from 'remark-marginnotes';
 
@@ -16,6 +17,12 @@ export default defineConfig({
           ...marginnoteHandlers({ label: 'numbers' })
         }
       }
+    }),
+    sitemap({
+      filter: (page) => !page.includes('/unsubscribe') && !page.includes('/newsletter-thank-you'),
+      changefreq: 'weekly',
+      priority: 0.7,
+      lastmod: new Date(),
     })
   ],
   markdown: {

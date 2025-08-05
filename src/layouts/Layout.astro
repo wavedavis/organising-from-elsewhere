@@ -1,13 +1,35 @@
 ---
 import { Font } from 'astro:assets';
+import SEOHead from '../components/SEOHead.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { getOrganizationSchema } from '../utils/seo';
 import '../styles/global.css';
 
 export interface Props {
   title?: string;
   description?: string;
+  seo?: {
+    image?: string;
+    imageAlt?: string;
+    canonical?: string;
+    type?: 'website' | 'article';
+    publishedTime?: string;
+    modifiedTime?: string;
+    author?: string;
+    section?: string;
+    tags?: string[];
+    noindex?: boolean;
+  };
 }
 
-const { title = "Organising from Elsewhere", description = "We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality." } = Astro.props;
+const { 
+  title = "Organising from Elsewhere", 
+  description = "We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality.",
+  seo = {}
+} = Astro.props;
+
+// Generate organization structured data
+const organizationSchema = getOrganizationSchema();
 ---
 
 <!doctype html>
@@ -16,9 +38,16 @@ const { title = "Organising from Elsewhere", description = "We help activists an
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL === '/' ? '/favicon.svg' : `${import.meta.env.BASE_URL}/favicon.svg`} />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content={description} />
-		<title>{title}</title>
+		
+		<!-- SEO Meta Tags -->
+		<SEOHead 
+			title={title}
+			description={description}
+			{...seo}
+		/>
+		
+		<!-- Structured Data -->
+		<StructuredData schema={organizationSchema} />
 
 		<!-- Font Components with preload -->
 		<Font cssVariable="--font-wittgenstein" preload />

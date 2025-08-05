@@ -6,7 +6,11 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     publishedDate: z.date(),
+    modifiedDate: z.date().optional(),
     author: z.string(),
+    tags: z.array(z.string()).optional().default([]),
+    ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
     draft: z.boolean().optional().default(false),
   }),
 });
@@ -19,6 +23,8 @@ const resources = defineCollection({
     tags: z.array(z.string()),
     sourceName: z.string().optional(),
     sourceUrl: z.string().url().optional(),
+    ogImage: z.string().optional(),
+    ogImageAlt: z.string().optional(),
     draft: z.boolean().optional().default(false),
   }),
 });
