@@ -11,7 +11,7 @@ const { title, description, pageTitle, intro } = frontmatter || {};
 <Layout title={title} description={description}>
   <Navigation />
 
-  <Section padding="lg" class={`pt-32 min-h-screen ${pageClass || ''}`}>
+  <Section padding="lg" class={`pt-32 md:pt-48 min-h-screen ${pageClass || ''}`}>
     <div class="max-w-4xl mx-auto">
       {pageTitle && (
         <h1 class="gradient-text text-headline">

@@ -23,7 +23,7 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
 
 <Layout title={`${title} - Organising from Elsewhere`} description={description}>
   <Navigation />
-  
+
   <Section padding="lg" class="pt-32 min-h-screen">
     <div class="max-w-4xl mx-auto">
       <!-- Article Header -->
@@ -31,7 +31,7 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
         <h1 class="gradient-text text-headline mb-6">
           {title}
         </h1>
-        
+
         <div class="flex flex-wrap items-center gap-4 text-gray-600 mb-6">
           <time datetime={publishedDate.toISOString()}>
             {formattedDate}
@@ -39,17 +39,17 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
           <span>•</span>
           <span>By {author}</span>
         </div>
-        
+
         <p class="text-intro">
           {description}
         </p>
       </header>
-      
+
       <!-- Article Content -->
       <article class="prose prose-lg prose-gray max-w-none">
         <slot />
       </article>
-      
+
       <!-- Article Footer -->
       <footer class="mt-16 pt-8 border-t border-gray-200">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -58,16 +58,16 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
               <strong>Written by {author}</strong> • Published {formattedDate}
             </p>
           </div>
-          
+
           <div class="flex gap-4">
-            <a 
-              href={`${import.meta.env.BASE_URL}blog`} 
+            <a
+              href={`${import.meta.env.BASE_URL}blog`}
               class="inline-flex items-center px-6 py-3 text-sm font-satoshi font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition-all duration-300 hover:scale-105"
             >
               ← Back to Blog
             </a>
-            <LinkButton 
-              href="#newsletter" 
+            <LinkButton
+              href="/newsletter"
               text="Subscribe for Updates"
               background="var(--color-blog)"
               showArrow={false}
@@ -88,7 +88,7 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
     color: #374151;
     line-height: 1.75;
   }
-  
+
   .prose h2 {
     font-size: 1.875rem;
     font-weight: 700;
@@ -96,7 +96,7 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
     margin-bottom: 1.5rem;
     color: #111827;
   }
-  
+
   .prose h3 {
     font-size: 1.5rem;
     font-weight: 600;
@@ -104,7 +104,7 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
     margin-bottom: 1rem;
     color: #111827;
   }
-  
+
   .prose h4 {
     font-size: 1.25rem;
     font-weight: 600;
@@ -112,19 +112,19 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
     margin-bottom: 0.75rem;
     color: #111827;
   }
-  
+
   .prose p {
     margin-bottom: 1.5rem;
   }
-  
+
   .prose ul, .prose ol {
     margin-bottom: 1.5rem;
   }
-  
+
   .prose li {
     margin-bottom: 0.5rem;
   }
-  
+
   .prose blockquote {
     border-left: 4px solid var(--color-blog);
     padding-left: 1.5rem;
@@ -132,7 +132,7 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
     color: #4b5563;
     margin: 2rem 0;
   }
-  
+
   .prose a {
     font-weight: 500;
     text-decoration: underline;
@@ -141,16 +141,16 @@ const formattedDate = publishedDate.toLocaleDateString('en-US', {
     transition: all 0.2s;
     color: var(--color-blog);
   }
-  
+
   .prose a:hover {
     text-decoration: none;
   }
-  
+
   .prose strong {
     font-weight: 600;
     color: #111827;
   }
-  
+
   .prose em {
     font-style: italic;
   }

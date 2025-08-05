@@ -3,25 +3,25 @@ export const consulting = [
     title: "Getting Started",
     icon: "🌱",
     description: "Map your context, co-sense interconnectedness, and learn a basic repertoire of practices",
-    href: "consulting#getting-started"
+    href: "consulting#-getting-started"
   },
   {
     title: "Infrastructure",
     icon: "🏠",
     description: "Develop context-specific review cycles and integrate them into your organisation, supported by smart software",
-    href: "consulting#building-infrastructure"
+    href: "consulting#-building-infrastructure"
   },
   {
     title: "Radical Listening",
     icon: "👂",
     description: "Discover and explore practices for accessing collective intelligence beyond rational thought",
-    href: "consulting#training"
+    href: "consulting#-training-programs"
   },
   {
     title: "Journey Together",
     icon: "🌈",
     description: "Connect and learn together in a network with other practitioners and traditional knowledge holders",
-    href: "consulting#community"
+    href: "consulting#-community-support"
   }
 ];
 
@@ -48,10 +48,10 @@ export const footerSections = [
   {
     title: "Consulting",
     links: [
-      { text: "Getting Started", href: "consulting#getting-started" },
-      { text: "Building Infrastructure", href: "consulting#building-infrastructure" },
-      { text: "Training Programs", href: "consulting#training-programs" },
-      { text: "Community Support", href: "consulting#community-support" }
+      { text: "Getting Started", href: "consulting#-getting-started" },
+      { text: "Building Infrastructure", href: "consulting#-building-infrastructure" },
+      { text: "Training Programs", href: "consulting#-training-programs" },
+      { text: "Community Support", href: "consulting#-community-support" }
     ]
   },
   {
