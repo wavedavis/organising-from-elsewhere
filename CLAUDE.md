@@ -118,7 +118,7 @@ Automatic email notifications are sent when forms are submitted:
 ### Correct URL Construction Pattern
 ```javascript
 // ✅ CORRECT - Add slash when concatenating
-const linkHref = href.startsWith('/') 
+const linkHref = href.startsWith('/')
   ? baseUrl + href  // href already has leading slash
   : baseUrl + '/' + href;  // add slash if href doesn't have one
 
@@ -154,7 +154,7 @@ grep -o 'href="/organising-from-elsewhere[^"]*"' dist/index.html | head -10
 ### Components That Handle URLs
 When modifying these components, remember to handle BASE_URL correctly:
 - `Navigation.astro` - Main navigation links
-- `Footer.astro` - Footer section and social links  
+- `Footer.astro` - Footer section and social links
 - `Card.astro` - Card component href processing
 - `LinkButton.astro` - Button component href processing
 - `Layout.astro` - Favicon and asset paths
@@ -598,11 +598,12 @@ During the contact form implementation, Context7 was instrumental in:
 - [x] Newsletter signup functionality (integrated with contact form)
 - [x] Dedicated newsletter subscription page (/newsletter)
 - [ ] Blog content and layout (from old website, plus images)
+- [ ] Connect organisingfromelsewhere.org domain to GitHub Pages
 - [ ] Set up custom email domain for production
   - [ ] Add organisingfromelsewhere.org domain to Resend
   - [ ] Configure DNS records for domain verification
-  - [ ] Update Edge Function to use custom domain (contact@organisingfromelsewhere.org)
-  - [ ] Update notification recipient to wolfgang@organisingfromelsewhere.org
+  - [ ] Update Edge Function to use custom domain (info@organisingfromelsewhere.org)
+  - [ ] Update notification recipient to info@organisingfromelsewhere.org
   [ ] Resources content and layout (incl. images)
 - [ ] Search functionality for content
 
