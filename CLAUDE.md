@@ -511,9 +511,9 @@ Required images (1200x630px) to be created and placed in `/public/og/`:
 
 ## CSS Architecture Improvements
 
-- **Semantic Classes**: Replaced inline styles with meaningful CSS classes
-- **Specificity Management**: Used compound selectors for proper cascade control
-- **Maintainable Styles**: Background gradients and spacing in reusable classes
+- **Tailwind-First Approach**: Card component now uses Tailwind utilities directly instead of semantic CSS classes
+- **Reduced CSS Complexity**: Removed redundant semantic card classes in favor of inline Tailwind utilities
+- **Maintainable Components**: All styling logic contained within components for better encapsulation
 
 ## Development Tips
 

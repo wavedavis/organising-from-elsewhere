@@ -35,10 +35,28 @@ const processedHref = href && !href.startsWith('http') && !href.startsWith('#')
     : baseUrl === '/' ? '/' + href : baseUrl + '/' + href
   : href;
 
+// Map section to border color
+const borderColors = {
+  theory: 'var(--color-theory)',
+  framework: 'var(--color-framework)',
+  consulting: 'var(--color-support)',
+  resources: 'var(--color-resources)',
+  about: 'var(--color-about)',
+  blog: 'var(--color-blog)'
+};
+
 const cardClasses = [
-  'card',
-  background === 'white' ? 'card-white' : 'card-gradient',
-  `card-border-${section}`,
+  // Base card styles
+  'p-6 md:p-8 rounded-[1.25rem] relative overflow-hidden transition-all duration-300',
+  'hover:translate-y-[-5px] hover:shadow-[0_10px_30px_var(--color-shadow)]',
+  'min-h-[44px]', // Touch target size
+  
+  // Background styles
+  background === 'white' 
+    ? 'bg-[var(--color-bg-secondary)] border border-[var(--color-border)]'
+    : 'bg-[var(--services-bg)]',
+  
+  // Custom className if provided
   className
 ].filter(Boolean).join(' ');
 
@@ -46,6 +64,11 @@ const hoverColorClass = section === 'consulting' ? 'group-hover:text-support' : 
 ---
 
 <div class={cardClasses}>
+  {/* Section-specific top border */}
+  <div 
+    class="absolute top-0 left-0 right-0 h-1"
+    style={`background: ${borderColors[section]}`}
+  />
   {href ? (
     <a href={processedHref} class="block group">
       <div class="flex items-start justify-between mb-3">
