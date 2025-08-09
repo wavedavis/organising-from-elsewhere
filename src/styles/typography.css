@@ -15,8 +15,8 @@
 .text-headline {
   font-family: var(--font-satoshi);
   font-size: clamp(2.5rem, 8vw, 6rem);
-  @apply font-extrabold tracking-tight leading-tight pb-6 md:pb-8;
-  line-height: 1.1;
+  @apply font-extrabold tracking-tight pb-6 md:pb-8;
+  line-height: 1;
 }
 
 .text-section-title {

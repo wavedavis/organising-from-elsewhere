@@ -36,7 +36,7 @@
     transform: translate(-9px, -20px) rotate(-0.4deg);
   }
   66% {
-    transform: translate(-14px, -15px) rotate(0.3deg);
+    transform: translate(-14px, -15px) rotate(0.4deg);
   }
 }
 
@@ -58,7 +58,7 @@
   }
 }
 
-/* Pink circle floating animation for services section */
+/* Single circle floating animation for services section */
 @keyframes float-circle {
   0%, 100% {
     transform: translate(-35%, -35%) scale(2.5);
@@ -99,7 +99,7 @@
   transform: translate(24px, 0);
 }
 
-/* Pink circle animation for services section */
-.pink-circle {
+/* Single circle animation for services section */
+.single-circle {
   animation: float-circle 15s ease-in-out infinite;
 }
