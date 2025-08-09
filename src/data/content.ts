@@ -1,23 +1,23 @@
-export const consulting = [
+export const offering = [
   {
     title: "Getting Started",
     description: "Map your context, co-sense the meaning of interconnectedness, and learn a basic repertoire of practices",
-    href: "consulting#-getting-started"
+    href: "offering#getting-started"
   },
   {
     title: "Infrastructure",
     description: "Develop context-specific review cycles and integrate them into your organisation, supported by a software toolbox",
-    href: "consulting#-building-infrastructure"
+    href: "offering#building-infrastructure"
   },
   {
     title: "Radical Listening",
     description: "Discover, explore, and train in practices for accessing information and collective intelligence beyond rational thought",
-    href: "consulting#-training-programs"
+    href: "offering#training-programs"
   },
   {
     title: "Building Community",
     description: "Connect, learn, and grow together with other practitioners and traditional knowledge holders",
-    href: "consulting#-community-support"
+    href: "offering#community-support"
   }
 ];
 
@@ -42,12 +42,12 @@ export const footerSections = [
     ]
   },
   {
-    title: "Consulting",
+    title: "Offering",
     links: [
-      { text: "Getting Started", href: "consulting#-getting-started" },
-      { text: "Building Infrastructure", href: "consulting#-building-infrastructure" },
-      { text: "Training Programs", href: "consulting#-training-programs" },
-      { text: "Community Support", href: "consulting#-community-support" }
+      { text: "Getting Started", href: "offering#getting-started" },
+      { text: "Building Infrastructure", href: "offering#building-infrastructure" },
+      { text: "Training Programs", href: "offering#training-programs" },
+      { text: "Community Support", href: "offering#community-support" }
     ]
   },
   {
@@ -80,7 +80,7 @@ export const socialLinks = [
 export const navigationLinks = [
   { text: "Theory", href: "/theory" },
   { text: "Framework", href: "/framework" },
-  { text: "Consulting", href: "/consulting" },
+  { text: "Offering", href: "/offering" },
   { text: "Resources", href: "/resources" },
   { text: "About", href: "/about" },
   { text: "Blog", href: "/blog" }

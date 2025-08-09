@@ -48,12 +48,12 @@ export function generateSEOData(pageType: string, customData: Partial<SEOData> =
       imageAlt: "Framework - Organising from Elsewhere",
       section: "Framework"
     },
-    consulting: {
-      title: "Consulting Services",
+    offering: {
+      title: "Our Offering",
       description: "Getting started, building infrastructure, training programs, and community support for organizations implementing interconnected organizing practices.",
-      image: "/og-consulting.jpg",
-      imageAlt: "Consulting Services - Organising from Elsewhere",
-      section: "Consulting"
+      image: "/og-offering.jpg",
+      imageAlt: "Our Offering - Organising from Elsewhere",
+      section: "Offering"
     },
     resources: {
       title: "Resources",

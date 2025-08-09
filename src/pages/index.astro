@@ -8,7 +8,7 @@ import Card from '../components/Card.astro';
 import AnimatedLogo from '../components/AnimatedLogo.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
-import { consulting } from '../data/content';
+import { offering } from '../data/content';
 import logoYellow from '../assets/images/logo-yellow.png';
 import logoMagenta from '../assets/images/logo-magenta.png';
 
@@ -106,10 +106,10 @@ const recentResources = resourcesCollection
     </h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-24 mt-12 md:mt-16 relative z-10">
-      {consulting.map((service) => (
+      {offering.map((service) => (
         <Card
           href={service.href}
-          section="consulting"
+          section="offering"
           background="white"
           title={service.title}
           description={service.description}

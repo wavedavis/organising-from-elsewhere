@@ -25,10 +25,10 @@ The following Open Graph images need to be created and placed in `/public/og/`:
 - **Alt text**: "Framework - Organising from Elsewhere"
 - **Content**: Framework visualization, green accent color
 
-### 4. Consulting Section
-- **File**: `/public/og-consulting.jpg`
-- **Alt text**: "Consulting Services - Organising from Elsewhere"
-- **Content**: Consulting-related imagery, blue accent color
+### 4. Offering Section
+- **File**: `/public/og-offering.jpg`
+- **Alt text**: "Our Offering - Organising from Elsewhere"
+- **Content**: Offering-related imagery, blue accent color
 
 ### 5. Resources Section
 - **File**: `/public/og-resources.jpg`

@@ -479,7 +479,7 @@ Required images (1200x630px) to be created and placed in `/public/og/`:
 - `/og-home.jpg` - Main site image
 - `/og-theory.jpg` - Theory section
 - `/og-framework.jpg` - Framework section
-- `/og-consulting.jpg` - Consulting section
+- `/og-offering.jpg` - Offering section
 - `/og-resources.jpg` - Resources section
 - `/og-about.jpg` - About section
 - `/og-blog.jpg` - Blog section

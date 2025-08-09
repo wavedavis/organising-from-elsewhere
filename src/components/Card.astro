@@ -1,7 +1,7 @@
 ---
 export interface Props {
   href?: string;
-  section: 'consulting' | 'blog' | 'resources' | 'theory' | 'framework' | 'about';
+  section: 'offering' | 'blog' | 'resources' | 'theory' | 'framework' | 'about';
   background?: 'white' | 'gradient';
   title: string;
   description: string;
@@ -43,7 +43,7 @@ const cardClasses = [
   className
 ].filter(Boolean).join(' ');
 
-const hoverColorClass = section === 'consulting' ? 'group-hover:text-support' : 'group-hover:text-primary';
+const hoverColorClass = section === 'offering' ? 'group-hover:text-support' : 'group-hover:text-primary';
 
 const bgColor = background == "white" ? "bg-(--color-bg-secondary)" : "bg-(--color-primary-faint)";
 ---
