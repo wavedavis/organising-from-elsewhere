@@ -60,6 +60,7 @@ a {
   --color-primary: #7c3aed;    /* purple-600 equivalent */
   --color-primary-hover: #6d28d9; /* purple-700 equivalent */
   --color-primary-light: #f3e8ff; /* purple-100 equivalent */
+  --color-primary-faint:color-mix(in srgb,  #f3e8ff 25%, white); /* fainter variant */
   --color-primary-text: #581c87;  /* purple-800 equivalent for text on light backgrounds */
 
   /* Section Color Assignments */
@@ -93,7 +94,10 @@ a {
 
   /* Rainbow gradients for effects */
   --rainbow-gradient: linear-gradient(45deg, var(--color-brand-yellow), var(--color-brand-green), var(--color-brand-blue), var(--color-brand-purple));
-  --rainbow-radial: radial-gradient(circle, var(--color-brand-yellow) 0%, var(--color-brand-green) 25%, var(--color-brand-blue) 50%, var(--color-brand-purple) 75%, var(--color-brand-pink) 100%);
+
+  --faintness: 10%;
+  --rainbow-gradient-faint: linear-gradient(45deg, color-mix(in srgb, var(--color-brand-yellow) var(--faintness), white), color-mix(in srgb, var(--color-brand-green) var(--faintness), white), color-mix(in srgb, var(--color-brand-blue) var(--faintness), white), color-mix(in srgb, var(--color-brand-purple) var(--faintness), white));
+
 
   /* Section-specific backgrounds */
   --services-bg: linear-gradient(135deg, rgba(255, 235, 59, 0.05), rgba(156, 39, 176, 0.05));
@@ -103,9 +107,10 @@ a {
 /* Dark Mode Colors */
 .dark {
   /* Brand colors remain the same for consistency */
-  
+
   /* Dark Mode Specific Colors */
   --color-bg-primary: #0f172a;      /* slate-900 */
+  --color-primary-faint:color-mix(in srgb,  #0f172a 75%, black); /* fainter variant */
   --color-bg-secondary: #1e293b;    /* slate-800 */
   --color-bg-tertiary: #334155;     /* slate-700 */
   --color-text-primary: #f1f5f9;    /* slate-100 */

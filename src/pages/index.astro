@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -8,6 +9,9 @@ import AnimatedLogo from '../components/AnimatedLogo.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
 import { consulting } from '../data/content';
+import logoYellow from '../assets/images/logo-yellow.png';
+import logoMagenta from '../assets/images/logo-magenta.png';
+import logoCyan from '../assets/images/logo-cyan.png';
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -46,7 +50,7 @@ const recentResources = resourcesCollection
 ---
 
 
-<Layout 
+<Layout
   title="Organising from Elsewhere"
   description="We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality – moving beyond separation toward collective intelligence and transformative change."
   seo={{
@@ -78,21 +82,38 @@ const recentResources = resourcesCollection
     </div>
   </section>
 
-  <!-- Support Section -->
-  <Section background="services" padding="xl">
-    <h2 class="text-section-title text-center">
+  <!-- Services Section -->
+  <Section background="services" padding="xl" class="relative overflow-hidden" style="background: var(--services-bg);">
+    {/* Yellow logo at top-left */}
+    <div class="absolute -top-40 -left-20 w-120 h-120 pink-circle pointer-events-none" aria-hidden="true">
+      <Image
+        src={logoYellow}
+        alt=""
+        class="w-full h-full object-contain opacity-[0.04] mix-blend-multiply dark:opacity-[0.03] dark:mix-blend-screen"
+      />
+    </div>
+
+    {/* Magenta logo at middle-right */}
+    <div class="absolute -bottom-80 -right-80 w-120 h-120 pink-circle pointer-events-none" aria-hidden="true">
+      <Image
+        src={logoMagenta}
+        alt=""
+        class="w-full h-full object-contain opacity-[0.01] mix-blend-multiply dark:opacity-[0.05] dark:mix-blend-screen"
+      />
+    </div>
+
+    <h2 class="text-section-title text-center relative z-10">
       What we can help you with
     </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mt-12 md:mt-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-24 mt-12 md:mt-16 relative z-10">
       {consulting.map((service) => (
-        <Card 
+        <Card
           href={service.href}
           section="consulting"
           background="white"
           title={service.title}
           description={service.description}
-          icon={service.icon}
         />
       ))}
     </div>
@@ -101,7 +122,7 @@ const recentResources = resourcesCollection
   <!-- Content Preview Section -->
   <Section background="white" padding="lg">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
-      <ContentGrid 
+      <ContentGrid
         title="Recent Writing"
         items={recentBlogPosts}
         cardSection="blog"
@@ -112,7 +133,7 @@ const recentResources = resourcesCollection
         }}
       />
 
-      <ContentGrid 
+      <ContentGrid
         title="Fresh Resources"
         items={recentResources}
         cardSection="resources"

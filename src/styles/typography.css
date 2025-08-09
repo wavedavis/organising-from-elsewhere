@@ -50,19 +50,6 @@
   line-height: 1.5;
 }
 
-/* Description text */
-.text-description {
-  @apply leading-relaxed;
-  color: var(--color-text-secondary);
-}
-
-.text-card-subtitle {
-  font-family: var(--font-satoshi);
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
 /* Section-specific hover colors for card titles */
 .group:hover .group-hover\:text-support {
   color: var(--color-support);

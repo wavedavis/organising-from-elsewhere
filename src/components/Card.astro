@@ -5,7 +5,6 @@ export interface Props {
   background?: 'white' | 'gradient';
   title: string;
   description: string;
-  icon?: string;
   badge?: {
     text: string;
     type?: 'default' | 'type';
@@ -14,16 +13,15 @@ export interface Props {
   class?: string;
 }
 
-const { 
-  href, 
-  section, 
-  background = 'white', 
-  title, 
-  description, 
-  icon, 
-  badge, 
-  date, 
-  class: className = '' 
+const {
+  href,
+  section,
+  background,
+  title,
+  description,
+  badge,
+  date,
+  class: className = ''
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL;
@@ -35,91 +33,46 @@ const processedHref = href && !href.startsWith('http') && !href.startsWith('#')
     : baseUrl === '/' ? '/' + href : baseUrl + '/' + href
   : href;
 
-// Map section to border color
-const borderColors = {
-  theory: 'var(--color-theory)',
-  framework: 'var(--color-framework)',
-  consulting: 'var(--color-support)',
-  resources: 'var(--color-resources)',
-  about: 'var(--color-about)',
-  blog: 'var(--color-blog)'
-};
-
 const cardClasses = [
   // Base card styles
-  'p-6 md:p-8 rounded-[1.25rem] relative overflow-hidden transition-all duration-300',
-  'hover:translate-y-[-5px] hover:shadow-[0_10px_30px_var(--color-shadow)]',
+  'relative overflow-hidden transition-all duration-300',
+  'hover:scale-[105%]',
   'min-h-[44px]', // Touch target size
-  
-  // Background styles
-  background === 'white' 
-    ? 'bg-[var(--color-bg-secondary)] border border-[var(--color-border)]'
-    : 'bg-[var(--services-bg)]',
-  
+
   // Custom className if provided
   className
 ].filter(Boolean).join(' ');
 
 const hoverColorClass = section === 'consulting' ? 'group-hover:text-support' : 'group-hover:text-primary';
+
+const bgColor = background == "white" ? "bg-(--color-bg-secondary)" : "bg-(--color-primary-faint)";
 ---
 
 <div class={cardClasses}>
-  {/* Section-specific top border */}
-  <div 
-    class="absolute top-0 left-0 right-0 h-1"
-    style={`background: ${borderColors[section]}`}
-  />
-  {href ? (
-    <a href={processedHref} class="block group">
-      <div class="flex items-start justify-between mb-3">
-        <h3 class={`text-card-title ${hoverColorClass} transition-colors duration-300 flex-1 ${icon ? 'flex items-center gap-3' : ''}`}>
-          {icon && <span class="text-2xl">{icon}</span>}
-          {title}
-        </h3>
-        {badge && (
-          <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap flex-shrink-0">
-            {badge.text}
-          </span>
-        )}
-      </div>
-      <p class={`text-description ${date ? 'mb-4' : ''}`}>
-        {description}
-      </p>
-      {date && (
-        <time class="text-xs text-gray-500 font-satoshi">
-          {new Date(date).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          })}
-        </time>
-      )}
-    </a>
-  ) : (
-    <div>
-      <div class="flex items-start justify-between mb-3">
-        <h3 class={`text-card-title ${icon ? 'flex items-center gap-3' : ''}`}>
-          {icon && <span class="text-2xl">{icon}</span>}
-          {title}
-        </h3>
-        {badge && (
-          <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap flex-shrink-0">
-            {badge.text}
-          </span>
-        )}
-      </div>
-      <p class={`text-description ${date ? 'mb-4' : ''}`}>
-        {description}
-      </p>
-      {date && (
-        <time class="text-xs text-gray-500 font-satoshi">
-          {new Date(date).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          })}
-        </time>
+  <a href={processedHref ? processedHref : ""} class="block group">
+    <div class="flex items-start justify-between mb-3">
+      <h3 class={`text-card-title ${hoverColorClass} transition-colors duration-300 ${bgColor}`}>
+        {title}
+      </h3>
+      {badge && (
+        <span class="text-xs bg-primary-light text-primary-text px-2 py-1 rounded-full font-satoshi font-medium ml-3 whitespace-nowrap flex-shrink-0">
+          {badge.text}
+        </span>
       )}
     </div>
-  )}
+    <div>
+      <p class={`text-lg ${date ? 'mb-4' : ''} ${bgColor} inline`} style="color: var(--color-text-secondary);">
+        {description}
+      </p>
+    </div>
+    {date && (
+      <time class="text-xs text-gray-500 font-satoshi">
+        {new Date(date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        })}
+      </time>
+    )}
+  </a>
 </div>

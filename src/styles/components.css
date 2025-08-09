@@ -1,17 +1,6 @@
 /* =============================================================================
-   SECTION COMPONENT
+   COMPONENT STYLES
    ============================================================================= */
-
-/* Background utilities */
-.services-background {
-  background: var(--services-bg);
-}
-
-/* =============================================================================
-   CARD COMPONENT
-   ============================================================================= */
-
-/* Card component now uses Tailwind utilities directly - no semantic classes needed */
 
 /* =============================================================================
    LINKBUTTON COMPONENT
@@ -53,36 +42,4 @@
 .form-privacy, .prose p.form-privacy {
   @apply mt-4 md:mt-0 md:flex-1 text-sm;
   color: var(--color-text-tertiary);
-}
-
-/* =============================================================================
-   TEAM GRID LAYOUT
-   ============================================================================= */
-
-.team-grid {
-  @apply space-y-8 mt-8;
-}
-
-.team-member {
-  @apply grid grid-cols-1 md:grid-cols-4 gap-6 items-start;
-}
-
-.team-photo {
-  @apply w-full aspect-square object-cover rounded-lg;
-  max-width: 200px;
-}
-
-.team-bio {
-  @apply md:col-span-3 text-base leading-relaxed;
-  color: var(--color-text-secondary);
-}
-
-.team-bio p.name {
-  @apply text-lg font-semibold mb-2;
-  color: var(--color-text-primary);
-}
-
-.team-bio p.country {
-  @apply mb-2;
-  color: var(--color-text-secondary);
 }

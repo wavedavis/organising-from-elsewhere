@@ -12,15 +12,15 @@ export interface Props {
 const { name, country, description, image, alt } = Astro.props;
 ---
 
-<div class="team-member">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
   <Image
     src={image}
     alt={alt}
-    class="team-photo"
+    class="w-full aspect-square object-cover rounded-lg max-w-3xs"
   />
-  <div class="team-bio">
-    <p class="name">{name}</p>
-    <p class="country">{country}</p>
-    <p class="description">{description}</p>
+  <div class="md:col-span-3 text-base leading-relaxed">
+    <p class="text-lg font-semibold" style="color: var(--color-text-primary); margin-bottom: 0.5rem">{name}</p>
+    <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem">{country}</p>
+    <p class="description" style="margin-bottom: 0">{description}</p>
   </div>
 </div>

@@ -40,58 +40,60 @@ const resourceItems = sortedResources.map((resource) => ({
         A comprehensive collection of practices, tools, case studies, and research to support your journey toward interconnected organising and collective intelligence.
       </p>
 
-      {resourceItems.length > 0 ? (
-        <ContentGrid
-          title="Practice Library"
-          items={resourceItems}
-          cardSection="resources"
-          cardBackground="gradient"
-        />
-      ) : (
-        <div class="prose prose-lg">
-          <h2 id="practice-library">Practice Library</h2>
-          <p>Our practice library contains tested methods for implementing interconnected organising. Each practice includes:</p>
-          <ul>
-            <li>Clear instructions and guidance</li>
-            <li>Adaptations for different contexts</li>
-            <li>Stories from organizations using the practice</li>
-            <li>Tips for common challenges</li>
-          </ul>
-          <p>Practices range from simple daily rituals to complex organizational processes, all designed to build collective intelligence.</p>
+      <div class="md:pr-44">
+        {resourceItems.length > 0 ? (
+          <ContentGrid
+            title="Practice Library"
+            items={resourceItems}
+            cardSection="resources"
+            cardBackground="gradient"
+          />
+        ) : (
+          <div class="prose prose-lg">
+            <h2 id="practice-library">Practice Library</h2>
+            <p>Our practice library contains tested methods for implementing interconnected organising. Each practice includes:</p>
+            <ul>
+              <li>Clear instructions and guidance</li>
+              <li>Adaptations for different contexts</li>
+              <li>Stories from organizations using the practice</li>
+              <li>Tips for common challenges</li>
+            </ul>
+            <p>Practices range from simple daily rituals to complex organizational processes, all designed to build collective intelligence.</p>
 
-          <h2 id="tools">Tools & Templates</h2>
-          <p>Practical tools and templates help translate theory into action:</p>
-          <ul>
-            <li><strong>Meeting Formats</strong> - Structures for different types of gatherings</li>
-            <li><strong>Decision-Making Processes</strong> - Alternatives to voting and consensus</li>
-            <li><strong>Assessment Tools</strong> - Ways to measure progress and impact</li>
-            <li><strong>Communication Templates</strong> - Formats for inclusive dialogue</li>
-            <li><strong>Planning Frameworks</strong> - Non-linear approaches to strategy</li>
-          </ul>
-          <p>All tools are open source and designed to be adapted.</p>
+            <h2 id="tools">Tools & Templates</h2>
+            <p>Practical tools and templates help translate theory into action:</p>
+            <ul>
+              <li><strong>Meeting Formats</strong> - Structures for different types of gatherings</li>
+              <li><strong>Decision-Making Processes</strong> - Alternatives to voting and consensus</li>
+              <li><strong>Assessment Tools</strong> - Ways to measure progress and impact</li>
+              <li><strong>Communication Templates</strong> - Formats for inclusive dialogue</li>
+              <li><strong>Planning Frameworks</strong> - Non-linear approaches to strategy</li>
+            </ul>
+            <p>All tools are open source and designed to be adapted.</p>
 
-          <h2 id="case-studies">Case Studies</h2>
-          <p>Real-world examples demonstrate how organizations successfully implement these approaches:</p>
-          <ul>
-            <li>Social movements using collective intelligence</li>
-            <li>Companies transforming their governance structures</li>
-            <li>Communities organising for resilience</li>
-            <li>Networks coordinating without hierarchy</li>
-          </ul>
-          <p>Each case study includes lessons learned and practical insights.</p>
+            <h2 id="case-studies">Case Studies</h2>
+            <p>Real-world examples demonstrate how organizations successfully implement these approaches:</p>
+            <ul>
+              <li>Social movements using collective intelligence</li>
+              <li>Companies transforming their governance structures</li>
+              <li>Communities organising for resilience</li>
+              <li>Networks coordinating without hierarchy</li>
+            </ul>
+            <p>Each case study includes lessons learned and practical insights.</p>
 
-          <h2 id="research">Research Papers</h2>
-          <p>Our research base draws from multiple disciplines:</p>
-          <ul>
-            <li>Complex systems science</li>
-            <li>Indigenous knowledge systems</li>
-            <li>Organizational psychology</li>
-            <li>Social movement theory</li>
-            <li>Neuroscience of collective intelligence</li>
-          </ul>
-          <p>Papers are curated for practical relevance and accessibility to practitioners.</p>
-        </div>
-      )}
+            <h2 id="research">Research Papers</h2>
+            <p>Our research base draws from multiple disciplines:</p>
+            <ul>
+              <li>Complex systems science</li>
+              <li>Indigenous knowledge systems</li>
+              <li>Organizational psychology</li>
+              <li>Social movement theory</li>
+              <li>Neuroscience of collective intelligence</li>
+            </ul>
+            <p>Papers are curated for practical relevance and accessibility to practitioners.</p>
+          </div>
+        )}
+      </div>
     </div>
   </Section>
 

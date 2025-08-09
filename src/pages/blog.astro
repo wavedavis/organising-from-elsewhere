@@ -44,31 +44,33 @@ const blogItems = sortedPosts.map((post) => ({
         Insights, stories, and reflections from the edges of what’s possible when we organise from interconnectedness rather than separation.
       </p>
 
-      {blogItems.length > 0 ? (
-        <ContentGrid
-          title="Latest Posts"
-          items={blogItems}
-          cardSection="blog"
-          cardBackground="gradient"
-          viewAllButton={{
-            href: "#newsletter",
-            text: "Subscribe to Our Newsletter",
-            background: "var(--color-blog)"
-          }}
-        />
-      ) : (
-        <div class="prose prose-lg">
-          <p>Our blog explores the edges of what’s possible when we organise from interconnectedness. Here you'll find:</p>
-          <ul>
-            <li>Deep dives into theory and practice</li>
-            <li>Stories from the field</li>
-            <li>Reflections on challenges and breakthroughs</li>
-            <li>Conversations with practitioners and thinkers</li>
-            <li>Updates on our evolving understanding</li>
-          </ul>
-          <p><em>Blog posts coming soon. Subscribe to our newsletter to be notified when we publish new content.</em></p>
-        </div>
-      )}
+      <div class="md:pr-44">
+        {blogItems.length > 0 ? (
+          <ContentGrid
+            title="Latest Posts"
+            items={blogItems}
+            cardSection="blog"
+            cardBackground="gradient"
+            viewAllButton={{
+              href: "#newsletter",
+              text: "Subscribe to Our Newsletter",
+              background: "var(--color-blog)"
+            }}
+          />
+        ) : (
+          <div class="prose prose-lg">
+            <p>Our blog explores the edges of what’s possible when we organise from interconnectedness. Here you'll find:</p>
+            <ul>
+              <li>Deep dives into theory and practice</li>
+              <li>Stories from the field</li>
+              <li>Reflections on challenges and breakthroughs</li>
+              <li>Conversations with practitioners and thinkers</li>
+              <li>Updates on our evolving understanding</li>
+            </ul>
+            <p><em>Blog posts coming soon. Subscribe to our newsletter to be notified when we publish new content.</em></p>
+          </div>
+        )}
+      </div>
     </div>
   </Section>
 

@@ -512,7 +512,9 @@ Required images (1200x630px) to be created and placed in `/public/og/`:
 ## CSS Architecture Improvements
 
 - **Tailwind-First Approach**: Card component now uses Tailwind utilities directly instead of semantic CSS classes
-- **Reduced CSS Complexity**: Removed redundant semantic card classes in favor of inline Tailwind utilities
+- **Modern Card Design**: Simplified, cleaner card styling with hover scale effects and improved typography
+- **Animated Background Elements**: Logo elements used as subtle animated backgrounds in sections
+- **Reduced CSS Complexity**: Removed unused semantic classes in favor of component-specific styling
 - **Maintainable Components**: All styling logic contained within components for better encapsulation
 
 ## Development Tips
