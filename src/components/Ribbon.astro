@@ -1,0 +1,67 @@
+---
+export interface Props {
+  href: string;
+  text: string;
+  target?: string;
+  position?: 'top-right' | 'top-left';
+}
+
+const { 
+  href, 
+  text, 
+  target = "_blank",
+  position = 'top-right' 
+} = Astro.props;
+
+const positionClass = position === 'top-right' 
+  ? 'fixed top-30 -right-0' 
+  : 'fixed top-30 -left-0';
+---
+
+<a
+  href={href}
+  target={target}
+  rel="noopener noreferrer"
+  class={`${positionClass} z-50 block hover:scale-105 transition-transform duration-300`}
+>
+  <svg
+    width="280"
+    height="48"
+    viewBox="0 0 280 48"
+    xmlns="http://www.w3.org/2000/svg"
+    class="block"
+  >
+    <!-- Define gradient -->
+    <defs>
+      <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(15)">
+        <stop offset="0%" style="stop-color:#ffeb3b" />
+        <stop offset="33%" style="stop-color:#4caf50" />
+        <stop offset="66%" style="stop-color:#2196f3" />
+        <stop offset="100%" style="stop-color:#9c27b0" />
+      </linearGradient>
+      <filter id="ribbonShadow" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="4" dy="4" stdDeviation="4" flood-color="black" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    
+    <!-- Ribbon shape with zig-zag edge -->
+    <path
+      d="M 10,0 L 5,5 L 10,10 L 5,15 L 10,20 L 5,25 L 10,30 L 5,35 L 10,40 L 5,43 L 10,48 L 280,48 L 280,0 Z"
+      fill="url(#ribbonGradient)"
+      filter="url(#ribbonShadow)"
+    />
+    
+    <!-- Text -->
+    <text
+      x="145"
+      y="29"
+      text-anchor="middle"
+      fill="white"
+      font-family="var(--font-satoshi), sans-serif"
+      font-size="16"
+      font-weight="600"
+    >
+      {text}
+    </text>
+  </svg>
+</a>

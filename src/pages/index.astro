@@ -9,6 +9,7 @@ import AnimatedLogo from '../components/AnimatedLogo.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
+import Ribbon from '../components/Ribbon.astro';
 import { offering } from '../content/content';
 import logoYellow from '../assets/images/logo-yellow.png';
 import logoMagenta from '../assets/images/logo-magenta.png';
@@ -62,53 +63,10 @@ const recentBlogPosts = blogCollection
   <Navigation />
 
   <!-- Community Call Ribbon -->
-  <a
+  <Ribbon 
     href="https://us06web.zoom.us/meeting/register/uaMNZ0VfQcqBNgOs0dNTDQ"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="fixed top-30 -right-0 z-50 block hover:scale-105 transition-transform duration-300"
-  >
-    <svg
-      width="240"
-      height="40"
-      viewBox="0 0 240 40"
-      xmlns="http://www.w3.org/2000/svg"
-      class="block"
-    >
-      <!-- Define gradient -->
-      <defs>
-        <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="0%" gradientTransform="rotate(15)">
-          <stop offset="0%" style="stop-color:#ffeb3b" />
-          <stop offset="33%" style="stop-color:#4caf50" />
-          <stop offset="66%" style="stop-color:#2196f3" />
-          <stop offset="100%" style="stop-color:#9c27b0" />
-        </linearGradient>
-        <filter id="ribbonShadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="4" dy="4" stdDeviation="4" flood-color="black" flood-opacity="0.4"/>
-        </filter>
-      </defs>
-
-      <!-- Ribbon shape with zig-zag edge -->
-      <path
-        d="M 8,0 L 4,4 L 8,8 L 4,12 L 8,16 L 4,20 L 8,24 L 4,28 L 8,32 L 4,36 L 8,40 L 240,40 L 240,0 Z"
-        fill="url(#ribbonGradient)"
-        filter="url(#ribbonShadow)"
-      />
-
-      <!-- Text -->
-      <text
-        x="124"
-        y="24"
-        text-anchor="middle"
-        fill="white"
-        font-family="var(--font-satoshi), sans-serif"
-        font-size="14"
-        font-weight="600"
-      >
-        Join our next community call!
-      </text>
-    </svg>
-  </a>
+    text="Join our next community call!"
+  />
 
   <!-- Hero Section -->
   <section class="min-h-[80vh] md:min-h-screen flex relative pt-24 md:pt-56 pb-8 px-4 md:px-8 gap-8 md:gap-16 container-lg flex-col md:flex-row">
