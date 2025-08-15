@@ -13,7 +13,7 @@ export interface Props {
     date?: string;
     icon?: string;
   }>;
-  cardSection: 'blog' | 'resources' | 'consulting' | 'theory' | 'framework' | 'about';
+  cardSection: 'blog' | 'resources' | 'offering' | 'theory' | 'framework' | 'about';
   cardBackground?: 'white' | 'gradient';
   viewAllButton?: {
     href: string;
@@ -33,7 +33,7 @@ const {
 
 <div>
   <h2 class="text-section-title">{title}</h2>
-  <div class="space-y-8 md:space-y-12">
+  <div>
     {items.map((item) => (
       <Card
         href={item.href}

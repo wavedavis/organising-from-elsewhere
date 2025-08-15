@@ -35,7 +35,7 @@ const processedHref = href && !href.startsWith('http') && !href.startsWith('#')
 
 const cardClasses = [
   // Base card styles
-  'relative overflow-hidden transition-all duration-300',
+  'mb-12 relative overflow-hidden transition-all duration-300',
   'hover:scale-[105%]',
   'min-h-[44px]', // Touch target size
 
@@ -66,7 +66,7 @@ const bgColor = background == "white" ? "bg-(--color-bg-secondary)" : "bg-(--col
       </p>
     </div>
     {date && (
-      <time class="text-xs text-gray-500 font-satoshi">
+      <time class="text-xs text-gray-500 font-satoshi mt-2 block">
         {new Date(date).toLocaleDateString('en-US', {
           year: 'numeric',
           month: 'long',

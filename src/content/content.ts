@@ -72,6 +72,7 @@ export const footerSections = [
 
 export const socialLinks = [
   { text: "Instagram", href: "https://www.instagram.com/organisingfromelsewhere/", external: true },
+  { text: "Telegram", href: "https://t.me/organisingfromelsewhere", external: true },
   { text: "Podcast", href: "https://www.youtube.com/@Org_Elsewhere", external: true },
   { text: "Newsletter", href: "newsletter" },
   { text: "Blog", href: "blog" }
