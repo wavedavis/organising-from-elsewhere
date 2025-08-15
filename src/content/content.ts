@@ -46,7 +46,7 @@ export const footerSections = [
       { text: "Getting Started", href: "offering#getting-started" },
       { text: "Building Infrastructure", href: "offering#building-infrastructure" },
       { text: "Training Programs", href: "offering#training-programs" },
-      { text: "Community Support", href: "offering#community-support" }
+      { text: "Weaving Community", href: "offering#weaving-community" }
     ]
   },
   // Commented out for launch - Resources section coming soon
