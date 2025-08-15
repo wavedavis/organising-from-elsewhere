@@ -2,7 +2,7 @@
 
 A website exploring transformative approaches to social organising based on interconnectedness, emergence, and collective intelligence. This project provides a practical framework for moving beyond traditional hierarchies toward life-affirming change.
 
-🌐 **Live Site:** [organisingfromelsewhere.org](https://organisingfromelsewhere.org)  
+🌐 **Live Site:** [organisingfromelsewhere.org](https://organisingfromelsewhere.org)
 🚀 **Development Site:** [wowo101.github.io/organising-from-elsewhere](https://wowo101.github.io/organising-from-elsewhere)
 
 ## Technology Stack
@@ -187,7 +187,7 @@ The project uses a **modular CSS architecture** with Tailwind CSS v4:
 Each site section has a dedicated color with automatic hover states:
 - **Theory**: Yellow (`--color-theory`, `--color-theory-dark`)
 - **Framework**: Green (`--color-framework`)
-- **Support**: Blue (`--color-support`)
+- **Offering**: Blue (`--color-offering`)
 - **Resources**: Purple (`--color-resources`)
 - **About**: Pink (`--color-about`)
 

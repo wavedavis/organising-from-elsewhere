@@ -7,19 +7,19 @@ export interface Props {
   class?: string;
 }
 
-const { 
-  href, 
-  text, 
+const {
+  href,
+  text,
   background,
   showArrow = true,
-  class: className = '' 
+  class: className = ''
 } = Astro.props;
 
 const baseUrl = import.meta.env.BASE_URL;
 
 // Process href to include base URL for internal links
 const processedHref = href && !href.startsWith('http') && !href.startsWith('#')
-  ? href.startsWith('/') 
+  ? href.startsWith('/')
     ? baseUrl === '/' ? href : baseUrl + href
     : baseUrl === '/' ? '/' + href : baseUrl + '/' + href
   : href;
@@ -32,7 +32,7 @@ if (!bgColor) {
   } else if (href.includes('/framework') || href.includes('framework')) {
     bgColor = 'var(--color-framework)';
   } else if (href.includes('/consulting') || href.includes('consulting')) {
-    bgColor = 'var(--color-support)';
+    bgColor = 'var(--color-offering)';
   } else if (href.includes('/resources') || href.includes('resources')) {
     bgColor = 'var(--color-resources)';
   } else if (href.includes('/about') || href.includes('about')) {

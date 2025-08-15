@@ -18,18 +18,18 @@ export interface Props {
   draft?: boolean;
 }
 
-const { 
-  title, 
-  description, 
-  publishedDate, 
+const {
+  title,
+  description,
+  publishedDate,
   modifiedDate,
-  author, 
+  author,
   tags = [],
   ogImage,
   draft = false
 } = Astro.props;
 
-const formattedDate = publishedDate.toLocaleDateString('en-US', {
+const formattedDate = publishedDate.toLocaleDateString('en-GB', {
   year: 'numeric',
   month: 'long',
   day: 'numeric'
@@ -60,18 +60,18 @@ const articleSchema = getBlogArticleSchema({
 }, Astro.url.pathname);
 ---
 
-<Layout 
-  title={`${title} - Organising from Elsewhere`} 
+<Layout
+  title={`${title} - Organising from Elsewhere`}
   description={description}
   seo={seoData}
 >
   <Navigation />
 
-  <Section padding="lg" class="pt-32 min-h-screen">
+  <Section padding="lg" class="pt-32 md:pt-48 min-h-screen">
     <div class="max-w-4xl mx-auto">
       <!-- Blog Article Structured Data -->
       <StructuredData schema={articleSchema} />
-      
+
       <!-- Article Header -->
       <header class="mb-12">
         <h1 class="gradient-text text-headline mb-6">

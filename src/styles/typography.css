@@ -51,8 +51,8 @@
 }
 
 /* Section-specific hover colors for card titles */
-.group:hover .group-hover\:text-support {
-  color: var(--color-support);
+.group:hover .group-hover\:text-offering {
+  color: var(--color-offering);
 }
 
 /* =============================================================================
@@ -78,8 +78,8 @@ p a[href*="framework"], .prose a[href*="framework"] {
   color: var(--color-framework);
 }
 
-p a[href*="consulting"], .prose a[href*="consulting"] {
-  color: var(--color-support);
+p a[href*="offering"], .prose a[href*="offering"] {
+  color: var(--color-offering);
 }
 
 p a[href*="resources"], .prose a[href*="resources"] {
@@ -103,8 +103,8 @@ p a[href*="framework"]:hover, .prose a[href*="framework"]:hover {
   color: color-mix(in srgb, var(--color-framework) 80%, black);
 }
 
-p a[href*="consulting"]:hover, .prose a[href*="consulting"]:hover {
-  color: color-mix(in srgb, var(--color-support) 80%, black);
+p a[href*="offering"]:hover, .prose a[href*="offering"]:hover {
+  color: color-mix(in srgb, var(--color-offering) 80%, black);
 }
 
 p a[href*="resources"]:hover, .prose a[href*="resources"]:hover {

@@ -22,8 +22,8 @@
   color: var(--color-framework);
 }
 
-.nav-links a[href="/consulting"].nav-link-active {
-  color: var(--color-support);
+.nav-links a[href="/offering"].nav-link-active {
+  color: var(--color-offering);
 }
 
 .nav-links a[href="/resources"].nav-link-active {
@@ -47,8 +47,8 @@
   color: var(--color-framework);
 }
 
-.nav-links a[href="/consulting"]:hover {
-  color: var(--color-support);
+.nav-links a[href="/offering"]:hover {
+  color: var(--color-offering);
 }
 
 .nav-links a[href="/resources"]:hover {
@@ -76,8 +76,8 @@
   color: var(--color-framework);
 }
 
-.footer-link-consulting:hover {
-  color: var(--color-support);
+.footer-link-offering:hover {
+  color: var(--color-offering);
 }
 
 .footer-link-resources:hover {
