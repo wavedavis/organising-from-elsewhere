@@ -50,7 +50,7 @@ export function generateSEOData(pageType: string, customData: Partial<SEOData> =
     },
     offering: {
       title: "Our Offering",
-      description: "Getting started, building infrastructure, training programs, and community support for organizations implementing interconnected organizing practices.",
+      description: "Getting started, building infrastructure, training programs, and community support for organisations implementing interconnected organising practices.",
       image: "/og-offering.jpg",
       imageAlt: "Our Offering - Organising from Elsewhere",
       section: "Offering"
@@ -91,7 +91,7 @@ export function generateSEOData(pageType: string, customData: Partial<SEOData> =
 export function generateBlogSEOData(frontmatter: any): SEOData {
   const publishedTime = frontmatter.publishedDate?.toISOString();
   const modifiedTime = frontmatter.modifiedDate?.toISOString() || publishedTime;
-  
+
   return {
     title: frontmatter.title,
     description: frontmatter.description,
@@ -128,14 +128,14 @@ export function generateResourceSEOData(frontmatter: any): SEOData {
  */
 export function truncateDescription(text: string, maxLength: number = 160): string {
   if (text.length <= maxLength) return text;
-  
+
   const truncated = text.substring(0, maxLength);
   const lastSpace = truncated.lastIndexOf(' ');
-  
+
   if (lastSpace > maxLength * 0.8) {
     return truncated.substring(0, lastSpace) + '...';
   }
-  
+
   return truncated + '...';
 }
 
@@ -145,7 +145,7 @@ export function truncateDescription(text: string, maxLength: number = 160): stri
 export function extractKeywords(content: string, maxKeywords: number = 10): string[] {
   // Simple keyword extraction - could be enhanced with NLP libraries
   const commonWords = new Set([
-    'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 
+    'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by',
     'from', 'up', 'about', 'into', 'through', 'during', 'before', 'after', 'above', 'below',
     'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did',
     'will', 'would', 'could', 'should', 'may', 'might', 'must', 'can', 'this', 'that', 'these', 'those'
@@ -174,7 +174,7 @@ export function extractKeywords(content: string, maxKeywords: number = 10): stri
 export function getOrganizationSchema() {
   const site = import.meta.env.SITE || 'https://wowo101.github.io';
   const baseUrl = import.meta.env.BASE_URL || '';
-  
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -201,7 +201,7 @@ export function getOrganizationSchema() {
 export function getBlogArticleSchema(frontmatter: any, url: string) {
   const site = import.meta.env.SITE || 'https://wowo101.github.io';
   const baseUrl = import.meta.env.BASE_URL || '';
-  
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
