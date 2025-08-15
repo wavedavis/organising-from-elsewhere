@@ -21,7 +21,6 @@ export const offering = [
   }
 ];
 
-
 export const footerSections = [
   {
     title: "Theory",
@@ -50,15 +49,16 @@ export const footerSections = [
       { text: "Community Support", href: "offering#community-support" }
     ]
   },
-  {
-    title: "Resources",
-    links: [
-      { text: "Practice Library", href: "resources#practice-library" },
-      { text: "Tools & Templates", href: "resources#tools--templates" },
-      { text: "Case Studies", href: "resources#case-studies" },
-      { text: "Research Papers", href: "resources#research-papers" }
-    ]
-  },
+  // Commented out for launch - Resources section coming soon
+  // {
+  //   title: "Resources",
+  //   links: [
+  //     { text: "Practice Library", href: "resources#practice-library" },
+  //     { text: "Tools & Templates", href: "resources#tools--templates" },
+  //     { text: "Case Studies", href: "resources#case-studies" },
+  //     { text: "Research Papers", href: "resources#research-papers" }
+  //   ]
+  // },
   {
     title: "About",
     links: [
@@ -81,7 +81,7 @@ export const navigationLinks = [
   { text: "Theory", href: "/theory" },
   { text: "Framework", href: "/framework" },
   { text: "Offering", href: "/offering" },
-  { text: "Resources", href: "/resources" },
+  // { text: "Resources", href: "/resources" }, // Coming soon
   { text: "About", href: "/about" },
   { text: "Blog", href: "/blog" }
 ];

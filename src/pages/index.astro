@@ -8,7 +8,7 @@ import Card from '../components/Card.astro';
 import AnimatedLogo from '../components/AnimatedLogo.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
-import { offering } from '../data/content';
+import { offering } from '../content/content';
 import logoYellow from '../assets/images/logo-yellow.png';
 import logoMagenta from '../assets/images/logo-magenta.png';
 
@@ -33,19 +33,19 @@ const recentBlogPosts = blogCollection
     href: `/blog/${post.slug}`
   }));
 
-// Get recent resources
-const resourcesCollection = await getCollection('resources', ({ data }) => {
-  return data.draft !== true;
-});
+// Get recent resources - commented out for launch
+// const resourcesCollection = await getCollection('resources', ({ data }) => {
+//   return data.draft !== true;
+// });
 
-const recentResources = resourcesCollection
-  .slice(0, 3)
-  .map((resource) => ({
-    title: resource.data.title,
-    description: resource.data.description,
-    type: resource.data.tags.slice(0, 1).join(', '), // Show first tag as type
-    href: `/resources/${resource.slug}`
-  }));
+// const recentResources = resourcesCollection
+//   .slice(0, 3)
+//   .map((resource) => ({
+//     title: resource.data.title,
+//     description: resource.data.description,
+//     type: resource.data.tags.slice(0, 1).join(', '), // Show first tag as type
+//     href: `/resources/${resource.slug}`
+//   }));
 ---
 
 
@@ -120,29 +120,16 @@ const recentResources = resourcesCollection
 
   <!-- Content Preview Section -->
   <Section background="white" padding="lg">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
-      <ContentGrid
-        title="Recent Writing"
-        items={recentBlogPosts}
-        cardSection="blog"
-        viewAllButton={{
-          href: "/blog",
-          text: "View all posts",
-          background: "var(--rainbow-gradient)"
-        }}
-      />
-
-      <ContentGrid
-        title="Fresh Resources"
-        items={recentResources}
-        cardSection="resources"
-        viewAllButton={{
-          href: "/resources",
-          text: "Browse all resources",
-          background: "var(--color-resources)"
-        }}
-      />
-    </div>
+    <ContentGrid
+      title="Recent Writing"
+      items={recentBlogPosts}
+      cardSection="blog"
+      viewAllButton={{
+        href: "/blog",
+        text: "View all posts",
+        background: "var(--rainbow-gradient)"
+      }}
+    />
   </Section>
 
   <Footer />

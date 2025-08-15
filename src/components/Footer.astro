@@ -1,12 +1,12 @@
 ---
-import { footerSections, socialLinks } from '../data/content';
+import { footerSections, socialLinks } from '../content/content';
 
 const baseUrl = import.meta.env.BASE_URL;
 ---
 
 <footer class="text-white pt-12 md:pt-20 pb-8 md:pb-12 font-satoshi px-4 md:px-8" style="background: var(--footer-bg);">
   <div class="container-md">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8 mb-6 md:mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
       {footerSections.map((section) => (
         <div>
           <h4 class="font-satoshi font-bold text-lg md:text-xl mb-4 md:mb-6" style={`color: var(--color-${section.title.toLowerCase()});`}>

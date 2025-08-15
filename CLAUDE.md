@@ -188,8 +188,11 @@ src/
 │   ├── ContactForm.astro  # Contact form with Supabase integration
 │   ├── NewsletterForm.astro # Newsletter subscription form component
 │   └── TeamMember.astro   # Team member display component for about page
-├── data/
-│   └── content.ts         # Shared data constants (support, blog, resources, footer, navigation)
+├── content/
+│   ├── content.ts         # Shared data constants (offering, blog, resources, footer, navigation)
+│   ├── config.ts          # Content collection configuration
+│   ├── blog/              # Blog posts collection
+│   └── resources/         # Resources collection
 ├── layouts/
 │   ├── Layout.astro       # Base HTML layout
 │   └── PageLayout.astro   # Common page layout with navigation and footer
@@ -384,13 +387,13 @@ The site is fully optimized for mobile devices following 2025 mobile UI best pra
 - **Benefits**: Lazy loading, proper alt tags, width/height inference
 
 ### Data Architecture
-- **Shared Constants**: Centralized in `src/data/content.ts`
+- **Shared Constants**: Centralized in `src/content/content.ts`
 - **Component Imports**: Services, blog posts, resources, footer sections, and social links data imported from shared source
 - **DRY Principle**: Eliminates data duplication across components
 
 ## Navigation Management
 
-The site's navigation is managed through static data structures in `src/data/content.ts` rather than being dynamically generated from the page structure. This approach provides full control over navigation order, labeling, and organization while remaining simple to maintain.
+The site's navigation is managed through static data structures in `src/content/content.ts` rather than being dynamically generated from the page structure. This approach provides full control over navigation order, labeling, and organization while remaining simple to maintain.
 
 ### Navigation Structure
 
