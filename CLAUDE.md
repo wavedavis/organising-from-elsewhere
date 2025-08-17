@@ -225,7 +225,7 @@ testing/
 └── results/               # Test results and artifacts
 
 public/
-└── favicon.svg           # Static assets served as-is
+└── favicon.ico            # Static assets served as-is
 ```
 
 ## Design System
@@ -496,7 +496,7 @@ Required images (1200x630px) to be created and placed in `/public/og/`:
 ### Implementation Usage
 ```astro
 // Basic page SEO
-<Layout 
+<Layout
   title="Page Title"
   description="Page description"
   seo={{
@@ -532,30 +532,30 @@ Required images (1200x630px) to be created and placed in `/public/og/`:
 
 ## Deployment Configuration
 
-### GitHub Pages vs Custom Domain
+### Custom Domain Configuration
 
-The site is configured to work on both GitHub Pages (`/organising-from-elsewhere` base path) and custom domain (no base path):
+The site is now configured to use the custom domain `organisingfromelsewhere.org`:
 
-- **Development**: Uses `BASE_URL = "/"` for local testing
-- **GitHub Pages**: Uses `BASE_URL = "/organising-from-elsewhere/"` when `NODE_ENV=production` and no `CUSTOM_DOMAIN` env var
-- **Custom Domain**: Uses `BASE_URL = "/"` when `CUSTOM_DOMAIN=true` environment variable is set
+- **Site URL**: `https://organisingfromelsewhere.org`
+- **Base Path**: `/` (no prefix needed)
+- **Development**: Uses same configuration as production for consistency
 
 ### Base Path Usage
 
-All internal links use `import.meta.env.BASE_URL` to ensure compatibility:
+All internal links use `import.meta.env.BASE_URL` which is now always `/`:
 
 ```astro
 // Navigation component example
-const baseUrl = import.meta.env.BASE_URL;
+const baseUrl = import.meta.env.BASE_URL; // Always returns '/'
 const linkHref = link.href.startsWith('/') ? `${baseUrl}${link.href.slice(1)}` : `${baseUrl}${link.href}`;
 ```
 
-### Switching to Custom Domain
+### GitHub Pages Setup
 
-When ready to deploy to custom domain:
-1. Set `CUSTOM_DOMAIN=true` environment variable in deployment
-2. Astro will automatically use the correct site URL and base path
-3. All links will work without the `/organising-from-elsewhere` prefix
+The site is deployed to GitHub Pages with a custom domain:
+1. Domain configured in repository settings
+2. CNAME file in repository (handled by GitHub)
+3. DNS records pointing to GitHub Pages servers
 
 ## Context7 Usage - CRITICAL REQUIREMENT
 
