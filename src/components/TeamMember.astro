@@ -3,13 +3,14 @@ import { Image } from 'astro:assets';
 
 export interface Props {
   name: string;
+  link: string;
   country: string;
   description: string;
   image: ImageMetadata;
   alt: string;
 }
 
-const { name, country, description, image, alt } = Astro.props;
+const { name, link, country, description, image, alt } = Astro.props;
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
@@ -19,7 +20,7 @@ const { name, country, description, image, alt } = Astro.props;
     class="w-full aspect-square object-cover rounded-lg max-w-3xs"
   />
   <div class="md:col-span-3 text-base leading-relaxed">
-    <p class="text-lg font-semibold" style="color: var(--color-text-primary); margin-bottom: 0.5rem">{name}</p>
+    <p class="text-lg font-semibold" style="color: var(--color-text-primary); margin-bottom: 0.5rem"><a href={link}>{name}</a></p>
     <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem">{country}</p>
     <p class="description" style="margin-bottom: 0">{description}</p>
   </div>
