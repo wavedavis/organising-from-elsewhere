@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+
+const entry = await getEntry('main-pages', 'theory');
+const { Content } = await entry.render();
+const { pageTitle, title, intro } = entry.data;
+---
+
+<Layout title={title} description={intro}>
+  <Navigation />
+
+  <Section padding="lg" class="pt-32 md:pt-48 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="gradient-text text-headline">
+        {pageTitle}
+      </h1>
+      <p class="text-intro mb-16">
+        {intro}
+      </p>
+      <div class="prose prose-lg prose-with-sidenotes">
+        <Content />
+      </div>
+    </div>
+  </Section>
+
+  <Footer />
+</Layout>

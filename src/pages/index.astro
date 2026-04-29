@@ -10,9 +10,13 @@ import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import Ribbon from '../components/Ribbon.astro';
-import { offering } from '../content/content';
 import logoYellow from '../assets/images/logo-yellow.png';
 import logoMagenta from '../assets/images/logo-magenta.png';
+
+// Load homepage content from CMS-editable YAML files
+import heroData from '../content/homepage/hero.yml';
+import servicesData from '../content/homepage/services.yml';
+import communityData from '../content/homepage/community.yml';
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -34,26 +38,12 @@ const recentBlogPosts = blogCollection
     }),
     href: `/blog/${post.slug}`
   }));
-
-// Get recent resources - commented out for launch
-// const resourcesCollection = await getCollection('resources', ({ data }) => {
-//   return data.draft !== true;
-// });
-
-// const recentResources = resourcesCollection
-//   .slice(0, 3)
-//   .map((resource) => ({
-//     title: resource.data.title,
-//     description: resource.data.description,
-//     type: resource.data.tags.slice(0, 1).join(', '), // Show first tag as type
-//     href: `/resources/${resource.slug}`
-//   }));
 ---
 
 
 <Layout
   title="Organising from Elsewhere"
-  description="We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality – moving beyond separation toward collective intelligence and transformative change."
+  description={heroData.intro}
   seo={{
     image: "/og-home.jpg",
     imageAlt: "Organising from Elsewhere - New Ways of Organising for Social Change",
@@ -63,89 +53,100 @@ const recentBlogPosts = blogCollection
   <Navigation />
 
   <!-- Hero Section -->
-  <section class="min-h-[80vh] md:min-h-screen flex relative pt-24 md:pt-56 pb-8 px-4 md:px-8 gap-8 md:gap-16 container-lg flex-col md:flex-row">
-    <div class="flex-none w-full md:w-1/3 flex relative">
-      <AnimatedLogo size="lg" />
-    </div>
-
-    <div class="flex-none w-full md:w-2/3 relative z-10 text-center md:text-left">
-      <h1 class="gradient-text text-headline">
-        New Ways of Organising for Social Change
-      </h1>
-
-      <p class="text-intro">
-        We help activists and organisations develop new ways of working together that reflect <a href={baseUrl === '/' ? '/theory' : `${baseUrl}/theory`}>the interconnected nature of reality</a> – moving beyond separation toward collective intelligence and transformative change.
-      </p>
-
-      <p class="text-xl mb-12 max-w-2xl" style="color: var(--color-text-secondary);">
-        In the face of our escalating global polycrisis, traditional organising methods – even well-intentioned ones – often reproduce the very patterns of separation they seek to change. We offer a <a href={baseUrl === '/' ? '/framework' : `${baseUrl}/framework`}>framework</a> and <a href={baseUrl === '/' ? '/offering' : `${baseUrl}/offering`}>practical support</a> rooted in interconnectedness, enabling groups to harness full system intelligence and create more effective, life-affirming approaches to social change.
-      </p>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <Section background="services" padding="xl" class="relative overflow-hidden" style="background: var(--services-bg);">
-    {/* Yellow logo at top-left */}
-    <div class="absolute -top-40 -left-20 w-120 h-120 single-circle pointer-events-none" aria-hidden="true">
-      <Image
-        src={logoYellow}
-        alt=""
-        class="w-full h-full object-contain opacity-[0.05] mix-blend-multiply dark:opacity-[0.03] dark:mix-blend-screen"
-      />
-    </div>
-
-    {/* Magenta logo at middle-right */}
-    <div class="absolute -bottom-80 -right-80 w-120 h-120 single-circle pointer-events-none" aria-hidden="true">
-      <Image
-        src={logoMagenta}
-        alt=""
-        class="w-full h-full object-contain opacity-[0.02] mix-blend-multiply dark:opacity-[0.05] dark:mix-blend-screen"
-      />
-    </div>
-
-    <h2 class="text-section-title text-center relative z-10">
-      What we can help you with
-    </h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-24 mt-12 md:mt-16 relative z-10">
-      {offering.map((service) => (
-        <Card
-          href={service.href}
-          section="offering"
-          background="white"
-          title={service.title}
-          description={service.description}
-        />
-      ))}
-    </div>
-  </Section>
-
-  <!-- Content Preview Section -->
-  <Section background="white" padding="lg">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
-      <div>
-        <h2 class="text-section-title">Ways to get in touch</h2>
-        <div>
-          <h3 class="text-card-title">Community</h3>
-          <p class="text-lg mt-5 mb-2" style="color: var(--color-text-secondary);">We do regular community calls on Zoom. Watch this space for the next calls!</p>
-          <p class="text-lg mb-2 prose" style="color: var(--color-text-secondary);">You can also join our <a href="https://t.me/organisingfromelsewhere">Telegram channel</a>.</p>
-        </div>
-        <h3 class="text-card-title mt-12 pb-4">Newsletter</h3>
-        <NewsletterForm />
+  {heroData.visible !== false && (
+    <section class="min-h-[80vh] md:min-h-screen flex relative pt-24 md:pt-56 pb-8 px-4 md:px-8 gap-8 md:gap-16 container-lg flex-col md:flex-row">
+      <div class="flex-none w-full md:w-1/3 flex relative">
+        <AnimatedLogo size="lg" />
       </div>
 
-      <ContentGrid
-        title="Recent Writing"
-        items={recentBlogPosts}
-        cardSection="blog"
-        viewAllButton={{
-          href: "/blog",
-          text: "View all posts",
-          background: "var(--color-blog-text)"
-        }}
-      />
-    </div>
-  </Section>
+      <div class="flex-none w-full md:w-2/3 relative z-10 text-center md:text-left">
+        <h1 class="gradient-text text-headline">
+          {heroData.headline}
+        </h1>
+
+        <p class="text-intro">
+          {heroData.intro}
+        </p>
+
+        <p class="text-xl mb-12 max-w-2xl" style="color: var(--color-text-secondary);">
+          {heroData.secondary}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <!-- Services Section -->
+  {servicesData.visible !== false && (
+    <Section background="services" padding="xl" class="relative overflow-hidden" style="background: var(--services-bg);">
+      {/* Yellow logo at top-left */}
+      <div class="absolute -top-40 -left-20 w-120 h-120 single-circle pointer-events-none" aria-hidden="true">
+        <Image
+          src={logoYellow}
+          alt=""
+          class="w-full h-full object-contain opacity-[0.05] mix-blend-multiply dark:opacity-[0.03] dark:mix-blend-screen"
+        />
+      </div>
+
+      {/* Magenta logo at middle-right */}
+      <div class="absolute -bottom-80 -right-80 w-120 h-120 single-circle pointer-events-none" aria-hidden="true">
+        <Image
+          src={logoMagenta}
+          alt=""
+          class="w-full h-full object-contain opacity-[0.02] mix-blend-multiply dark:opacity-[0.05] dark:mix-blend-screen"
+        />
+      </div>
+
+      <h2 class="text-section-title text-center relative z-10">
+        {servicesData.sectionTitle}
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-24 mt-12 md:mt-16 relative z-10">
+        {servicesData.items.map((service: any) => (
+          <Card
+            href={service.href}
+            section="offering"
+            background="white"
+            title={service.title}
+            description={service.description}
+          />
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <!-- Content Preview Section -->
+  {communityData.visible !== false && (
+    <Section background="white" padding="lg">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
+        <div>
+          <h2 class="text-section-title">{communityData.sectionTitle}</h2>
+          <div>
+            <h3 class="text-card-title">{communityData.communityHeading}</h3>
+            <div class="text-lg mt-5 mb-2 prose" style="color: var(--color-text-secondary);" set:html={communityData.communityText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\n\n/g, '</p><p class="text-lg mb-2" style="color: var(--color-text-secondary);">')} />
+          </div>
+          {communityData.showNewsletter && (
+            <>
+              <h3 class="text-card-title mt-12 pb-4">Newsletter</h3>
+              <NewsletterForm />
+            </>
+          )}
+        </div>
+
+        {communityData.showRecentPosts && (
+          <ContentGrid
+            title={communityData.recentPostsTitle}
+            items={recentBlogPosts}
+            cardSection="blog"
+            viewAllButton={{
+              href: "/blog",
+              text: "View all posts",
+              background: "var(--color-blog-text)"
+            }}
+          />
+        )}
+      </div>
+    </Section>
+  )}
 
   <Footer />
 </Layout>

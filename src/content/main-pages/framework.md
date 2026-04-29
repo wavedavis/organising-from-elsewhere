@@ -1,17 +1,22 @@
 ---
-layout: ../layouts/PageLayout.astro
-title: "Framework – Organising from Elsewhere"
 pageTitle: "A Practical Framework"
+title: "Framework – Organising from Elsewhere"
 intro: "A tool to develop new ways of organising based on interconnectedness with three simple pillars: a central commitment, regular review cycles, and radical listening and learning."
+nextSteps:
+  - label: "You want to apply this framework in your own context?"
+    buttonText: "See how we can help!"
+    href: "/offering"
+  - label: "You want to connect with others in our community?"
+    buttonText: "Join a community call!"
+    href: "https://us06web.zoom.us/meeting/register/uaMNZ0VfQcqBNgOs0dNTDQ"
 ---
 
-import LinkButton from '../components/LinkButton.astro';
 
-<div class="prose-with-sidenotes">
 
-Our escalating global polycrisis[+polycrisis] is caused by an extractive and exploitative system founded on the idea of *separation*: the false belief that we are separate from our bodies, emotions, other living beings, communities, and the Earth as a whole. The reality is that we aren’t – that the world is *interconnected*. The problem is that our actions don’t reflect this reality.
 
-[+polycrisis]: A crisis that consists of multiple, causally entangled, mutually reinforcing (economic, political, social, ecological) crises [“that must be understood and addressed as a whole.”](https://cascadeinstitute.org/wp-content/uploads/2022/04/What-is-a-global-polycrisis-v2.pdf)
+Our escalating global polycrisis[+polycrisis] is caused by an extractive and exploitative system founded on the idea of *separation*: the false belief that we are separate from our bodies, emotions, other living beings, communities, and the Earth as a whole. The reality is that we aren't – that the world is *interconnected*. The problem is that our actions don't reflect this reality.
+
+[+polycrisis]: A crisis that consists of multiple, causally entangled, mutually reinforcing (economic, political, social, ecological) crises ["that must be understood and addressed as a whole."](https://cascadeinstitute.org/wp-content/uploads/2022/04/What-is-a-global-polycrisis-v2.pdf)
 
 Complex systems perpetuate and endure due to the *constraints* they impose on their elements – conditions that influence and shape their behaviour. The belief in and the experience of separation are some of the primary constraints that maintain the dominant anti-life system: They are what makes strategies of separation successful, spreading them across the globe.
 
@@ -45,9 +50,9 @@ We could build movements through centralised organisation, but this would disemp
 
 [+examples]: There are numerous other examples of these dynamics – we discuss some of them in our [podcast](https://www.youtube.com/@Org_Elsewhere).
 
-However, it’s not enough to be aware of interconnectedness with our thinking mind — the role of the *body* is fundamental. As any musician, athlete, scientist, or writer will confirm, we are often most effective when we are in a flow state or trance: our thinking mind becomes quiet, actions and ideas seem to arrive as if *from elsewhere*.
+However, it's not enough to be aware of interconnectedness with our thinking mind — the role of the *body* is fundamental. As any musician, athlete, scientist, or writer will confirm, we are often most effective when we are in a flow state or trance: our thinking mind becomes quiet, actions and ideas seem to arrive as if *from elsewhere*.
 
-Many of us have learned to value *somatic information* such as that “knot in your stomach” – a felt sense that something isn’t quite right, even when our “rational,” left-hemisphere thinking mind doesn’t understand why. Our commitment is to nurture and amplify this competence.
+Many of us have learned to value *somatic information* such as that "knot in your stomach" – a felt sense that something isn't quite right, even when our "rational," left-hemisphere thinking mind doesn't understand why. Our commitment is to nurture and amplify this competence.
 
 Somatic information includes non-linear, non-cognitive information communicated through sensations, movement impulses, intuitions, images, visions and dreams. Modern science provides a clear articulation of the vast amount of information available to us when we shift our conscious attention to this somatic information.[+theory-2]
 
@@ -57,7 +62,7 @@ It is for this reason that when we choose how to do our work, we commit to findi
 
 ## Reflecting in Regular Review Cycles
 
-Organisations which work in regular review cycles are able to adapt, while those that don’t often struggle and stagnate.[+orgdev] Review cycles create the feedback loop that supports change within complex systems and is central to our approach. It is *not* about measuring or neat lines that go up or down. It’s about the act of noticing the *patterns* that are emerging from our work.
+Organisations which work in regular review cycles are able to adapt, while those that don't often struggle and stagnate.[+orgdev] Review cycles create the feedback loop that supports change within complex systems and is central to our approach. It is *not* about measuring or neat lines that go up or down. It's about the act of noticing the *patterns* that are emerging from our work.
 
 [+orgdev]: This insight has been captured in many approaches to organisational development, e.g. learning organisations, lean management, or agile development. While they have often been a vehicle for consultancies riding hype cycles, the insight itself has remained extraordinarily stable and useful.
 
@@ -69,13 +74,13 @@ It intersects with approaches already used for working in learning cycles and ca
 
 ## Radical Listening & Learning
 
-In the Global North, we don’t actually know how to operate from an assumption and experience of interconnectedness. If we are to meet our central commitment, we need to move beyond the mental constraints and unhealthy practices imposed on us by the dominant system.[+inspiration]
+In the Global North, we don't actually know how to operate from an assumption and experience of interconnectedness. If we are to meet our central commitment, we need to move beyond the mental constraints and unhealthy practices imposed on us by the dominant system.[+inspiration]
 
 [+inspiration]: For this part of our work, we are drawing a lot of inspiration from the [Gesturing Towards Decolonial Futures](https://decolonialfutures.net/) collective.
 
-This means making space to slow down, tune in, and notice what’s present beneath the surface – the emotions, beliefs, tensions, somatic signals, and patterns in the group. And it means learning to let go of acting from ego, urgency, or the need to be right, and instead moving from openness, humility, and curiosity. This allows us to access a wider field of intelligence – one that includes the intelligences of our bodies, the collective, and the systems we’re embedded in.
+This means making space to slow down, tune in, and notice what's present beneath the surface – the emotions, beliefs, tensions, somatic signals, and patterns in the group. And it means learning to let go of acting from ego, urgency, or the need to be right, and instead moving from openness, humility, and curiosity. This allows us to access a wider field of intelligence – one that includes the intelligences of our bodies, the collective, and the systems we're embedded in.
 
-There is a wealth of experience and processes that will help organisations move towards  practices that can support this, for example methods for decolonising, building trust and capacity, or training our attention to somatic information and capacity for entering flow states. However, we can’t prescribe which approaches and practices are appropriate to the wide variety of contexts in which organisations operate.
+There is a wealth of experience and processes that will help organisations move towards  practices that can support this, for example methods for decolonising, building trust and capacity, or training our attention to somatic information and capacity for entering flow states. However, we can't prescribe which approaches and practices are appropriate to the wide variety of contexts in which organisations operate.
 
 Radical listening and learning is understood as a *regular practice* within the context of our work. As patterns of enablers and disablers emerge, we are asked to consider: In the next cycle, what do we need to learn to better meet our central commitment? And how can we undertake this learning so that it supports our collective purpose?
 
@@ -84,19 +89,3 @@ In this way, it becomes the soil which nurtures what we do, helping us shift awa
 Our framework recognises both that these changes will require deep and transformative efforts, *and* that it is vital they enhance our ability to navigate towards the purpose for which we have come together. Its implementation will inevitably surface how we unconsciously reproduce patriarchal and colonised patterns in our working relationships, as well as bring clarity about alignment and divergence of purpose. How we approach these revelations — mindful of power, privilege, and purpose — will be an ongoing experiment requiring care and discernment.
 
 We need a nuanced approach that balances the need to undertake challenging development work while not interfering with our ability to get on with our day-to-day work. This balance is achieved by understanding that the aim is to take small steps, becoming a *little more* aware of, and experiencing a *slightly* stronger, expanded sense of interconnectedness each cycle.
-
-## Next Steps
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-  <div>
-    You want to apply this framework in your own context?
-    <LinkButton href="/offering" text="See how we can help!" />
-  </div>
-
-  <div>
-    You want to connect with others in our community?
-    <LinkButton href="https://us06web.zoom.us/meeting/register/uaMNZ0VfQcqBNgOs0dNTDQ" text="Join a community call!" background="var(--rainbow-gradient)"/>
-  </div>
-</div>
-
-</div>

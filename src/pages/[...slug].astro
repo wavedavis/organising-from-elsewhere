@@ -1,0 +1,46 @@
+---
+import { type CollectionEntry, getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => {
+    return data.draft !== true;
+  });
+  return pages.map((page) => ({
+    params: { slug: page.slug },
+    props: page,
+  }));
+}
+
+type Props = CollectionEntry<'pages'>;
+
+const page = Astro.props;
+const { Content } = await page.render();
+---
+
+<Layout title={page.data.title} description={page.data.intro}>
+  <Navigation />
+
+  <Section padding="lg" class="pt-32 md:pt-48 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+      {page.data.pageTitle && (
+        <h1 class="gradient-text text-headline">
+          {page.data.pageTitle}
+        </h1>
+      )}
+      {page.data.intro && (
+        <p class="text-intro mb-16">
+          {page.data.intro}
+        </p>
+      )}
+      <div class="prose prose-lg">
+        <Content />
+      </div>
+    </div>
+  </Section>
+
+  <Footer />
+</Layout>

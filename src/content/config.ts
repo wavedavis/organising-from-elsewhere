@@ -29,7 +29,46 @@ const resources = defineCollection({
   }),
 });
 
+const pages = defineCollection({
+  type: 'content',
+  schema: z.object({
+    pageTitle: z.string(),
+    title: z.string(),
+    intro: z.string(),
+    showInNav: z.boolean().optional().default(true),
+    navOrder: z.number().optional().default(50),
+    draft: z.boolean().optional().default(false),
+  }),
+});
+
+const mainPages = defineCollection({
+  type: 'content',
+  schema: z.object({
+    pageTitle: z.string(),
+    title: z.string(),
+    intro: z.string(),
+    // Framework and Offering have next steps buttons
+    nextSteps: z.array(z.object({
+      label: z.string(),
+      buttonText: z.string(),
+      href: z.string(),
+    })).optional(),
+    // About page has team members
+    team: z.array(z.object({
+      name: z.string(),
+      link: z.string(),
+      country: z.string(),
+      description: z.string(),
+      image: z.string(),
+    })).optional(),
+    // About page has contact intro
+    contactIntro: z.string().optional(),
+  }),
+});
+
 export const collections = {
   blog,
   resources,
+  pages,
+  'main-pages': mainPages,
 };

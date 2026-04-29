@@ -1,0 +1,15 @@
+sectionTitle: "What we can help you with"
+visible: true
+items:
+  - title: "Getting Started"
+    description: "Map your context, co-sense the meaning of interconnectedness, and learn a basic repertoire of practices"
+    href: "offering#getting-started"
+  - title: "Infrastructure"
+    description: "Develop context-specific review cycles and integrate them into your organisation, supported by a software toolbox"
+    href: "offering#building-infrastructure"
+  - title: "Radical Listening"
+    description: "Discover, explore, and train in practices for accessing information and collective intelligence beyond rational thought"
+    href: "offering#training-programs"
+  - title: "Building Community"
+    description: "Connect, learn, and grow together with other practitioners and traditional knowledge holders"
+    href: "offering#community-support"

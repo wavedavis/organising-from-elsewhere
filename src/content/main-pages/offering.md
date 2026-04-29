@@ -1,23 +1,28 @@
 ---
-layout: ../layouts/PageLayout.astro
-title: "Offering - Organising from Elsewhere"
 pageTitle: "Offering"
+title: "Offering - Organising from Elsewhere"
 intro: "We help organisations ready to embrace interconnected ways of working – from initial exploration to deep transformation and ongoing community connection."
+nextSteps:
+  - label: "You want to learn more or connect with others in our community?"
+    buttonText: "Join our next community call!"
+    href: "https://us06web.zoom.us/meeting/register/uaMNZ0VfQcqBNgOs0dNTDQ"
+  - label: "You have questions or ideas for collaborating?"
+    buttonText: "Get in touch"
+    href: "/about#contact"
 ---
 
-import LinkButton from '../components/LinkButton.astro';
 
-<div class="md:pr-44">
 
-Interconnectedness isn’t a state to achieve but a dynamic to continuously navigate – requiring constant attention to what creates separation (shadows, power, triggers) while cultivating conditions for connection (slowing down, making visible, embodied presence).
+
+Interconnectedness isn't a state to achieve but a dynamic to continuously navigate – requiring constant attention to what creates separation (shadows, power, triggers) while cultivating conditions for connection (slowing down, making visible, embodied presence).
 
 We follow an experimental approach, treating practices as hypotheses to test rather than prescriptions to follow. This helps generate genuine learning about how collectives can organise from a different paradigm.
 
-We share what we’re learning to help others come along on our journey.
+We share what we're learning to help others come along on our journey.
 
 ## Getting Started
 
-Beginning your journey towards new ways of organising starts with mapping your current context and exploring what you understand by “interconnectedness”. We help groups:
+Beginning your journey towards new ways of organising starts with mapping your current context and exploring what you understand by "interconnectedness". We help groups:
 
 - Develop a shared understanding of context, power, and purpose
 - Identify areas of strength and challenge, helping you plan and prioritise
@@ -59,19 +64,3 @@ Transformation happens in relationship. This is why we help weaving community in
 - Seeking ecological and relational guidance from traditional knowledge holders and elders
 
 Being part of a larger movement amplifies individual efforts and creates collective resilience.
-
-## Next Steps
-
-<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-  <div>
-    You want to learn more or connect with others in our community?
-    <LinkButton href="https://us06web.zoom.us/meeting/register/uaMNZ0VfQcqBNgOs0dNTDQ" text="Join our next community call!" background="var(--rainbow-gradient)"/>
-  </div>
-
-  <div>
-    You have questions or ideas for collaborating?
-    <LinkButton href="/about#contact" text="Get in touch" />
-  </div>
-</div>
-
-</div>

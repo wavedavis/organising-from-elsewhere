@@ -1,0 +1,84 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const entry = await getEntry('main-pages', 'about');
+const { Content } = await entry.render();
+const { pageTitle, title, intro, team, contactIntro } = entry.data;
+
+// Load all team images dynamically so we can match them from the CMS data
+const allImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/*.{jpeg,jpg,png,gif,webp}',
+  { eager: true }
+);
+
+// Helper to find the right image for a team member
+function getImage(imagePath: string) {
+  // imagePath from CMS will be like "/src/assets/images/niki.jpeg"
+  const match = allImages[imagePath];
+  return match?.default;
+}
+---
+
+<Layout title={title} description={intro}>
+  <Navigation />
+
+  <Section padding="lg" class="pt-32 md:pt-48 min-h-screen about-page">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="gradient-text text-headline">
+        {pageTitle}
+      </h1>
+      <p class="text-intro mb-16">
+        {intro}
+      </p>
+      <div class="prose prose-lg md:pr-44">
+        <Content />
+
+        {team && team.length > 0 && (
+          <>
+            <h2>Team</h2>
+            <div class="space-y-8 mt-8">
+              {team.map((member) => {
+                const img = getImage(member.image);
+                return (
+                  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
+                    {img && (
+                      <Image
+                        src={img}
+                        alt={member.name}
+                        class="w-full aspect-square object-cover rounded-lg max-w-3xs"
+                      />
+                    )}
+                    <div class="md:col-span-3 text-base leading-relaxed">
+                      <p class="text-lg font-semibold" style="color: var(--color-text-primary); margin-bottom: 0.5rem">
+                        <a href={member.link}>{member.name}</a>
+                      </p>
+                      <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem">{member.country}</p>
+                      <p class="description" style="margin-bottom: 0">{member.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {contactIntro && (
+          <>
+            <h2>Contact</h2>
+            <p>{contactIntro}</p>
+          </>
+        )}
+      </div>
+
+      <ContactForm class="mt-12" />
+    </div>
+  </Section>
+
+  <Footer />
+</Layout>

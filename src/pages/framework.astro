@@ -1,0 +1,50 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import LinkButton from '../components/LinkButton.astro';
+
+const entry = await getEntry('main-pages', 'framework');
+const { Content } = await entry.render();
+const { pageTitle, title, intro, nextSteps } = entry.data;
+---
+
+<Layout title={title} description={intro}>
+  <Navigation />
+
+  <Section padding="lg" class="pt-32 md:pt-48 min-h-screen">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="gradient-text text-headline">
+        {pageTitle}
+      </h1>
+      <p class="text-intro mb-16">
+        {intro}
+      </p>
+      <div class="prose prose-lg prose-with-sidenotes">
+        <Content />
+
+        {nextSteps && nextSteps.length > 0 && (
+          <>
+            <h2>Next Steps</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+              {nextSteps.map((step) => (
+                <div>
+                  {step.label}
+                  <LinkButton
+                    href={step.href}
+                    text={step.buttonText}
+                    background={step.href.startsWith('http') ? 'var(--rainbow-gradient)' : undefined}
+                  />
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  </Section>
+
+  <Footer />
+</Layout>

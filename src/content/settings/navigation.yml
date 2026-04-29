@@ -1,0 +1,11 @@
+links:
+  - text: "Theory"
+    href: "/theory"
+  - text: "Framework"
+    href: "/framework"
+  - text: "Offering"
+    href: "/offering"
+  - text: "About"
+    href: "/about"
+  - text: "Blog"
+    href: "/blog"
