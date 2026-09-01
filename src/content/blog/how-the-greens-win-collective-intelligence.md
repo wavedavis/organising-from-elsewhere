@@ -1,7 +1,7 @@
 ---
 title: 'How the Greens Win: Collective Intelligence'
 description: We explore how the Green Party in the United Kingdom can harness the power of collective intelligence.
-publishedDate: 2006-09-01
+publishedDate: 2026-09-01
 author: Gully Davis
 tags:
   - Green Party UK
