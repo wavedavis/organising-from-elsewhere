@@ -50,7 +50,7 @@ The challenge is immense and we can’t figure it out with our minds. These docu
 
 Crises on this scale have never been successfully met by thinking about the problems we face as a mechanic might a machine. It has always been many, moving as one — a collective intelligence and understanding that we live within a complex system. The same will be true this time.
 
-### **Collective intelligence**
+# **Collective intelligence**
 
 If collective intelligence is necessary for us to rise to the challenge of this moment, then it is key to understand both what we mean by it and how we harness it.
 
