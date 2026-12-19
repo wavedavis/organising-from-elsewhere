@@ -190,7 +190,7 @@ export function getOrganizationSchema() {
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
-      "email": "info@organisingfromelsewhere.org"
+      "email": "wave@organisingfromelsewhere.org"
     }
   };
 }
