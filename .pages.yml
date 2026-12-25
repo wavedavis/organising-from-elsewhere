@@ -1,0 +1,287 @@
+# Pages CMS configuration for the Organising from Elsewhere website.
+# Sign in at https://app.pagescms.org with GitHub and open this repository.
+# Every save is a commit to the repository; the live site rebuilds after each save.
+
+media:
+  - name: images
+    label: Images
+    input: src/assets/images
+    output: /src/assets/images
+    categories: [image]
+
+content:
+  # ───────────────────────── Homepage ─────────────────────────
+  - name: home-hero
+    label: "Homepage: top section"
+    type: file
+    path: src/content/homepage/hero.yml
+    fields:
+      - { name: visible, label: Show this section, type: boolean, default: true }
+      - { name: headline, label: Headline, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: secondary, label: Second paragraph, type: text }
+
+  - name: home-services
+    label: "Homepage: what we can help with"
+    type: file
+    path: src/content/homepage/services.yml
+    fields:
+      - { name: visible, label: Show this section, type: boolean, default: true }
+      - { name: sectionTitle, label: Section title, type: string }
+      - name: items
+        label: Cards
+        list: true
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: href, label: Link, type: string, description: "For example offering#getting-started" }
+
+  - name: home-community
+    label: "Homepage: ways to get in touch"
+    type: file
+    path: src/content/homepage/community.yml
+    fields:
+      - { name: visible, label: Show this section, type: boolean, default: true }
+      - { name: sectionTitle, label: Section title, type: string }
+      - { name: communityHeading, label: Community heading, type: string }
+      - { name: communityText, label: Community text, type: text, description: "Links can be written as [link text](https://address). A blank line starts a new paragraph." }
+      - { name: showNewsletter, label: Show newsletter sign-up, type: boolean, default: true }
+      - { name: newsletterHeading, label: Newsletter heading, type: string }
+      - { name: showRecentPosts, label: Show recent blog posts, type: boolean, default: true }
+      - { name: recentPostsTitle, label: Recent posts title, type: string }
+      - { name: viewAllText, label: "'View all posts' button text", type: string }
+
+  # ───────────────────────── Main pages ─────────────────────────
+  - name: page-theory
+    label: "Page: Theory"
+    type: file
+    path: src/content/main-pages/theory.md
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: title, label: Browser tab and search title, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - name: body
+        label: Page content
+        type: code
+        options: { format: markdown }
+        description: "Written in Markdown. Margin notes use the [+name] code: keep those markers as they are."
+
+  - name: page-framework
+    label: "Page: Framework"
+    type: file
+    path: src/content/main-pages/framework.md
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: title, label: Browser tab and search title, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - name: body
+        label: Page content
+        type: code
+        options: { format: markdown }
+        description: "Written in Markdown. Margin notes use the [+name] code: keep those markers as they are."
+      - name: nextSteps
+        label: Next steps buttons
+        list: true
+        type: object
+        fields:
+          - { name: label, label: Text above the button, type: string }
+          - { name: buttonText, label: Button text, type: string }
+          - { name: href, label: Button link, type: string }
+
+  - name: page-offering
+    label: "Page: Offering"
+    type: file
+    path: src/content/main-pages/offering.md
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: title, label: Browser tab and search title, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: body, label: Page content, type: rich-text }
+      - name: nextSteps
+        label: Next steps buttons
+        list: true
+        type: object
+        fields:
+          - { name: label, label: Text above the button, type: string }
+          - { name: buttonText, label: Button text, type: string }
+          - { name: href, label: Button link, type: string }
+
+  - name: page-about
+    label: "Page: About"
+    type: file
+    path: src/content/main-pages/about.md
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: title, label: Browser tab and search title, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: body, label: Page content (Our story, Partners and so on), type: rich-text }
+      - name: team
+        label: Team members
+        list: true
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: link, label: Link (website or LinkedIn), type: string }
+          - { name: country, label: Where they are, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: image, label: Photo, type: image, options: { media: images } }
+      - { name: contactIntro, label: Text above the contact form, type: text }
+
+  - name: text-blog
+    label: "Page: Blog (headline and intro)"
+    type: file
+    path: src/content/page-text/blog.yml
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: seoTitle, label: Browser tab and search title, type: string }
+      - { name: seoDescription, label: Search description, type: text }
+      - { name: listTitle, label: Title above the list of posts, type: string }
+      - { name: buttonText, label: Button text, type: string }
+      - { name: buttonLink, label: Button link, type: string }
+
+  - name: text-newsletter
+    label: "Page: Newsletter"
+    type: file
+    path: src/content/page-text/newsletter.yml
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: heading, label: Heading above the sign-up, type: string }
+      - { name: text, label: Text above the sign-up, type: text }
+      - { name: seoTitle, label: Browser tab and search title, type: string }
+
+  - name: text-resources
+    label: "Page: Resources (headline and intro)"
+    type: file
+    path: src/content/page-text/resources.yml
+    fields:
+      - { name: pageTitle, label: Page headline, type: string }
+      - { name: intro, label: Intro paragraph, type: text }
+      - { name: listTitle, label: Title above the list, type: string }
+      - { name: seoTitle, label: Browser tab and search title, type: string }
+
+  # ───────────────────────── Collections ─────────────────────────
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, publishedDate, draft]
+      primary: title
+      sort: [publishedDate, title]
+      default: { sort: publishedDate, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short description, type: text, required: true, description: "Shown on the blog list and in search results" }
+      - { name: publishedDate, label: Published date, type: date, required: true }
+      - { name: modifiedDate, label: Updated date (optional), type: date }
+      - { name: author, label: Author, type: string, required: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: body, label: Post, type: rich-text }
+
+  - name: pages
+    label: Extra pages
+    description: "New pages you add here appear at organisingfromelsewhere.org/<file name>"
+    type: collection
+    path: src/content/pages
+    filename: "{fields.pageTitle}.md"
+    view:
+      fields: [pageTitle, draft]
+      primary: pageTitle
+    fields:
+      - { name: pageTitle, label: Page headline, type: string, required: true }
+      - { name: title, label: Browser tab and search title, type: string, required: true }
+      - { name: intro, label: Intro paragraph, type: text, required: true }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: showInNav, label: Show in menu, type: boolean, default: true }
+      - { name: navOrder, label: Menu order, type: number, default: 50 }
+      - { name: body, label: Page content, type: rich-text }
+
+  - name: resources
+    label: Resources
+    type: collection
+    path: src/content/resources
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, draft]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Short description, type: text, required: true }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: sourceName, label: Source name (optional), type: string }
+      - { name: sourceUrl, label: Source link (optional), type: string }
+      - { name: draft, label: Draft (hidden from the site), type: boolean, default: false }
+      - { name: body, label: Content, type: rich-text }
+
+  # ───────────────────────── Site-wide settings ─────────────────────────
+  - name: settings-site
+    label: "Settings: site name and logo text"
+    type: file
+    path: src/content/settings/site.yml
+    fields:
+      - { name: siteName, label: Site name, type: string, description: "Used in browser tabs and search results" }
+      - { name: defaultDescription, label: Default search description, type: text }
+      - { name: logoText, label: Text next to the logo, type: text, description: "Each line here is one line next to the logo" }
+
+  - name: settings-navigation
+    label: "Settings: top menu"
+    type: file
+    path: src/content/settings/navigation.yml
+    fields:
+      - name: links
+        label: Menu links
+        list: true
+        type: object
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: href, label: Link, type: string, description: "For example /theory" }
+
+  - name: settings-footer
+    label: "Settings: footer"
+    type: file
+    path: src/content/settings/footer.yml
+    fields:
+      - name: sections
+        label: Footer columns
+        list: true
+        type: object
+        fields:
+          - { name: title, label: Column title, type: string }
+          - name: colour
+            label: Colour
+            type: select
+            options:
+              values:
+                - { value: theory, label: Yellow (Theory) }
+                - { value: framework, label: Green (Framework) }
+                - { value: offering, label: Blue (Offering) }
+                - { value: resources, label: Purple (Resources) }
+                - { value: about, label: Pink (About) }
+          - name: links
+            label: Links
+            list: true
+            type: object
+            fields:
+              - { name: text, label: Text, type: string }
+              - { name: href, label: Link, type: string }
+      - { name: copyright, label: Copyright line, type: string }
+      - { name: tagline, label: Tagline, type: string }
+
+  - name: settings-social
+    label: "Settings: footer social links"
+    type: file
+    path: src/content/settings/social.yml
+    fields:
+      - name: links
+        label: Links
+        list: true
+        type: object
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: href, label: Link, type: string }
+          - { name: external, label: Opens another website, type: boolean, default: false }

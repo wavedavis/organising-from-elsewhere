@@ -5,6 +5,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import ContentGrid from '../components/ContentGrid.astro';
+import pageText from '../content/page-text/blog.yml';
 
 // Get blog posts, sorted by date (newest first)
 const blogPosts = await getCollection('blog', ({ data }) => {
@@ -30,30 +31,30 @@ const blogItems = sortedPosts.map((post) => ({
 ---
 
 <Layout
-  title="Blog - Organising from Elsewhere"
-  description="Insights, stories, and reflections from the edges of what's possible when we organise from interconnectedness rather than separation."
+  title={pageText.seoTitle}
+  description={pageText.seoDescription || pageText.intro}
 >
   <Navigation />
 
   <Section padding="lg" class="pt-32 md:pt-48 min-h-screen">
     <div class="max-w-4xl mx-auto">
       <h1 class="gradient-text text-headline">
-        Blog
+        {pageText.pageTitle}
       </h1>
       <p class="text-intro mb-16">
-        Insights, stories, and reflections from the edges of what’s possible when we organise from interconnectedness rather than separation.
+        {pageText.intro}
       </p>
 
       <div class="md:pr-44">
         {blogItems.length > 0 ? (
           <ContentGrid
-            title="Latest Posts"
+            title={pageText.listTitle}
             items={blogItems}
             cardSection="blog"
             cardBackground="gradient"
             viewAllButton={{
-              href: "#newsletter",
-              text: "Subscribe to Our Newsletter",
+              href: pageText.buttonLink,
+              text: pageText.buttonText,
               background: "var(--color-blog)"
             }}
           />

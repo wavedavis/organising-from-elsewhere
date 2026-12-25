@@ -1,4 +1,5 @@
 ---
+import siteData from '../content/settings/site.yml';
 export interface Props {
   title?: string;
   description?: string;
@@ -15,8 +16,8 @@ export interface Props {
 }
 
 const {
-  title = "Organising from Elsewhere",
-  description = "We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality.",
+  title = siteData.siteName,
+  description = siteData.defaultDescription,
   image,
   imageAlt = "Organising from Elsewhere Logo",
   canonical,
@@ -35,7 +36,7 @@ const baseUrl = import.meta.env.BASE_URL || '';
 
 // Construct full URLs
 const fullUrl = canonical || `${site}${baseUrl}${Astro.url.pathname}`;
-const fullTitle = title === "Organising from Elsewhere" ? title : `${title} - Organising from Elsewhere`;
+const fullTitle = title === siteData.siteName ? title : `${title} - ${siteData.siteName}`;
 
 // Default OG image - will be created in next step
 const defaultImage = `${site}${baseUrl}/og-default.jpg`;

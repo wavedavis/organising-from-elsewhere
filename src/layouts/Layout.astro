@@ -4,6 +4,7 @@ import SEOHead from '../components/SEOHead.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { getOrganizationSchema } from '../utils/seo';
 import '../styles/global.css';
+import siteData from '../content/settings/site.yml';
 
 export interface Props {
   title?: string;
@@ -23,8 +24,8 @@ export interface Props {
 }
 
 const {
-  title = "Organising from Elsewhere",
-  description = "We help activists and organisations develop new ways of working together that reflect the interconnected nature of reality.",
+  title = siteData.siteName,
+  description = siteData.defaultDescription,
   seo = {}
 } = Astro.props;
 

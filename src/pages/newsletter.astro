@@ -5,9 +5,11 @@ import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 
-const title = "Newsletter - Organising from Elsewhere";
-const pageTitle = "Newsletter";
-const intro = "Become part of our community and receive updates on our latest work, insights, and resources.";
+import pageText from '../content/page-text/newsletter.yml';
+
+const title = pageText.seoTitle;
+const pageTitle = pageText.pageTitle;
+const intro = pageText.intro;
 ---
 
 <Layout title={title}>
@@ -18,10 +20,10 @@ const intro = "Become part of our community and receive updates on our latest wo
       <h1 class="gradient-text text-headline">{pageTitle}</h1>
       <p class="text-intro mb-16">{intro}</p>
 
-      <h2 class="text-3xl font-bold mb-4 font-satoshi" style="color: var(--color-text-primary);">Stay connected</h2>
+      <h2 class="text-3xl font-bold mb-4 font-satoshi" style="color: var(--color-text-primary);">{pageText.heading}</h2>
 
       <p class="text-lg mb-8 font-satoshi max-w-xl" style="color: var(--color-text-secondary);">
-        Once or twice a month, we share thoughtfully curated updates including news from our work, recent blog posts, new practices for collective organising, and case studies from communities applying these principles in practice. We respect your inbox and you can unsubscribe at any time.
+        {pageText.text}
       </p>
 
       <NewsletterForm inline={false} />

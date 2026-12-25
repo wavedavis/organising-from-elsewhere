@@ -1,5 +1,8 @@
 ---
-import { footerSections, socialLinks } from '../content/content';
+import footerData from '../content/settings/footer.yml';
+import socialData from '../content/settings/social.yml';
+const footerSections: { title: string; colour?: string; links: { text: string; href: string }[] }[] = footerData.sections || [];
+const socialLinks: { text: string; href: string; external?: boolean }[] = socialData.links || [];
 
 const baseUrl = import.meta.env.BASE_URL;
 ---
@@ -7,9 +10,9 @@ const baseUrl = import.meta.env.BASE_URL;
 <footer class="text-white pt-12 md:pt-20 pb-8 md:pb-12 font-satoshi px-4 md:px-8" style="background: var(--footer-bg);">
   <div class="container-md">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-6 md:mb-8">
-      {footerSections.map((section) => (
+      {footerSections.map((section) => { const colour = (section.colour || section.title).toLowerCase(); return (
         <div>
-          <h4 class="font-satoshi font-bold text-lg md:text-xl mb-4 md:mb-6" style={`color: var(--color-${section.title.toLowerCase()});`}>
+          <h4 class="font-satoshi font-bold text-lg md:text-xl mb-4 md:mb-6" style={`color: var(--color-${colour});`}>
             {section.title}
           </h4>
           <ul class="list-none p-0 m-0">
@@ -18,7 +21,7 @@ const baseUrl = import.meta.env.BASE_URL;
               const linkHref = baseUrl === '/' ? '/' + link.href : baseUrl + '/' + link.href;
               return (
                 <li class="mb-2 md:mb-3">
-                  <a href={linkHref} class={`footer-link-${section.title.toLowerCase()} text-gray-300 no-underline transition-colors duration-300`}>
+                  <a href={linkHref} class={`footer-link-${colour} text-gray-300 no-underline transition-colors duration-300`}>
                     {link.text}
                   </a>
                 </li>
@@ -26,15 +29,15 @@ const baseUrl = import.meta.env.BASE_URL;
             })}
           </ul>
         </div>
-      ))}
+      ); })}
     </div>
 
     <div class="text-center border-t border-gray-600 pt-8">
       <p class="mb-4 text-gray-400">
-        &copy; 2025 Organising from Elsewhere. All rights reserved.
+        {footerData.copyright}
       </p>
       <p class="mb-4 text-gray-400">
-        Exploring practices for interconnected organising and collective intelligence.
+        {footerData.tagline}
       </p>
       <div class="flex justify-center gap-8 mt-4">
         {socialLinks.map((link) => {

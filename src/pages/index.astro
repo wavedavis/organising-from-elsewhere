@@ -126,7 +126,7 @@ const recentBlogPosts = blogCollection
           </div>
           {communityData.showNewsletter && (
             <>
-              <h3 class="text-card-title mt-12 pb-4">Newsletter</h3>
+              <h3 class="text-card-title mt-12 pb-4">{communityData.newsletterHeading || "Newsletter"}</h3>
               <NewsletterForm />
             </>
           )}
@@ -139,7 +139,7 @@ const recentBlogPosts = blogCollection
             cardSection="blog"
             viewAllButton={{
               href: "/blog",
-              text: "View all posts",
+              text: communityData.viewAllText || "View all posts",
               background: "var(--color-blog-text)"
             }}
           />
