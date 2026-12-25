@@ -6,6 +6,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { isRich, richHtml } from '../utils/richText';
 
 const entry = await getEntry('main-pages', 'about');
 const { Content } = await entry.render();
@@ -43,8 +44,8 @@ function getImage(imagePath: string) {
           <>
             <h2>Team</h2>
             <div class="space-y-8 mt-8">
-              {team.map((member) => {
-                const img = getImage(member.image);
+              {team.filter((member) => member.hidden !== true).map((member) => {
+                const img = member.image ? getImage(member.image) : undefined;
                 return (
                   <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
                     {img && (
@@ -59,7 +60,11 @@ function getImage(imagePath: string) {
                         <a href={member.link}>{member.name}</a>
                       </p>
                       <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem">{member.country}</p>
-                      <p class="description" style="margin-bottom: 0">{member.description}</p>
+                      {isRich(member.description) ? (
+                        <div class="description rich-text" set:html={richHtml(member.description)} />
+                      ) : (
+                        <p class="description" style="margin-bottom: 0">{member.description}</p>
+                      )}
                     </div>
                   </div>
                 );

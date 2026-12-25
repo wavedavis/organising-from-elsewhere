@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/images/logo.png';
 import navigationData from '../content/settings/navigation.yml';
 import siteData from '../content/settings/site.yml';
-const navigationLinks: { text: string; href: string }[] = navigationData.links || [];
+const navigationLinks: { text: string; href: string; hidden?: boolean }[] = (navigationData.links || []).filter((link: { hidden?: boolean }) => link.hidden !== true);
 const logoLines: string[] = String(siteData.logoText || '').split('\n');
 import DarkModeToggle from './DarkModeToggle.astro';
 

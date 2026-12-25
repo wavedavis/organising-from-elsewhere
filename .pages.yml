@@ -11,6 +11,53 @@ media:
 
 content:
   # ───────────────────────── Homepage ─────────────────────────
+  - name: home-layout
+    label: "Homepage: order and extra sections"
+    type: file
+    path: src/content/homepage/layout.yml
+    fields:
+      - name: sections
+        label: Sections on the homepage
+        description: "Drag to change the order. The three built-in sections keep their own text in the items below this one. Choose 'Extra section' to add a new block with your own text, picture, colour and button."
+        list: true
+        type: object
+        fields:
+          - name: type
+            label: Kind of section
+            type: select
+            required: true
+            options:
+              values:
+                - { value: hero, label: "Top section (headline and logo)" }
+                - { value: services, label: "What we can help with (cards)" }
+                - { value: community, label: "Ways to get in touch" }
+                - { value: custom, label: "Extra section (fill in the boxes below)" }
+          - { name: hidden, label: Hide this section, type: boolean, default: false }
+          - { name: heading, label: "Extra section: heading", type: string }
+          - { name: body, label: "Extra section: text", type: rich-text, options: { format: html } }
+          - { name: image, label: "Extra section: picture (optional)", type: image, options: { media: images } }
+          - name: imageSide
+            label: "Extra section: picture on the"
+            type: select
+            options:
+              values:
+                - { value: left, label: Left }
+                - { value: right, label: Right }
+          - name: background
+            label: "Extra section: background colour"
+            type: select
+            options:
+              values:
+                - { value: white, label: White }
+                - { value: soft, label: Soft gradient }
+                - { value: yellow, label: Yellow tint }
+                - { value: green, label: Green tint }
+                - { value: blue, label: Blue tint }
+                - { value: purple, label: Purple tint }
+                - { value: pink, label: Pink tint }
+          - { name: buttonText, label: "Extra section: button text (optional)", type: string }
+          - { name: buttonLink, label: "Extra section: button link", type: string, description: "For example /offering or https://..." }
+
   - name: home-hero
     label: "Homepage: top section"
     type: file
@@ -18,8 +65,8 @@ content:
     fields:
       - { name: visible, label: Show this section, type: boolean, default: true }
       - { name: headline, label: Headline, type: string }
-      - { name: intro, label: Intro paragraph, type: text }
-      - { name: secondary, label: Second paragraph, type: text }
+      - { name: intro, label: Intro paragraph, type: rich-text, options: { format: html } }
+      - { name: secondary, label: Second paragraph, type: rich-text, options: { format: html } }
 
   - name: home-services
     label: "Homepage: what we can help with"
@@ -30,12 +77,14 @@ content:
       - { name: sectionTitle, label: Section title, type: string }
       - name: items
         label: Cards
+        description: "Drag a card by its handle to change the order. Add or remove cards with the buttons."
         list: true
         type: object
         fields:
           - { name: title, label: Title, type: string }
           - { name: description, label: Description, type: text }
           - { name: href, label: Link, type: string, description: "For example offering#getting-started" }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }
 
   - name: home-community
     label: "Homepage: ways to get in touch"
@@ -45,7 +94,7 @@ content:
       - { name: visible, label: Show this section, type: boolean, default: true }
       - { name: sectionTitle, label: Section title, type: string }
       - { name: communityHeading, label: Community heading, type: string }
-      - { name: communityText, label: Community text, type: text, description: "Links can be written as [link text](https://address). A blank line starts a new paragraph." }
+      - { name: communityText, label: Community text, type: rich-text, options: { format: html } }
       - { name: showNewsletter, label: Show newsletter sign-up, type: boolean, default: true }
       - { name: newsletterHeading, label: Newsletter heading, type: string }
       - { name: showRecentPosts, label: Show recent blog posts, type: boolean, default: true }
@@ -88,6 +137,7 @@ content:
           - { name: label, label: Text above the button, type: string }
           - { name: buttonText, label: Button text, type: string }
           - { name: href, label: Button link, type: string }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }
 
   - name: page-offering
     label: "Page: Offering"
@@ -106,6 +156,7 @@ content:
           - { name: label, label: Text above the button, type: string }
           - { name: buttonText, label: Button text, type: string }
           - { name: href, label: Button link, type: string }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }
 
   - name: page-about
     label: "Page: About"
@@ -124,8 +175,9 @@ content:
           - { name: name, label: Name, type: string }
           - { name: link, label: Link (website or LinkedIn), type: string }
           - { name: country, label: Where they are, type: string }
-          - { name: description, label: Description, type: text }
+          - { name: description, label: Description, type: rich-text, options: { format: html } }
           - { name: image, label: Photo, type: image, options: { media: images } }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }
       - { name: contactIntro, label: Text above the contact form, type: text }
 
   - name: text-blog
@@ -240,6 +292,7 @@ content:
         fields:
           - { name: text, label: Text, type: string }
           - { name: href, label: Link, type: string, description: "For example /theory" }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }
 
   - name: settings-footer
     label: "Settings: footer"
@@ -269,6 +322,8 @@ content:
             fields:
               - { name: text, label: Text, type: string }
               - { name: href, label: Link, type: string }
+              - { name: hidden, label: Hide this one, type: boolean, default: false }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }
       - { name: copyright, label: Copyright line, type: string }
       - { name: tagline, label: Tagline, type: string }
 
@@ -285,3 +340,4 @@ content:
           - { name: text, label: Text, type: string }
           - { name: href, label: Link, type: string }
           - { name: external, label: Opens another website, type: boolean, default: false }
+          - { name: hidden, label: Hide this one, type: boolean, default: false }

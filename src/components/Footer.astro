@@ -1,8 +1,9 @@
 ---
 import footerData from '../content/settings/footer.yml';
 import socialData from '../content/settings/social.yml';
-const footerSections: { title: string; colour?: string; links: { text: string; href: string }[] }[] = footerData.sections || [];
-const socialLinks: { text: string; href: string; external?: boolean }[] = socialData.links || [];
+const notHidden = (item: { hidden?: boolean }) => item.hidden !== true;
+const footerSections: { title: string; colour?: string; hidden?: boolean; links: { text: string; href: string; hidden?: boolean }[] }[] = (footerData.sections || []).filter(notHidden);
+const socialLinks: { text: string; href: string; external?: boolean; hidden?: boolean }[] = (socialData.links || []).filter(notHidden);
 
 const baseUrl = import.meta.env.BASE_URL;
 ---
@@ -16,7 +17,7 @@ const baseUrl = import.meta.env.BASE_URL;
             {section.title}
           </h4>
           <ul class="list-none p-0 m-0">
-            {section.links.map((link) => {
+            {section.links.filter(notHidden).map((link) => {
               // Handle BASE_URL which can be "/" in dev or "/path" in production
               const linkHref = baseUrl === '/' ? '/' + link.href : baseUrl + '/' + link.href;
               return (

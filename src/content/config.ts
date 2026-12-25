@@ -52,6 +52,7 @@ const mainPages = defineCollection({
       label: z.string(),
       buttonText: z.string(),
       href: z.string(),
+      hidden: z.boolean().optional(),
     })).optional(),
     // About page has team members
     team: z.array(z.object({
@@ -59,7 +60,8 @@ const mainPages = defineCollection({
       link: z.string(),
       country: z.string(),
       description: z.string(),
-      image: z.string(),
+      image: z.string().optional(),
+      hidden: z.boolean().optional(),
     })).optional(),
     // About page has contact intro
     contactIntro: z.string().optional(),

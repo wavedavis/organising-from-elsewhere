@@ -29,7 +29,7 @@ const { pageTitle, title, intro, nextSteps } = entry.data;
           <>
             <h2>Next Steps</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              {nextSteps.map((step) => (
+              {nextSteps.filter((step) => step.hidden !== true).map((step) => (
                 <div>
                   {step.label}
                   <LinkButton

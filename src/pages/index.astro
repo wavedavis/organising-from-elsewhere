@@ -17,6 +17,43 @@ import logoMagenta from '../assets/images/logo-magenta.png';
 import heroData from '../content/homepage/hero.yml';
 import servicesData from '../content/homepage/services.yml';
 import communityData from '../content/homepage/community.yml';
+import layoutData from '../content/homepage/layout.yml';
+import LinkButton from '../components/LinkButton.astro';
+import { isRich, richHtml, plainText, shown } from '../utils/richText';
+
+// Order of the homepage sections, set in the editor ("Homepage: order and extra sections")
+type HomeSection = {
+  type: 'hero' | 'services' | 'community' | 'custom';
+  hidden?: boolean;
+  heading?: string;
+  body?: string;
+  image?: string;
+  imageSide?: 'left' | 'right';
+  background?: string;
+  buttonText?: string;
+  buttonLink?: string;
+};
+const homeSections: HomeSection[] = shown<HomeSection>(layoutData.sections || []);
+
+// Images uploaded in the editor, so extra sections can use them
+const allImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/*.{jpeg,jpg,png,gif,webp}',
+  { eager: true }
+);
+const getImage = (path?: string) => (path ? allImages[path]?.default : undefined);
+
+// Background choices for extra sections
+const blockBackgrounds: Record<string, string> = {
+  white: '',
+  soft: 'background: var(--services-bg);',
+  yellow: 'background: color-mix(in srgb, var(--color-brand-yellow) 10%, transparent);',
+  green: 'background: color-mix(in srgb, var(--color-brand-green) 10%, transparent);',
+  blue: 'background: color-mix(in srgb, var(--color-brand-blue) 10%, transparent);',
+  purple: 'background: color-mix(in srgb, var(--color-brand-purple) 10%, transparent);',
+  pink: 'background: color-mix(in srgb, var(--color-brand-pink) 10%, transparent);',
+};
+
+const serviceCards = shown<any>(servicesData.items);
 
 const baseUrl = import.meta.env.BASE_URL;
 
@@ -43,7 +80,7 @@ const recentBlogPosts = blogCollection
 
 <Layout
   title="Organising from Elsewhere"
-  description={heroData.intro}
+  description={plainText(heroData.intro)}
   seo={{
     image: "/og-home.jpg",
     imageAlt: "Organising from Elsewhere - New Ways of Organising for Social Change",
@@ -52,8 +89,9 @@ const recentBlogPosts = blogCollection
 >
   <Navigation />
 
+  {homeSections.map((homeSection) => (<>
   <!-- Hero Section -->
-  {heroData.visible !== false && (
+  {homeSection.type === 'hero' && heroData.visible !== false && (
     <section class="min-h-[80vh] md:min-h-screen flex relative pt-24 md:pt-56 pb-8 px-4 md:px-8 gap-8 md:gap-16 container-lg flex-col md:flex-row">
       <div class="flex-none w-full md:w-1/3 flex relative">
         <AnimatedLogo size="lg" />
@@ -64,19 +102,27 @@ const recentBlogPosts = blogCollection
           {heroData.headline}
         </h1>
 
-        <p class="text-intro">
-          {heroData.intro}
-        </p>
+        {isRich(heroData.intro) ? (
+          <div class="text-intro rich-text" set:html={richHtml(heroData.intro)} />
+        ) : (
+          <p class="text-intro">
+            {heroData.intro}
+          </p>
+        )}
 
-        <p class="text-xl mb-12 max-w-2xl" style="color: var(--color-text-secondary);">
-          {heroData.secondary}
-        </p>
+        {isRich(heroData.secondary) ? (
+          <div class="text-xl mb-12 max-w-2xl rich-text" style="color: var(--color-text-secondary);" set:html={richHtml(heroData.secondary)} />
+        ) : (
+          <p class="text-xl mb-12 max-w-2xl" style="color: var(--color-text-secondary);">
+            {heroData.secondary}
+          </p>
+        )}
       </div>
     </section>
   )}
 
   <!-- Services Section -->
-  {servicesData.visible !== false && (
+  {homeSection.type === 'services' && servicesData.visible !== false && (
     <Section background="services" padding="xl" class="relative overflow-hidden" style="background: var(--services-bg);">
       {/* Yellow logo at top-left */}
       <div class="absolute -top-40 -left-20 w-120 h-120 single-circle pointer-events-none" aria-hidden="true">
@@ -101,7 +147,7 @@ const recentBlogPosts = blogCollection
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-24 mt-12 md:mt-16 relative z-10">
-        {servicesData.items.map((service: any) => (
+        {serviceCards.map((service: any) => (
           <Card
             href={service.href}
             section="offering"
@@ -115,14 +161,14 @@ const recentBlogPosts = blogCollection
   )}
 
   <!-- Content Preview Section -->
-  {communityData.visible !== false && (
+  {homeSection.type === 'community' && communityData.visible !== false && (
     <Section background="white" padding="lg">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
         <div>
           <h2 class="text-section-title">{communityData.sectionTitle}</h2>
           <div>
             <h3 class="text-card-title">{communityData.communityHeading}</h3>
-            <div class="text-lg mt-5 mb-2 prose" style="color: var(--color-text-secondary);" set:html={communityData.communityText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\n\n/g, '</p><p class="text-lg mb-2" style="color: var(--color-text-secondary);">')} />
+            <div class={`text-lg mt-5 mb-2 prose${isRich(communityData.communityText) ? ' rich-text' : ''}`} style="color: var(--color-text-secondary);" set:html={isRich(communityData.communityText) ? richHtml(communityData.communityText) : communityData.communityText.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\n\n/g, '</p><p class="text-lg mb-2" style="color: var(--color-text-secondary);">')} />
           </div>
           {communityData.showNewsletter && (
             <>
@@ -147,6 +193,39 @@ const recentBlogPosts = blogCollection
       </div>
     </Section>
   )}
+
+  <!-- Extra section added in the editor -->
+  {homeSection.type === 'custom' && (
+    <Section background={homeSection.background && homeSection.background !== 'white' ? 'custom' : 'white'} padding="lg" style={blockBackgrounds[homeSection.background || 'white'] || ''}>
+      <div class={`grid grid-cols-1 gap-8 md:gap-16 items-center ${getImage(homeSection.image) ? 'md:grid-cols-2' : ''}`}>
+        {getImage(homeSection.image) && (
+          <div class={homeSection.imageSide === 'right' ? 'md:order-2' : ''}>
+            <Image
+              src={getImage(homeSection.image)!}
+              alt={homeSection.heading || ''}
+              class="w-full h-auto rounded-lg"
+            />
+          </div>
+        )}
+        <div class={getImage(homeSection.image) ? '' : 'max-w-3xl mx-auto w-full'}>
+          {homeSection.heading && <h2 class="text-section-title">{homeSection.heading}</h2>}
+          {homeSection.body && (
+            <div class="text-lg prose rich-text" style="color: var(--color-text-secondary);" set:html={richHtml(homeSection.body)} />
+          )}
+          {homeSection.buttonText && homeSection.buttonLink && (
+            <div class="mt-8">
+              <LinkButton
+                href={homeSection.buttonLink}
+                text={homeSection.buttonText}
+                background={homeSection.buttonLink.startsWith('http') ? 'var(--rainbow-gradient)' : 'var(--color-blog-text)'}
+              />
+            </div>
+          )}
+        </div>
+      </div>
+    </Section>
+  )}
+  </>))}
 
   <Footer />
 </Layout>
