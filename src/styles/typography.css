@@ -51,7 +51,7 @@
 }
 
 /* Home page hero text.
-   Sizes: on a computer the headline, first sentence and paragraph are 96, 31 and 25.5px. Narrower screens keep
+   Sizes: on a computer the headline, first sentence and paragraph are 96, 31 and 19px. Narrower screens keep
    clear steps between the three: from tablet width up the two texts shrink in step with the headline. On a
    phone the headline is as large as fits on three lines (its widest line is about 6.5 times the font size, and
    0.147 of the text width leaves a little room), and the two texts follow it down. */
@@ -88,13 +88,12 @@
   }
 }
 
-/* The paragraph under the first sentence */
+/* The paragraph under the first sentence: the headline's own font at reading size, clearly smaller than the sentence */
 .hero-text {
-  font-family: var(--font-belleza);
-  font-size: clamp(1.0625rem, calc((100vw - 2rem) * 0.0473), 1.1875rem); /* 17px on a 390px phone */
+  font-family: var(--font-satoshi);
+  font-size: 1rem; /* 16px on a phone */
   @apply mb-12 max-w-2xl;
-  line-height: 1.48;
-  letter-spacing: 0.004em;
+  line-height: 1.6;
   text-wrap: pretty;
   color: var(--color-hero-text);
 }
@@ -104,7 +103,7 @@
     font-size: clamp(1.4375rem, 0.549rem + 1.852vw, 1.9375rem); /* 23px at tablet width, 31px from 1200px wide */
   }
   .hero-text {
-    font-size: clamp(1.1875rem, 0.465rem + 1.505vw, 1.59375rem); /* 19px at tablet width, 25.5px from 1200px wide */
+    font-size: clamp(1.0625rem, 0.84rem + 0.463vw, 1.1875rem); /* 17px at tablet width, 19px from 1200px wide */
   }
 }
 
