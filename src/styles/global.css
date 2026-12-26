@@ -87,6 +87,11 @@ a {
   --color-border: #e5e7eb;
   --color-shadow: rgba(0, 0, 0, 0.1);
 
+  /* Home page hero text: the first sentence takes a deep version of the headline's colours */
+  --color-hero-lede: #2f3a68;
+  --gradient-hero-lede: linear-gradient(45deg, #5a176a, #16528f, #2a6b30, #6f6914);
+  --color-hero-text: #383e5b;
+
   /* Background gradients */
   --gradient-bg: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 60%),
                  radial-gradient(circle at 80% 70%, rgba(255, 235, 59, 0.1) 0%, transparent 50%),
@@ -118,6 +123,11 @@ a {
   --color-text-tertiary: #94a3b8;   /* slate-400 */
   --color-border: #475569;          /* slate-600 */
   --color-shadow: rgba(0, 0, 0, 0.3);
+
+  /* Home page hero text, in light tints */
+  --color-hero-lede: #e4e9f6;
+  --gradient-hero-lede: linear-gradient(45deg, #e3b4ec, #b3d8fb, #bfe6c1, #fbf3ae);
+  --color-hero-text: #ccd3e6;
 
   /* Adjusted section colors for dark mode readability */
   --color-theory-text: var(--color-brand-yellow); /* Use bright yellow in dark mode */
