@@ -55,6 +55,10 @@
    clear steps between the three: from tablet width up the two texts shrink in step with the headline. On a
    phone the headline is as large as fits on three lines (its widest line is about 6.5 times the font size, and
    0.147 of the text width leaves a little room), and the two texts follow it down. */
+.hero-headline {
+  text-wrap: balance; /* keeps the lines even, so no single word is left alone on the last line */
+}
+
 @media (max-width: 47.99rem) {
   .hero-headline {
     font-size: clamp(2.5rem, calc((100vw - 2rem) * 0.147), 4rem); /* about 53px on a 390px phone */
