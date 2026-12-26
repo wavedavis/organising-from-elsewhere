@@ -19,7 +19,7 @@ import servicesData from '../content/homepage/services.yml';
 import communityData from '../content/homepage/community.yml';
 import layoutData from '../content/homepage/layout.yml';
 import LinkButton from '../components/LinkButton.astro';
-import { isRich, richHtml, plainText, shown } from '../utils/richText';
+import { isRich, richHtml, plainText, shown, keepDashes } from '../utils/richText';
 
 // Order of the homepage sections, set in the editor ("Homepage: order and extra sections")
 type HomeSection = {
@@ -104,18 +104,18 @@ const recentBlogPosts = blogCollection
         </h1>
 
         {isRich(heroData.intro) ? (
-          <div class="hero-lede rich-text" set:html={richHtml(heroData.intro)} />
+          <div class="hero-lede rich-text" set:html={keepDashes(richHtml(heroData.intro))} />
         ) : (
           <p class="hero-lede">
-            {heroData.intro}
+            {keepDashes(heroData.intro)}
           </p>
         )}
 
         {isRich(heroData.secondary) ? (
-          <div class="hero-text rich-text" set:html={richHtml(heroData.secondary)} />
+          <div class="hero-text rich-text" set:html={keepDashes(richHtml(heroData.secondary))} />
         ) : (
           <p class="hero-text">
-            {heroData.secondary}
+            {keepDashes(heroData.secondary)}
           </p>
         )}
       </div>

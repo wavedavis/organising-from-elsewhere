@@ -26,6 +26,11 @@ export function richHtml(value: unknown): string {
     .join('');
 }
 
+/** Ties a dash to the word before it, so a line of text can never start with a dash. */
+export function keepDashes(value: unknown): string {
+  return String(value ?? '').replace(/ ([\u2013\u2014])/g, '\u00a0$1');
+}
+
 /** Plain text version, for search descriptions and similar. */
 export function plainText(value: unknown): string {
   return String(value ?? '')
