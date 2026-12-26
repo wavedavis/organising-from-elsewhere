@@ -7,6 +7,10 @@
 /* Configure Tailwind to use class-based dark mode */
 @config "../../tailwind.config.mjs";
 
+/* The hidden test copy in public/preview is a finished build with its own styles:
+   keep its pages out of this site's stylesheet. */
+@source not "../../public/preview";
+
 /* Import concern-specific stylesheets */
 @import "./animations.css";
 @import "./typography.css";
