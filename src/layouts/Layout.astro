@@ -53,8 +53,6 @@ const organizationSchema = getOrganizationSchema();
 		<!-- Font Components with preload -->
 		<Font cssVariable="--font-wittgenstein" preload />
 		<Font cssVariable="--font-satoshi" preload />
-		<!-- Belleza is used at the top of the home page, so it is only loaded early there -->
-		<Font cssVariable="--font-belleza" preload={Astro.url.pathname === '/'} />
 
 		<!-- Dark mode script - loaded early to prevent flash -->
 		<script is:inline>

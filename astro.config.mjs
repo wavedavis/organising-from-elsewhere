@@ -69,19 +69,6 @@ export default defineConfig({
             src: ["./src/assets/fonts/Satoshi-VariableItalic.ttf"]
           }
         ]
-      },
-      {
-        provider: "local",
-        name: "Belleza",
-        cssVariable: "--font-belleza",
-        fallbacks: ["Optima", "Segoe UI", "sans-serif"],
-        variants: [
-          {
-            weight: "400",
-            style: "normal",
-            src: ["./src/assets/fonts/Belleza-Regular.woff2"]
-          }
-        ]
       }
     ]
   },

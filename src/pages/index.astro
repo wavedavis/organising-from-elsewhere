@@ -19,7 +19,7 @@ import servicesData from '../content/homepage/services.yml';
 import communityData from '../content/homepage/community.yml';
 import layoutData from '../content/homepage/layout.yml';
 import LinkButton from '../components/LinkButton.astro';
-import { isRich, richHtml, plainText, shown, keepDashes } from '../utils/richText';
+import { isRich, richHtml, plainText, shown } from '../utils/richText';
 
 // Order of the homepage sections, set in the editor ("Homepage: order and extra sections")
 type HomeSection = {
@@ -92,30 +92,29 @@ const recentBlogPosts = blogCollection
   {homeSections.map((homeSection) => (<>
   <!-- Hero Section -->
   {homeSection.type === 'hero' && heroData.visible !== false && (
-    <section class="min-h-[80vh] md:min-h-screen flex relative pt-24 md:pt-56 pb-8 px-4 md:px-8 gap-8 lg:gap-16 container-lg flex-col md:flex-row">
+    <section class="min-h-[80vh] md:min-h-screen flex relative pt-24 md:pt-56 pb-8 px-4 md:px-8 gap-8 md:gap-16 container-lg flex-col md:flex-row">
       <div class="flex-none w-full md:w-1/3 flex relative">
         <AnimatedLogo size="lg" />
       </div>
 
-      {/* The text takes the room left beside the logo, so it is never cut off at the right edge on tablets and narrow windows */}
-      <div class="w-full md:flex-1 md:min-w-0 relative z-10 text-center md:text-left">
-        <h1 class="gradient-text text-headline hero-headline">
+      <div class="flex-none w-full md:w-2/3 relative z-10 text-center md:text-left">
+        <h1 class="gradient-text text-headline">
           {heroData.headline}
         </h1>
 
         {isRich(heroData.intro) ? (
-          <div class="hero-lede rich-text" set:html={keepDashes(richHtml(heroData.intro))} />
+          <div class="text-intro rich-text" set:html={richHtml(heroData.intro)} />
         ) : (
-          <p class="hero-lede">
-            {keepDashes(heroData.intro)}
+          <p class="text-intro">
+            {heroData.intro}
           </p>
         )}
 
         {isRich(heroData.secondary) ? (
-          <div class="hero-text rich-text" set:html={keepDashes(richHtml(heroData.secondary))} />
+          <div class="text-xl mb-12 max-w-2xl rich-text" style="color: var(--color-text-secondary);" set:html={richHtml(heroData.secondary)} />
         ) : (
-          <p class="hero-text">
-            {keepDashes(heroData.secondary)}
+          <p class="text-xl mb-12 max-w-2xl" style="color: var(--color-text-secondary);">
+            {heroData.secondary}
           </p>
         )}
       </div>
